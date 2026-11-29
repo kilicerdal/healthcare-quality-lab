@@ -16,9 +16,9 @@ class Provider:
   self.prompts.append(prompt)
   if self.abstain:answer=dict(decision='abstain',reason='calculation_uncertainty',prediction=None)
   else:
-   raw=wire(self.plan);step=schema['properties']['prediction']['anyOf'][0]['properties']['observations']['items']['properties']['step_id']['enum'][0]
+   raw=wire(self.plan);step=g.prediction_schema(schema)['properties']['observations']['items']['properties']['step_id']['enum'][0]
    o=next(o for o in raw['observations'] if o['step_id']==step);prediction=dict(quotes=[q for q in raw['quotes'] if q['quote_id']==o['quote_id']],observations=[o])
-   if 'quotes' not in schema['properties']['prediction']['anyOf'][0]['properties']:
+   if 'quotes' not in g.prediction_schema(schema)['properties']:
     prediction.pop('quotes');o['quote_id']='Q01'
    answer=dict(decision='predict',reason='',prediction=prediction)
   return dict(text=json.dumps(answer),latency_ms=1,input_tokens=1,output_tokens=1)
@@ -79,4 +79,5 @@ def test_facts_are_supplied_before_rules_and_irrelevant_plans_are_removed():
  task=cohort()['tasks'][0];text=g.prompt(task['plan'],'S01');assert text.index('IMMUTABLE INPUT')<text.index('TASK RULES')
  payload=json.loads(text.split('IMMUTABLE INPUT FACTS AND OWN PRIOR PREDICTIONS:\n',1)[1].split('\nTASK RULES:',1)[0])
  assert len(payload['facts']['plans'])==1 and payload['facts']['plans'][0]['id']=='commercial_ppo'
- assert len(payload['facts']['policies'])==3 and payload['current_request']['data']['lines'][0]['allowed_cents']==10007
+ assert payload['facts']['policies']==json.loads(g.old.prompt(task['plan'],step='S01'))['facts']['policies']
+ assert payload['current_request']['data']['lines'][0]['allowed_cents']==10007

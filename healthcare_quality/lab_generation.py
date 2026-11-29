@@ -17,9 +17,13 @@ Attempt the prediction using the supplied facts. Abstain only for genuine inabil
 def schema(plan,step):
  wire=old.answer_schema(plan,step);wire['properties']['quotes']['maxItems']=1
  wire['properties']['observations']['maxItems']=1
- result=obj(dict(decision={'enum':['predict','abstain']},reason={'type':'string','maxLength':300,'enum':['','missing_input','contradictory_facts','unsupported_operation','calculation_uncertainty']},prediction={'anyOf':[wire,{'type':'null'}]}))
- result['oneOf']=[{'properties':{'decision':{'const':'predict'},'reason':{'const':''},'prediction':{'type':'object'}}},{'properties':{'decision':{'const':'abstain'},'reason':{'minLength':1},'prediction':{'type':'null'}}}]
- return result
+ # Complete disjoint branches: the local grammar compiler does not reliably merge
+ # sibling object properties with partial oneOf constraints.
+ predict=obj(dict(decision={'const':'predict'},reason={'const':''},prediction=wire))
+ abstain=obj(dict(decision={'const':'abstain'},reason={'enum':['missing_input','contradictory_facts','unsupported_operation','calculation_uncertainty']},prediction={'type':'null'}))
+ return {'oneOf':[predict,abstain]}
+
+def prediction_schema(envelope):return envelope['oneOf'][0]['properties']['prediction']
 
 def prompt(plan,step,previous=None,profile='scoped'):
  if profile not in ('control','scoped'):raise ValueError('Unknown instruction profile')
@@ -64,8 +68,8 @@ class ScopedLab(ExpectationLab):
   own_quote=None
   if reuse:
    prior=previous[-1];own_quote=dict(quote_id='Q01',calculation=deepcopy(prior['calculation']),values={k:prior['expect'][k] for k in QUOTE_KEYS})
-   del wire_schema['properties']['prediction']['anyOf'][0]['properties']['quotes'];wire_schema['properties']['prediction']['anyOf'][0]['required'].remove('quotes')
-   wire_schema['properties']['prediction']['anyOf'][0]['properties']['observations']['items']['properties']['quote_id']={'const':'Q01'}
+   del prediction_schema(wire_schema)['properties']['quotes'];prediction_schema(wire_schema)['required'].remove('quotes')
+   prediction_schema(wire_schema)['properties']['observations']['items']['properties']['quote_id']={'const':'Q01'}
   instruction=prompt(plan,step,spec['previous'],spec['profile'])
   if reuse:instruction=instruction.replace('Exactly one quote and one observation if predicting.','One observation and no quotes inside prediction; reference Q01.')
   if reuse:instruction+='\nUNCHANGED FINANCIAL SNAPSHOT: return observations only inside prediction, referencing Q01. The server will copy this exact previous MODEL quote, without arithmetic or external answers: '+json.dumps(own_quote,separators=(',',':'))
