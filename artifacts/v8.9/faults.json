@@ -1,0 +1,3934 @@
+{
+  "total": 34,
+  "detected": 34,
+  "survived": [],
+  "catalog": [
+    {
+      "id": "AST-67",
+      "kind": "pricing",
+      "before": "allowed - other",
+      "after": "allowed + other"
+    },
+    {
+      "id": "AST-149",
+      "kind": "pricing",
+      "before": "min(eligible, max(0, policy['individual_deductible'] - ind['deductible']), max(0, policy['family_deductible'] - fam['deductible']))",
+      "after": "max(eligible, max(0, policy['individual_deductible'] - ind['deductible']), max(0, policy['family_deductible'] - fam['deductible']))"
+    },
+    {
+      "id": "AST-151",
+      "kind": "pricing",
+      "before": "min(eligible - ded, policy['copay'])",
+      "after": "max(eligible - ded, policy['copay'])"
+    },
+    {
+      "id": "AST-153",
+      "kind": "pricing",
+      "before": "eligible - ded - copay",
+      "after": "eligible - ded + copay"
+    },
+    {
+      "id": "AST-155",
+      "kind": "pricing",
+      "before": "remaining * policy['payer_bps'] // 10000",
+      "after": "remaining * policy['payer_bps'] * 10000"
+    },
+    {
+      "id": "AST-157",
+      "kind": "pricing",
+      "before": "min(eligible - preliminary, max(0, policy['individual_oop'] - ind['oop']), max(0, policy['family_oop'] - fam['oop']))",
+      "after": "max(eligible - preliminary, max(0, policy['individual_oop'] - ind['oop']), max(0, policy['family_oop'] - fam['oop']))"
+    },
+    {
+      "id": "AST-159",
+      "kind": "pricing",
+      "before": "min(eligible - member, max(0, policy['annual_benefit'] - ind['benefit']))",
+      "after": "max(eligible - member, max(0, policy['annual_benefit'] - ind['benefit']))"
+    },
+    {
+      "id": "AST-161",
+      "kind": "pricing",
+      "before": "eligible - member - payout",
+      "after": "eligible - member + payout"
+    },
+    {
+      "id": "AST-163",
+      "kind": "pricing",
+      "before": "min(ded, member)",
+      "after": "max(ded, member)"
+    },
+    {
+      "id": "AST-177",
+      "kind": "pricing",
+      "before": "[dict(rule_id='BN-002', line_id=x['id'], outcome=x['reason']) for x in rows] + [dict(rule_id='BN-004', outcome='Integer cost sharing and caps calculated'), dict(rule_id='BN-005', outcome='Annual allocation reserved')]",
+      "after": "[dict(rule_id='BN-002', line_id=x['id'], outcome=x['reason']) for x in rows] - [dict(rule_id='BN-004', outcome='Integer cost sharing and caps calculated'), dict(rule_id='BN-005', outcome='Annual allocation reserved')]"
+    },
+    {
+      "id": "AST-214",
+      "kind": "pricing",
+      "before": "max(0, policy['individual_deductible'] - ind['deductible'])",
+      "after": "min(0, policy['individual_deductible'] - ind['deductible'])"
+    },
+    {
+      "id": "AST-215",
+      "kind": "pricing",
+      "before": "max(0, policy['family_deductible'] - fam['deductible'])",
+      "after": "min(0, policy['family_deductible'] - fam['deductible'])"
+    },
+    {
+      "id": "AST-218",
+      "kind": "pricing",
+      "before": "eligible - ded",
+      "after": "eligible + ded"
+    },
+    {
+      "id": "AST-221",
+      "kind": "pricing",
+      "before": "eligible - ded",
+      "after": "eligible + ded"
+    },
+    {
+      "id": "AST-225",
+      "kind": "pricing",
+      "before": "remaining * policy['payer_bps']",
+      "after": "remaining + policy['payer_bps']"
+    },
+    {
+      "id": "AST-230",
+      "kind": "pricing",
+      "before": "eligible - preliminary",
+      "after": "eligible + preliminary"
+    },
+    {
+      "id": "AST-231",
+      "kind": "pricing",
+      "before": "max(0, policy['individual_oop'] - ind['oop'])",
+      "after": "min(0, policy['individual_oop'] - ind['oop'])"
+    },
+    {
+      "id": "AST-232",
+      "kind": "pricing",
+      "before": "max(0, policy['family_oop'] - fam['oop'])",
+      "after": "min(0, policy['family_oop'] - fam['oop'])"
+    },
+    {
+      "id": "AST-235",
+      "kind": "pricing",
+      "before": "eligible - member",
+      "after": "eligible + member"
+    },
+    {
+      "id": "AST-236",
+      "kind": "pricing",
+      "before": "max(0, policy['annual_benefit'] - ind['benefit'])",
+      "after": "min(0, policy['annual_benefit'] - ind['benefit'])"
+    },
+    {
+      "id": "AST-238",
+      "kind": "pricing",
+      "before": "eligible - member",
+      "after": "eligible + member"
+    },
+    {
+      "id": "AST-294",
+      "kind": "pricing",
+      "before": "ind[k] - start[k]",
+      "after": "ind[k] + start[k]"
+    },
+    {
+      "id": "AST-321",
+      "kind": "pricing",
+      "before": "policy['individual_deductible'] - ind['deductible']",
+      "after": "policy['individual_deductible'] + ind['deductible']"
+    },
+    {
+      "id": "AST-324",
+      "kind": "pricing",
+      "before": "policy['family_deductible'] - fam['deductible']",
+      "after": "policy['family_deductible'] + fam['deductible']"
+    },
+    {
+      "id": "AST-345",
+      "kind": "pricing",
+      "before": "policy['individual_oop'] - ind['oop']",
+      "after": "policy['individual_oop'] + ind['oop']"
+    },
+    {
+      "id": "AST-348",
+      "kind": "pricing",
+      "before": "policy['family_oop'] - fam['oop']",
+      "after": "policy['family_oop'] + fam['oop']"
+    },
+    {
+      "id": "AST-355",
+      "kind": "pricing",
+      "before": "policy['annual_benefit'] - ind['benefit']",
+      "after": "policy['annual_benefit'] + ind['benefit']"
+    },
+    {
+      "id": "LIFE-revision",
+      "kind": "lifecycle",
+      "description": "Incorrect stored revision"
+    },
+    {
+      "id": "LIFE-events",
+      "kind": "lifecycle",
+      "description": "Missing stored event"
+    },
+    {
+      "id": "LIFE-state",
+      "kind": "lifecycle",
+      "description": "Payment leaves adjudicated state"
+    },
+    {
+      "id": "LEDGER-duplicate",
+      "kind": "ledger",
+      "description": "Duplicate persisted payment"
+    },
+    {
+      "id": "LEDGER-sign",
+      "kind": "ledger",
+      "description": "Reversal credit has wrong sign"
+    },
+    {
+      "id": "LEDGER-adjust",
+      "kind": "ledger",
+      "description": "Adjustment credit omitted"
+    },
+    {
+      "id": "AUTH-owner",
+      "kind": "authorization",
+      "description": "Ownership check bypassed"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "AB-J89-individual",
+      "kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-218",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238",
+        "AST-294",
+        "AST-321",
+        "AST-345",
+        "AST-355",
+        "LEDGER-duplicate",
+        "LEDGER-sign",
+        "LIFE-events",
+        "LIFE-revision",
+        "LIFE-state"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-153",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-221",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-225",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-230",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-321",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-324",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-345",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "member_cents",
+              "noncovered_cents",
+              "individual_oop",
+              "family_oop"
+            ]
+          }
+        },
+        {
+          "id": "AST-348",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-355",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-events",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "event_count"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-state",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "state"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "ledger_cents",
+              "ledger_count"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": false,
+          "witness": {
+            "step": 5,
+            "fields": [
+              "ledger_cents"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": true,
+          "witness": null
+        }
+      ],
+      "unique_kills": [
+        "AST-294",
+        "AST-355"
+      ]
+    },
+    {
+      "case_id": "AB-J89-adjust",
+      "kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238",
+        "AST-321",
+        "AST-345",
+        "LEDGER-adjust",
+        "LEDGER-duplicate",
+        "LIFE-events",
+        "LIFE-revision",
+        "LIFE-state"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-153",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-221",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-225",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-230",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-321",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-324",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-345",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-348",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-355",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-events",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "event_count"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-state",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "state"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "ledger_cents",
+              "ledger_count"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "ledger_cents",
+              "ledger_count"
+            ]
+          }
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": true,
+          "witness": null
+        }
+      ],
+      "unique_kills": [
+        "LEDGER-adjust"
+      ]
+    },
+    {
+      "case_id": "AB-J89-reverse",
+      "kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238",
+        "LEDGER-duplicate",
+        "LEDGER-sign",
+        "LIFE-events",
+        "LIFE-revision",
+        "LIFE-state"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-153",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "member_cents",
+              "noncovered_cents",
+              "individual_oop",
+              "family_oop"
+            ]
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-221",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-225",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-230",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "member_cents",
+              "noncovered_cents",
+              "individual_deductible",
+              "individual_oop",
+              "family_deductible",
+              "family_oop"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "member_cents",
+              "noncovered_cents",
+              "individual_deductible",
+              "individual_oop",
+              "family_deductible",
+              "family_oop"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-321",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-324",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-345",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-348",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-355",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-events",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "event_count"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-state",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "state"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "ledger_cents",
+              "ledger_count"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "ledger_cents"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": true,
+          "witness": null
+        }
+      ],
+      "unique_kills": []
+    },
+    {
+      "case_id": "AB-J89-family",
+      "kills": [
+        "AST-149",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238",
+        "AST-348",
+        "LEDGER-duplicate",
+        "LEDGER-sign",
+        "LIFE-events",
+        "LIFE-revision",
+        "LIFE-state"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-153",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-221",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-225",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-230",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-321",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-324",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-345",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-348",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-355",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-events",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "event_count"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-state",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "state"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "ledger_cents",
+              "ledger_count"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": false,
+          "witness": {
+            "step": 5,
+            "fields": [
+              "ledger_cents"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": true,
+          "witness": null
+        }
+      ],
+      "unique_kills": [
+        "AST-348"
+      ]
+    },
+    {
+      "case_id": "AB-J89-appeal",
+      "kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238",
+        "LEDGER-duplicate",
+        "LIFE-events",
+        "LIFE-revision",
+        "LIFE-state"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-153",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-221",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-225",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-230",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-321",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-324",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-345",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-348",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-355",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "revision"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-events",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "event_count"
+            ]
+          }
+        },
+        {
+          "id": "LIFE-state",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "state"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "ledger_cents",
+              "ledger_count"
+            ]
+          }
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": true,
+          "witness": null
+        }
+      ],
+      "unique_kills": []
+    },
+    {
+      "case_id": "AB-J89-rejection",
+      "kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238",
+        "AUTH-owner"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-153",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-221",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-225",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-230",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-321",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-324",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-345",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-348",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-355",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-events",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-state",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": false,
+          "witness": {
+            "step": 4,
+            "fields": [
+              "status",
+              "error"
+            ]
+          }
+        }
+      ],
+      "unique_kills": [
+        "AUTH-owner"
+      ]
+    },
+    {
+      "case_id": "AB-J89-year",
+      "kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-153",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-221",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-225",
+          "passed": false,
+          "witness": {
+            "step": 2,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-230",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-321",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-324",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-345",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-348",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-355",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-events",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-state",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": true,
+          "witness": null
+        }
+      ],
+      "unique_kills": []
+    },
+    {
+      "case_id": "AB-J89-repeat-appeal",
+      "kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-153",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-221",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-225",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-230",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-321",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-324",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-345",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-348",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-355",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-events",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-state",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": true,
+          "witness": null
+        }
+      ],
+      "unique_kills": []
+    },
+    {
+      "case_id": "AB-J89-family-ded",
+      "kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-218",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238",
+        "AST-324"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-153",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-221",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-225",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-230",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-321",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-324",
+          "passed": false,
+          "witness": {
+            "step": 3,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-345",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-348",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-355",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-events",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-state",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": true,
+          "witness": null
+        }
+      ],
+      "unique_kills": [
+        "AST-324"
+      ]
+    },
+    {
+      "case_id": "AB-J89-other",
+      "kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238",
+        "AST-67"
+      ],
+      "trials": [
+        {
+          "id": "AST-67",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-149",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-151",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-153",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-155",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-157",
+          "passed": false,
+          "witness": {
+            "exception": "RuntimeError"
+          }
+        },
+        {
+          "id": "AST-159",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-161",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-163",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "individual_deductible",
+              "family_deductible"
+            ]
+          }
+        },
+        {
+          "id": "AST-177",
+          "passed": false,
+          "witness": {
+            "exception": "TypeError"
+          }
+        },
+        {
+          "id": "AST-214",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-215",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-218",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-221",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-225",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-230",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_oop",
+              "individual_benefit",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-231",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-232",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "member_cents",
+              "individual_deductible",
+              "individual_oop",
+              "individual_benefit",
+              "family_deductible",
+              "family_oop",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-235",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-236",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "payout_cents",
+              "noncovered_cents",
+              "individual_benefit",
+              "family_benefit"
+            ]
+          }
+        },
+        {
+          "id": "AST-238",
+          "passed": false,
+          "witness": {
+            "step": 1,
+            "fields": [
+              "noncovered_cents"
+            ]
+          }
+        },
+        {
+          "id": "AST-294",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-321",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-324",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-345",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-348",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AST-355",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-revision",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-events",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LIFE-state",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-duplicate",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-sign",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "LEDGER-adjust",
+          "passed": true,
+          "witness": null
+        },
+        {
+          "id": "AUTH-owner",
+          "passed": true,
+          "witness": null
+        }
+      ],
+      "unique_kills": [
+        "AST-67"
+      ]
+    }
+  ],
+  "duplicates": [],
+  "minimal_greedy_cover": [
+    {
+      "case_id": "AB-J89-individual",
+      "new_kills": [
+        "AST-149",
+        "AST-151",
+        "AST-153",
+        "AST-155",
+        "AST-157",
+        "AST-159",
+        "AST-161",
+        "AST-163",
+        "AST-177",
+        "AST-214",
+        "AST-215",
+        "AST-218",
+        "AST-221",
+        "AST-225",
+        "AST-230",
+        "AST-231",
+        "AST-232",
+        "AST-235",
+        "AST-236",
+        "AST-238",
+        "AST-294",
+        "AST-321",
+        "AST-345",
+        "AST-355",
+        "LEDGER-duplicate",
+        "LEDGER-sign",
+        "LIFE-events",
+        "LIFE-revision",
+        "LIFE-state"
+      ]
+    },
+    {
+      "case_id": "AB-J89-adjust",
+      "new_kills": [
+        "LEDGER-adjust"
+      ]
+    },
+    {
+      "case_id": "AB-J89-family",
+      "new_kills": [
+        "AST-348"
+      ]
+    },
+    {
+      "case_id": "AB-J89-rejection",
+      "new_kills": [
+        "AUTH-owner"
+      ]
+    },
+    {
+      "case_id": "AB-J89-family-ded",
+      "new_kills": [
+        "AST-324"
+      ]
+    },
+    {
+      "case_id": "AB-J89-other",
+      "new_kills": [
+        "AST-67"
+      ]
+    }
+  ],
+  "by_kind": {
+    "pricing": {
+      "total": 27,
+      "detected": 27
+    },
+    "lifecycle": {
+      "total": 3,
+      "detected": 3
+    },
+    "ledger": {
+      "total": 3,
+      "detected": 3
+    },
+    "authorization": {
+      "total": 1,
+      "detected": 1
+    }
+  },
+  "scope": "Trusted persisted dependency mutations in disposable stores, not AI-generated executable code. Greedy cover is not proof of a globally minimal suite; survivor equivalence is not assumed."
+}
