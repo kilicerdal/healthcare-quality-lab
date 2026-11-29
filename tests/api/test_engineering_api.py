@@ -26,3 +26,10 @@ def test_unresolved_assistant_call_blocks_new_inference_until_acknowledged(clien
  r=client.post(BASE+'/assist',json=request);assert r.json['state']=='unresolved'
  assert client.post(BASE+'/assist',json=request).status_code==409 and p.calls==1
  assert client.post(BASE+'/acknowledge/'+r.json['id'],json=dict(acknowledge_unknown_backend=True)).status_code==200
+
+def test_evidence_download_whitelists_public_files_and_verifies_zip(client):
+ import zipfile,io
+ response=client.get(BASE+'/export?selection=backlog');assert response.status_code==200 and 'attachment' in response.headers['Content-Disposition']
+ with zipfile.ZipFile(io.BytesIO(response.data)) as archive:assert 'evidence-manifest.json' in archive.namelist() and 'docs/V8.8_V9.3_BACKLOG.json' in archive.namelist()
+ assert client.get(BASE+'/export?selection=../../.local/secrets').status_code==400
+ assert client.post(BASE+'/design',json=[]).status_code==400

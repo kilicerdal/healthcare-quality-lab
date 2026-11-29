@@ -2,7 +2,7 @@
 import json,threading
 from pathlib import Path
 from uuid import uuid4
-from flask import jsonify,g,render_template
+from flask import jsonify,g,render_template,request,send_file
 from healthcare_quality.ai_studio import ExperimentStore,StudioError,now
 from healthcare_quality.ai_schema import MODELS
 from healthcare_quality.ollama_provider import CompactExpectationProvider
@@ -27,12 +27,15 @@ def register(app,body):
   return jsonify(records=records)
  @app.post('/api/advanced/engineering/design')
  def engineering_design():
-  b=body();data=saved();case=next((c for c in data.get('input_cases',[]) if c['id']==b.get('case_id')),None)
+  b=body()
+  if not isinstance(b,dict) or set(b)!={'case_id'}:raise StudioError('INVALID_REQUEST','Select one saved case')
+  data=saved();case=next((c for c in data.get('input_cases',[]) if c['id']==b.get('case_id')),None)
   if not case:raise StudioError('INVALID_REQUEST','Choose a saved input case')
   return jsonify(design_review(case))
  @app.post('/api/advanced/engineering/rule-review')
  def engineering_rule_review():
   b=body()
+  if not isinstance(b,dict):raise StudioError('INVALID_REQUEST','Provide a review object')
   try:r=signoff(b,getattr(g,'identity',None),'framework-automation')
   except ValueError as e:raise StudioError('REVIEW_REQUIRED',str(e),403)
   r.update(id=uuid4().hex,created_at=now(),kind='independent_rule_review');store.create(r);return jsonify(r),201
@@ -66,3 +69,16 @@ def register(app,body):
   r['state']='acknowledged_unknown';r['acknowledged_by']=getattr(g,'identity',None) or 'local-engineering-operator'
   with store.transaction() as db:store.save(db,r)
   return jsonify(r)
+
+ @app.get('/api/advanced/engineering/export')
+ def engineering_export():
+  import tempfile,io
+  from tools.evidence_bundle import build
+  registry={'summary':ROOT/'artifacts/v9.3/engineering.json','backlog':ROOT/'docs/V8.8_V9.3_BACKLOG.json','report':ROOT/'docs/V9.3_REPORT.html'}
+  keys=request.args.getlist('selection')
+  if not keys or len(keys)>3 or len(set(keys))!=len(keys) or any(k not in registry for k in keys):raise StudioError('INVALID_REQUEST','Select explicit summary/backlog/report resources')
+  paths=[registry[k] for k in keys]
+  if any(not p.is_file() for p in paths):raise StudioError('NOT_FOUND','Selected evidence not recorded yet',404)
+  with tempfile.TemporaryDirectory(prefix='hql-export-') as tmp:
+   path=Path(tmp)/'evidence.zip';build(paths,path);payload=path.read_bytes()
+  return send_file(io.BytesIO(payload),mimetype='application/zip',as_attachment=True,download_name='healthcare-quality-lab-review.zip')

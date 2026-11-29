@@ -11,11 +11,12 @@ def main():
   from healthcare_quality.reliability_evidence import build,seal
   result=seal(build(a.build));save(ROOT/'artifacts/v8.7/dashboard.json',result);print('Saved integrity-sealed dashboard; zero model calls.');return 0
  if a.fault_demo:
-  target=ROOT/'artifacts/v8.7/known-fault-demo.json'
+  from uuid import uuid4
+  target=ROOT/'artifacts/v9.2/demos'/('known-fault-'+uuid4().hex+'.json')
   result=subprocess.run([sys.executable,'-m','tools.investigate','--output',str(target)],cwd=ROOT,timeout=60)
   return result.returncode
  result=start(ROOT/'.local/demo-v830',8902)
  if result.get('version')!=__version__:
   stop(ROOT/'.local/demo-v830',8902);result=start(ROOT/'.local/demo-v830',8902)
- result['url']='http://127.0.0.1:8902/reliability';result['live_model_calls']=0;print(json.dumps(result,indent=2));return 0
+ result['url']='http://127.0.0.1:8902/engineering';result['live_model_calls']=0;print(json.dumps(result,indent=2));return 0
 if __name__=='__main__':raise SystemExit(main())
