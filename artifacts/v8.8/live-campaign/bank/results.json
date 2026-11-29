@@ -1,0 +1,343 @@
+{
+  "source_hash": "095f2500de7bf97f3f457081c9d76ce0b466af2609b80da1ae592f954a3234b8",
+  "plan_hash": "058753d4d90b9520bf77cc42aad6f149b8d7cdecf8d59bb41619b6917b1424ff",
+  "entries": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-000",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "6a0ec1d517a9d3f3e817bde480218b9c0e9cbe75c36fcfd0e5d803f13e944825",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "00-AB-H91-000.json",
+      "sha256": "3d26e4845d38c5efbc587a73c67034ecf5035b4febc9e034c90b58336aa16722",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 5.0325
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-001",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "0e3a2ff2c3bcfc8377d5dc3440d9c7a17a6d7dcba566ee68b6bff7cc7ea89af5",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "01-AB-H91-001.json",
+      "sha256": "9449c42ef30e124de679d9a1cade888850390692cc6cff8277cac6bb88760b6b",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.85915
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-002",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "2afb95832d79fce5614e2a432e30e9c4184f740d0d0667332d6c6b80fd66ad39",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "02-AB-H91-002.json",
+      "sha256": "a083b4e1745976f681ac6ba7f50233ebefa5af58ac721b982e485e4e95ba0f8e",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.40475
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-003",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "59f72d35aa2b5081611a93cedf05563c446904cd4e4f42ab940100ed58c5c686",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "03-AB-H91-003.json",
+      "sha256": "1fe5b6860d537ac9e6813c85ca7b9bd4272c8c6fbab6d9fe8f9d0b6eb9c0ad41",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.80396
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-004",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "15e0c1dcda7e88f3d394b1991a3a348be3fce295715ec3baaede84e7c9c23ffb",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "04-AB-H91-004.json",
+      "sha256": "b7ba4e141e34cf0ae19c7b78deac9a7061fcb3e03dd41d5f2a9bcd3fba2bd4be",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 2.06981
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-005",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "31e39f7a7fd9bba4e738171ff3b9ab0dcb2bd52e7405618ae78820f011f817bc",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "05-AB-H91-005.json",
+      "sha256": "52dd2c207b47c278b96b64e911604a243c18cd7be1039d334e062586637d2e5b",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.8545399999999999
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-006",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "c8903b8533408ed4b4e93cd18173e5adcecf86610b3818b77fb9443abb67cdec",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "06-AB-H91-006.json",
+      "sha256": "2557809b45158816ad5ce3ebf734a4595b31ec2df0d77b40779a6fc35876b374",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.5050599999999998
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-007",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "b3bfeb134cb3416937eb3550397d44db10651d88689b4db49c8f79ed5a166493",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "07-AB-H91-007.json",
+      "sha256": "bc8b1b1ad9de98f5d3e76790becfaa136b3f234d044e0c0c6ce7724fe02eae68",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.78901
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-008",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "f81148c95a82c77b35d508d08b24e2c54b88e50cfe6bc06ffbbd0da5f36775f8",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "08-AB-H91-008.json",
+      "sha256": "f8a38c10d1557890c20e45dce5fb6eed71c56b6610a4e9d4e581a26e39adf01a",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.77315
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-009",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "f5ce6294eb01364ae833211fdc7984425b5579dfd1f09eea9155f58ab2e74bbe",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "09-AB-H91-009.json",
+      "sha256": "40aae9df8d9195c48d26e07d1a82ca6f04ec3a8b41e0b667fac703a4657b49bd",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.4178499999999998
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-010",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "e0f522c9db15ef2c889fdec51c186fce4cbf4b48ca22cb98970385508ccb91e9",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "10-AB-H91-010.json",
+      "sha256": "6458350f6eda024c61e8d93188ea36113a4cd8620cc99f5c5cd97e28666a83f1",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.69333
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-011",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "267ecf6272dbd194b8cb0f581d5cc67f9773cd2337eb0f853f4511d42101603d",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "11-AB-H91-011.json",
+      "sha256": "214c0b0d9f520280101ee69dc0ab7e908e174a1247ea285fd9a5210650df4a54",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.3212000000000002
+    }
+  ],
+  "assessment": {
+    "planned": 12,
+    "assessed": 12,
+    "passed": 0,
+    "unique_new_inputs": 12,
+    "interval": {
+      "lower": 2.7755575615628914e-17,
+      "upper": 0.24249400665524085,
+      "n": 12,
+      "method": "Wilson95; independent-trial assumption may not hold for repeated model inputs"
+    }
+  },
+  "by_model": {
+    "qwen2.5-coder:3b": {
+      "planned": 12,
+      "assessed": 12,
+      "passed": 0,
+      "interval": {
+        "lower": 2.7755575615628914e-17,
+        "upper": 0.24249400665524085,
+        "n": 12,
+        "method": "Wilson95; independent-trial assumption may not hold for repeated model inputs"
+      }
+    }
+  },
+  "repeats": [],
+  "prompt_comparisons": [],
+  "counts": {
+    "abstained": 12
+  },
+  "timeouts": 0,
+  "actual_calls": 12,
+  "elapsed_seconds": 24.85,
+  "repaired": 0,
+  "complete": true,
+  "qualified": false,
+  "scope": "Tiny paired assessment; model groups/co-dependent inputs are not an independent large sample. Explicit abstentions and all unattempted trials remain visible. No automatic qualification."
+}

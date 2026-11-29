@@ -5,491 +5,1145 @@
       "id": 1,
       "title": "Partial-copay predictions",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Original live outcomes retained separately; a software change does not guarantee every model trial succeeds. The instruction-block comparison does not isolate individual clauses."
     },
     {
       "id": 2,
       "title": "Per-claim state separation",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Original live outcomes retained separately; a software change does not guarantee every model trial succeeds. The instruction-block comparison does not isolate individual clauses."
     },
     {
       "id": 3,
       "title": "Member/family balance separation",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Original live outcomes retained separately; a software change does not guarantee every model trial succeeds. The instruction-block comparison does not isolate individual clauses."
     },
     {
       "id": 4,
       "title": "Complex-case timeout reduction",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Original live outcomes retained separately; a software change does not guarantee every model trial succeeds. The instruction-block comparison does not isolate individual clauses."
     },
     {
       "id": 5,
       "title": "Adjustment and appeal assessment",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Original live outcomes retained separately; a software change does not guarantee every model trial succeeds. The instruction-block comparison does not isolate individual clauses."
     },
     {
       "id": 6,
       "title": "Public calculation worksheets",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 7,
       "title": "Internal consistency checks",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_metrics.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 8,
       "title": "Precise failure classification",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_metrics.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 9,
       "title": "Prompt regression checks",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Original live outcomes retained separately; a software change does not guarantee every model trial succeeds. The instruction-block comparison does not isolate individual clauses."
     },
     {
       "id": 10,
       "title": "Explicit abstention",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 11,
       "title": "Larger input bank",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py:holdout"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 12,
       "title": "Cross-study exposure tracking",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_exposure.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 13,
       "title": "Frozen evaluation plans",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 14,
       "title": "Representative repeat trials",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Original live outcomes retained separately; a software change does not guarantee every model trial succeeds. The instruction-block comparison does not isolate individual clauses."
     },
     {
       "id": 15,
       "title": "Accuracy uncertainty intervals",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_metrics.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 16,
       "title": "Equal-budget model comparison",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Original live outcomes retained separately; a software change does not guarantee every model trial succeeds. The instruction-block comparison does not isolate individual clauses."
     },
     {
       "id": 17,
       "title": "Controlled prompt comparison",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_generation.py",
+        "tools/engineering_study.py",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Original live outcomes retained separately; a software change does not guarantee every model trial succeeds. The instruction-block comparison does not isolate individual clauses."
     },
     {
       "id": 18,
       "title": "Separate original/retry/resume/repair outcomes",
       "stage": "v8.8",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.8/stage-acceptance.json",
+        "docs/V8.8_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_metrics.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 19,
       "title": "Independent rule-review workflow",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_review.py",
+        "healthcare_quality/engineering_api.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Authenticated review workflow implemented/tested. Actual independent human sign-off remains pending."
     },
     {
       "id": 20,
       "title": "Explicit promotion criteria",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_review.py",
+        "healthcare_quality/engineering_api.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Promotion remains blocked until declared empirical criteria and independent human review are satisfied."
     },
     {
       "id": 21,
       "title": "Medicare A scenarios",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 22,
       "title": "Medicare B scenarios",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 23,
       "title": "Advantage Part C scenarios",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 24,
       "title": "Part D scenarios",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 25,
       "title": "Commercial PPO/HMO comparison",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 26,
       "title": "Dental and vision scenarios",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 27,
       "title": "Effective/termination/plan changes",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 28,
       "title": "Authorization correction journeys",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 29,
       "title": "Other-payer boundaries",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 30,
       "title": "Policy-version comparison",
       "stage": "v9.1",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.1/stage-acceptance.json",
+        "docs/V9.1_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_domains.py",
+        "tests/api/test_policy_boundaries.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 31,
       "title": "Same-member multiple claims",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 32,
       "title": "Partial deductible across claims",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 33,
       "title": "Individual OOP exhaustion",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 34,
       "title": "Annual benefit exhaustion",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 35,
       "title": "Shared-family journeys",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 36,
       "title": "Earlier reversal preserves later claims",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 37,
       "title": "Paid adjustment ledger",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 38,
       "title": "Appeal/rejection readbacks",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 39,
       "title": "Service-year boundaries",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 40,
       "title": "Concurrent claim submissions",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_journeys.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 41,
       "title": "Six survivor investigation",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 42,
       "title": "Prior individual usage witnesses",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 43,
       "title": "Lifecycle mutations",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 44,
       "title": "Ledger mutations",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 45,
       "title": "Authorization mutations",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 46,
       "title": "Detection by scenario family",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 47,
       "title": "Unique contribution ranking",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 48,
       "title": "Semantic duplicates",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 49,
       "title": "Bounded failure reduction",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 50,
       "title": "Assertion completeness",
       "stage": "v8.9",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v8.9/stage-acceptance.json",
+        "docs/V8.9_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_faults.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 51,
       "title": "Structured mismatch view",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_assistant.py",
+        "healthcare_quality/engineering_api.py",
+        "healthcare_quality/static/engineering.js"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 52,
       "title": "Account timeline",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_assistant.py",
+        "healthcare_quality/engineering_api.py",
+        "healthcare_quality/static/engineering.js"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 53,
       "title": "Applicable rule links",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_assistant.py",
+        "healthcare_quality/engineering_api.py",
+        "healthcare_quality/static/engineering.js"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 54,
       "title": "Optional grounded explanations",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_assistant.py",
+        "healthcare_quality/engineering_api.py",
+        "healthcare_quality/static/engineering.js"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 55,
       "title": "Explanation quality rubric",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_assistant.py",
+        "healthcare_quality/engineering_api.py",
+        "healthcare_quality/static/engineering.js"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 56,
       "title": "AI coverage-gap suggestions",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_assistant.py",
+        "healthcare_quality/engineering_api.py",
+        "healthcare_quality/static/engineering.js"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 57,
       "title": "Pre-inference design review",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_assistant.py",
+        "healthcare_quality/engineering_api.py",
+        "healthcare_quality/static/engineering.js"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 58,
       "title": "Read-only investigation",
       "stage": "v9.0",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.0/stage-acceptance.json",
+        "docs/V9.0_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_assistant.py",
+        "healthcare_quality/engineering_api.py",
+        "healthcare_quality/static/engineering.js"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 59,
       "title": "Readable status labels",
       "stage": "v9.2",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.2/stage-acceptance.json",
+        "docs/V9.2_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/templates/engineering.html",
+        "healthcare_quality/static/engineering.js",
+        "tools/reliability_showcase.py",
+        "tools/evidence_bundle.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 60,
       "title": "Headline completeness",
       "stage": "v9.2",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.2/stage-acceptance.json",
+        "docs/V9.2_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/templates/engineering.html",
+        "healthcare_quality/static/engineering.js",
+        "tools/reliability_showcase.py",
+        "tools/evidence_bundle.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 61,
       "title": "Plan/service/rule/model/outcome filters",
       "stage": "v9.2",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.2/stage-acceptance.json",
+        "docs/V9.2_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/templates/engineering.html",
+        "healthcare_quality/static/engineering.js",
+        "tools/reliability_showcase.py",
+        "tools/evidence_bundle.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 62,
       "title": "Version comparisons",
       "stage": "v9.2",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.2/stage-acceptance.json",
+        "docs/V9.2_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/templates/engineering.html",
+        "healthcare_quality/static/engineering.js",
+        "tools/reliability_showcase.py",
+        "tools/evidence_bundle.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 63,
       "title": "Recruiter walkthrough",
       "stage": "v9.2",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.2/stage-acceptance.json",
+        "docs/V9.2_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/templates/engineering.html",
+        "healthcare_quality/static/engineering.js",
+        "tools/reliability_showcase.py",
+        "tools/evidence_bundle.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 64,
       "title": "Repeatable one-command fault demo",
       "stage": "v9.2",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.2/stage-acceptance.json",
+        "docs/V9.2_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/templates/engineering.html",
+        "healthcare_quality/static/engineering.js",
+        "tools/reliability_showcase.py",
+        "tools/evidence_bundle.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 65,
       "title": "Reviewable evidence exports",
       "stage": "v9.2",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.2/stage-acceptance.json",
+        "docs/V9.2_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/templates/engineering.html",
+        "healthcare_quality/static/engineering.js",
+        "tools/reliability_showcase.py",
+        "tools/evidence_bundle.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 66,
       "title": "Firefox retrieval investigation",
       "stage": "v9.3",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.3/stage-acceptance.json",
+        "docs/V9.3_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/static/evaluation.js",
+        "tests/e2e/test_retrieval_readiness.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability.",
+      "empirical_limit": "Readiness/busy feedback and failure traces added; the old intermittent Firefox root cause is not claimed conclusively proven."
     },
     {
       "id": 67,
       "title": "Distinct CI gates",
       "stage": "v9.3",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.3/stage-acceptance.json",
+        "docs/V9.3_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/live-ai.yml",
+        "tools/engineering_campaign.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 68,
       "title": "Strict evidence compatibility",
       "stage": "v9.3",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.3/stage-acceptance.json",
+        "docs/V9.3_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "tools/engineering_acceptance.py:load_study",
+        "healthcare_quality/reliability_evidence.py",
+        "tools/evidence_bundle.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 69,
       "title": "Release with saved dashboard evidence",
       "stage": "v9.3",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.3/stage-acceptance.json",
+        "docs/V9.3_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "tools/rehearse.py",
+        "tools/engineering_acceptance.py",
+        ".github/workflows/ci.yml"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     },
     {
       "id": 70,
       "title": "Disposable recovery exercise",
       "stage": "v9.3",
-      "status": "planned",
-      "evidence": []
+      "status": "implemented",
+      "evidence": [
+        "artifacts/v9.3/stage-acceptance.json",
+        "docs/V9.3_REPORT.md",
+        "artifacts/v9.3/local-verification.json"
+      ],
+      "components": [
+        "healthcare_quality/lab_recovery.py",
+        "tools/resilience.py",
+        "tools/rehearse.py"
+      ],
+      "acceptance_scope": "Feature implementation and engineering checks; not a blanket claim of model reliability."
     }
   ]
 }

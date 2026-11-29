@@ -1,0 +1,950 @@
+{
+  "kind": "sealed-v88-v93-study",
+  "source_hash": "095f2500de7bf97f3f457081c9d76ce0b466af2609b80da1ae592f954a3234b8",
+  "code_commit": "3e500e3ebf851d2a8c8ca5b6a501ec4b366c4374",
+  "cohort_hash": "9a1dfb75042289a2d93882f2f9174be2b039e6c1a2cdf04ec42a488edde6eff7",
+  "cohort": {
+    "version": "scoped-cohort-v88-1",
+    "tasks": [
+      {
+        "id": "D88-copay",
+        "split": "historical_exposed",
+        "plan": {
+          "objective": "Predict complete synthetic observations without feedback",
+          "risk": "financial",
+          "case": {
+            "id": "AB-R87-02",
+            "title": "Deductible just above",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-003",
+              "BN-004",
+              "BN-005",
+              "BN-006",
+              "BN-007"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-R87-02",
+                  "member_id": "M100",
+                  "plan_id": "commercial_ppo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 10007
+                    }
+                  ],
+                  "operation_key": "CLAIM-R87-02-submit-1"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D88-family",
+        "split": "historical_exposed",
+        "plan": {
+          "objective": "Predict complete synthetic observations without feedback",
+          "risk": "financial",
+          "case": {
+            "id": "AB-R87-10",
+            "title": "Shared family deductible across three members",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-003",
+              "BN-004",
+              "BN-005",
+              "BN-006",
+              "BN-007"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-R87-10-0",
+                  "member_id": "M100",
+                  "plan_id": "commercial_ppo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 10003
+                    }
+                  ],
+                  "operation_key": "CLAIM-R87-10-0-submit-0"
+                }
+              },
+              {
+                "action": "submit",
+                "actor": "customer-m200",
+                "data": {
+                  "claim_id": "CLAIM-R87-10-1",
+                  "member_id": "M200",
+                  "plan_id": "commercial_ppo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 10009
+                    }
+                  ],
+                  "operation_key": "CLAIM-R87-10-1-submit-1"
+                }
+              },
+              {
+                "action": "submit",
+                "actor": "customer-m300",
+                "data": {
+                  "claim_id": "CLAIM-R87-10-2",
+                  "member_id": "M300",
+                  "plan_id": "commercial_ppo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 47123
+                    }
+                  ],
+                  "operation_key": "CLAIM-R87-10-2-submit-2"
+                }
+              },
+              {
+                "action": "read",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-R87-10-0"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D88-adjust",
+        "split": "historical_exposed",
+        "plan": {
+          "objective": "Predict complete synthetic observations without feedback",
+          "risk": "financial",
+          "case": {
+            "id": "AB-R87-11",
+            "title": "Paid adjustment then reversal restores original allocation",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-003",
+              "BN-004",
+              "BN-005",
+              "BN-006",
+              "BN-007"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-R87-11",
+                  "member_id": "M100",
+                  "plan_id": "commercial_ppo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 77431
+                    }
+                  ],
+                  "operation_key": "CLAIM-R87-11-submit-1"
+                }
+              },
+              {
+                "action": "pay",
+                "actor": "finance-demo",
+                "data": {
+                  "claim_id": "CLAIM-R87-11",
+                  "expected_revision": 1,
+                  "operation_key": "CLAIM-R87-11-pay-2"
+                }
+              },
+              {
+                "action": "adjust",
+                "actor": "adjuster-demo",
+                "data": {
+                  "claim_id": "CLAIM-R87-11",
+                  "expected_revision": 2,
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 53213
+                    }
+                  ],
+                  "operation_key": "CLAIM-R87-11-adjust-3",
+                  "note": "Synthetic stateful reliability study"
+                }
+              },
+              {
+                "action": "reverse",
+                "actor": "finance-demo",
+                "data": {
+                  "claim_id": "CLAIM-R87-11",
+                  "expected_revision": 3,
+                  "operation_key": "CLAIM-R87-11-reverse-4",
+                  "note": "Synthetic stateful reliability study"
+                }
+              },
+              {
+                "action": "read",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-R87-11"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "D88-appeal",
+        "split": "historical_exposed",
+        "plan": {
+          "objective": "Predict complete synthetic observations without feedback",
+          "risk": "financial",
+          "case": {
+            "id": "AB-R87-12",
+            "title": "Appeal resolution corrects network facts",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-003",
+              "BN-004",
+              "BN-005",
+              "BN-006",
+              "BN-007"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-R87-12",
+                  "member_id": "M100",
+                  "plan_id": "commercial_hmo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 51113,
+                      "in_network": false
+                    }
+                  ],
+                  "operation_key": "CLAIM-R87-12-submit-1"
+                }
+              },
+              {
+                "action": "appeal",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-R87-12",
+                  "expected_revision": 1,
+                  "operation_key": "CLAIM-R87-12-appeal-2",
+                  "note": "Synthetic stateful reliability study"
+                }
+              },
+              {
+                "action": "resolve",
+                "actor": "adjuster-demo",
+                "data": {
+                  "claim_id": "CLAIM-R87-12",
+                  "expected_revision": 2,
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 51113,
+                      "in_network": true
+                    }
+                  ],
+                  "operation_key": "CLAIM-R87-12-resolve-3",
+                  "note": "Synthetic stateful reliability study"
+                }
+              },
+              {
+                "action": "pay",
+                "actor": "finance-demo",
+                "data": {
+                  "claim_id": "CLAIM-R87-12",
+                  "expected_revision": 3,
+                  "operation_key": "CLAIM-R87-12-pay-4"
+                }
+              },
+              {
+                "action": "read",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-R87-12"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "H88-copay",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict complete synthetic observations without feedback",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H88-copay",
+            "title": "New sealed H88-copay",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-003",
+              "BN-004",
+              "BN-005",
+              "BN-006",
+              "BN-007"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-H88-copay",
+                  "member_id": "M100",
+                  "plan_id": "commercial_ppo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 10013
+                    }
+                  ],
+                  "operation_key": "H88-copay-operation-0"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "H88-family",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict complete synthetic observations without feedback",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H88-family",
+            "title": "New sealed H88-family",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-003",
+              "BN-004",
+              "BN-005",
+              "BN-006",
+              "BN-007"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-H88-family-0",
+                  "member_id": "M100",
+                  "plan_id": "commercial_ppo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 6203
+                    }
+                  ],
+                  "operation_key": "H88-family-operation-0"
+                }
+              },
+              {
+                "action": "submit",
+                "actor": "customer-m200",
+                "data": {
+                  "claim_id": "CLAIM-H88-family-1",
+                  "member_id": "M200",
+                  "plan_id": "commercial_ppo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 7351
+                    }
+                  ],
+                  "operation_key": "H88-family-operation-1"
+                }
+              },
+              {
+                "action": "submit",
+                "actor": "customer-m300",
+                "data": {
+                  "claim_id": "CLAIM-H88-family-2",
+                  "member_id": "M300",
+                  "plan_id": "commercial_ppo",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 54839
+                    }
+                  ],
+                  "operation_key": "H88-family-operation-2"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "request_multiplier": 1,
+    "target": {
+      "minimum_unique_fresh": 12,
+      "first_attempt_percent": 80
+    }
+  },
+  "bank": null,
+  "trials": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "D88-copay",
+      "role": "development"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "D88-family",
+      "role": "development"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "D88-adjust",
+      "role": "development"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "D88-appeal",
+      "role": "development"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "H88-family",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "repeat"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "control",
+      "task": "D88-copay",
+      "role": "prompt_comparison"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-copay",
+      "role": "development"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-family",
+      "role": "development"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-adjust",
+      "role": "development"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-appeal",
+      "role": "development"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-family",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "repeat"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "control",
+      "task": "D88-copay",
+      "role": "prompt_comparison"
+    }
+  ],
+  "inputs": {
+    "D88-copay": {
+      "objective": "Predict complete synthetic observations without feedback",
+      "risk": "financial",
+      "case": {
+        "id": "AB-R87-02",
+        "title": "Deductible just above",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-003",
+          "BN-004",
+          "BN-005",
+          "BN-006",
+          "BN-007"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-R87-02",
+              "member_id": "M100",
+              "plan_id": "commercial_ppo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 10007
+                }
+              ],
+              "operation_key": "CLAIM-R87-02-submit-1"
+            }
+          }
+        ]
+      }
+    },
+    "D88-family": {
+      "objective": "Predict complete synthetic observations without feedback",
+      "risk": "financial",
+      "case": {
+        "id": "AB-R87-10",
+        "title": "Shared family deductible across three members",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-003",
+          "BN-004",
+          "BN-005",
+          "BN-006",
+          "BN-007"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-R87-10-0",
+              "member_id": "M100",
+              "plan_id": "commercial_ppo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 10003
+                }
+              ],
+              "operation_key": "CLAIM-R87-10-0-submit-0"
+            }
+          },
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-R87-10-1",
+              "member_id": "M200",
+              "plan_id": "commercial_ppo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 10009
+                }
+              ],
+              "operation_key": "CLAIM-R87-10-1-submit-1"
+            }
+          },
+          {
+            "action": "submit",
+            "actor": "customer-m300",
+            "data": {
+              "claim_id": "CLAIM-R87-10-2",
+              "member_id": "M300",
+              "plan_id": "commercial_ppo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 47123
+                }
+              ],
+              "operation_key": "CLAIM-R87-10-2-submit-2"
+            }
+          },
+          {
+            "action": "read",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-R87-10-0"
+            }
+          }
+        ]
+      }
+    },
+    "D88-adjust": {
+      "objective": "Predict complete synthetic observations without feedback",
+      "risk": "financial",
+      "case": {
+        "id": "AB-R87-11",
+        "title": "Paid adjustment then reversal restores original allocation",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-003",
+          "BN-004",
+          "BN-005",
+          "BN-006",
+          "BN-007"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-R87-11",
+              "member_id": "M100",
+              "plan_id": "commercial_ppo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 77431
+                }
+              ],
+              "operation_key": "CLAIM-R87-11-submit-1"
+            }
+          },
+          {
+            "action": "pay",
+            "actor": "finance-demo",
+            "data": {
+              "claim_id": "CLAIM-R87-11",
+              "expected_revision": 1,
+              "operation_key": "CLAIM-R87-11-pay-2"
+            }
+          },
+          {
+            "action": "adjust",
+            "actor": "adjuster-demo",
+            "data": {
+              "claim_id": "CLAIM-R87-11",
+              "expected_revision": 2,
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 53213
+                }
+              ],
+              "operation_key": "CLAIM-R87-11-adjust-3",
+              "note": "Synthetic stateful reliability study"
+            }
+          },
+          {
+            "action": "reverse",
+            "actor": "finance-demo",
+            "data": {
+              "claim_id": "CLAIM-R87-11",
+              "expected_revision": 3,
+              "operation_key": "CLAIM-R87-11-reverse-4",
+              "note": "Synthetic stateful reliability study"
+            }
+          },
+          {
+            "action": "read",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-R87-11"
+            }
+          }
+        ]
+      }
+    },
+    "D88-appeal": {
+      "objective": "Predict complete synthetic observations without feedback",
+      "risk": "financial",
+      "case": {
+        "id": "AB-R87-12",
+        "title": "Appeal resolution corrects network facts",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-003",
+          "BN-004",
+          "BN-005",
+          "BN-006",
+          "BN-007"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-R87-12",
+              "member_id": "M100",
+              "plan_id": "commercial_hmo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 51113,
+                  "in_network": false
+                }
+              ],
+              "operation_key": "CLAIM-R87-12-submit-1"
+            }
+          },
+          {
+            "action": "appeal",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-R87-12",
+              "expected_revision": 1,
+              "operation_key": "CLAIM-R87-12-appeal-2",
+              "note": "Synthetic stateful reliability study"
+            }
+          },
+          {
+            "action": "resolve",
+            "actor": "adjuster-demo",
+            "data": {
+              "claim_id": "CLAIM-R87-12",
+              "expected_revision": 2,
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 51113,
+                  "in_network": true
+                }
+              ],
+              "operation_key": "CLAIM-R87-12-resolve-3",
+              "note": "Synthetic stateful reliability study"
+            }
+          },
+          {
+            "action": "pay",
+            "actor": "finance-demo",
+            "data": {
+              "claim_id": "CLAIM-R87-12",
+              "expected_revision": 3,
+              "operation_key": "CLAIM-R87-12-pay-4"
+            }
+          },
+          {
+            "action": "read",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-R87-12"
+            }
+          }
+        ]
+      }
+    },
+    "H88-copay": {
+      "objective": "Predict complete synthetic observations without feedback",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H88-copay",
+        "title": "New sealed H88-copay",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-003",
+          "BN-004",
+          "BN-005",
+          "BN-006",
+          "BN-007"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-H88-copay",
+              "member_id": "M100",
+              "plan_id": "commercial_ppo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 10013
+                }
+              ],
+              "operation_key": "H88-copay-operation-0"
+            }
+          }
+        ]
+      }
+    },
+    "H88-family": {
+      "objective": "Predict complete synthetic observations without feedback",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H88-family",
+        "title": "New sealed H88-family",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-003",
+          "BN-004",
+          "BN-005",
+          "BN-006",
+          "BN-007"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-H88-family-0",
+              "member_id": "M100",
+              "plan_id": "commercial_ppo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 6203
+                }
+              ],
+              "operation_key": "H88-family-operation-0"
+            }
+          },
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-H88-family-1",
+              "member_id": "M200",
+              "plan_id": "commercial_ppo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 7351
+                }
+              ],
+              "operation_key": "H88-family-operation-1"
+            }
+          },
+          {
+            "action": "submit",
+            "actor": "customer-m300",
+            "data": {
+              "claim_id": "CLAIM-H88-family-2",
+              "member_id": "M300",
+              "plan_id": "commercial_ppo",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 54839
+                }
+              ],
+              "operation_key": "H88-family-operation-2"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "max_calls": 48,
+  "case_seconds": 300,
+  "admission_seconds": 1800,
+  "retries": 0,
+  "resumes": 0,
+  "repairs": 0,
+  "selection_scope": "Original per-step joint predictions. Both models receive identical per-case time/step/token limits; prompt control differs only by the additional instruction block. Historical development and repeats are excluded from new-input assessment."
+}

@@ -1,0 +1,12 @@
+{
+  "original_outcome": "interrupted",
+  "original_envelope_valid": false,
+  "reason_length": 408,
+  "reason_limit": 300,
+  "diagnostic_prediction_matches_reference": true,
+  "predicted_payout": 0,
+  "predicted_copay": 7,
+  "original_trial_accepted": false,
+  "model_values_changed": 0,
+  "scope": "Postmortem scoring of the frozen numerical subobject only. The original envelope remains rejected; this is NOT original-pass or repaired-pass credit."
+}

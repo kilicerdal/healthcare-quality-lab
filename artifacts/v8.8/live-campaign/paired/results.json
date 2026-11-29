@@ -1,0 +1,365 @@
+{
+  "source_hash": "095f2500de7bf97f3f457081c9d76ce0b466af2609b80da1ae592f954a3234b8",
+  "plan_hash": "0c13240c9e8050260cf7496b12dcb3204df47d4986c39c57817c9e8a1be270db",
+  "entries": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "D88-copay",
+      "role": "development",
+      "exposure": {
+        "input_hash": "e0fcfa1e783643444e3d1a8f59984c9594fb151b62ab0ab32e7b5cf422b83f95",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "00-D88-copay.json",
+      "sha256": "a3e27d9a726572eb769d2e3c19d4100f60a334374f531d42067a841958f9b563",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.76058
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "D88-family",
+      "role": "development",
+      "exposure": {
+        "input_hash": "eb74883bc36b99b4c6515af16c1cab65864c8670eb634c704042c15379d86eaa",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "01-D88-family.json",
+      "sha256": "402922137f034e6f108d99a79ca983288f7fbbba65fb031a2cd748da1a675a26",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.30043
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "D88-adjust",
+      "role": "development",
+      "exposure": {
+        "input_hash": "90591b05d2edb47006a1f2736b86683c40e46ebcf0d103334f81d9858acf7984",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "02-D88-adjust.json",
+      "sha256": "44cfc6dbbeb6a0f3724ebaf23b9f2b1b228e9ed2efa7d5d2961cbc2ad7f0f04d",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.67133
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "D88-appeal",
+      "role": "development",
+      "exposure": {
+        "input_hash": "ec5a3e60c7b21aa3d8ff0044bfbbdd10f3526ff105275233e4d1204a479f6f3b",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "03-D88-appeal.json",
+      "sha256": "27b3910fea9eda8ae87418218105c82ebfb079477b6ec35c1699291ec3f0abc8",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.42803
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "99e7cf694ce9ba4584de4dbcdd158acda22e2f9114155c3cd91c4d3ba9b92ff7",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/paired",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "04-H88-copay.json",
+      "sha256": "4cd8303fe33e4c43e07025ea5d5e43d2148114cc41cdb4ae4dbb4e19ec3c2817",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.85992
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "H88-family",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "5c00e296cd18b60958b941b104c1862ea17602b0efeebeaf6a78bc836c45c159",
+        "first_local_exposure": true,
+        "first_study": "artifacts/v8.8/live-campaign/paired",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "05-H88-family.json",
+      "sha256": "cb87d36f6bb103f0dedc2f8e84b9d28a28cf73f58768f34ada1e5b5e3d78dffe",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.72505
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "repeat",
+      "exposure": {
+        "input_hash": "99e7cf694ce9ba4584de4dbcdd158acda22e2f9114155c3cd91c4d3ba9b92ff7",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/paired",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "06-H88-copay.json",
+      "sha256": "6eb41a30e82cbc55f0bf18b6616805f2563be9ba3ab1e9adae5347c6252cd591",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.67626
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "control",
+      "task": "D88-copay",
+      "role": "prompt_comparison",
+      "exposure": {
+        "input_hash": "e0fcfa1e783643444e3d1a8f59984c9594fb151b62ab0ab32e7b5cf422b83f95",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "abstained",
+      "calls": 1,
+      "file": "07-D88-copay.json",
+      "sha256": "5fd0d057051cbc40ed56213da002efc07220d3763b35751d0048c5ea8c726ea2",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "abstained",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 1.21831
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-copay",
+      "role": "development",
+      "exposure": {
+        "input_hash": "e0fcfa1e783643444e3d1a8f59984c9594fb151b62ab0ab32e7b5cf422b83f95",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "interrupted",
+      "calls": 1,
+      "file": "08-D88-copay.json",
+      "sha256": "563ffdf3a4ca38e4135d755688a78f368425753d2f2b5f54b77739bcbb64c121",
+      "answer_hash": null,
+      "diagnosis": {
+        "outcome": "interrupted",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": null,
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 94.19
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-family",
+      "role": "development",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-adjust",
+      "role": "development",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-appeal",
+      "role": "development",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "assessment",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-family",
+      "role": "assessment",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "repeat",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "control",
+      "task": "D88-copay",
+      "role": "prompt_comparison",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    }
+  ],
+  "assessment": {
+    "planned": 4,
+    "assessed": 2,
+    "passed": 0,
+    "unique_new_inputs": 2,
+    "interval": {
+      "lower": null,
+      "upper": null,
+      "n": 0,
+      "method": "Wilson95"
+    }
+  },
+  "by_model": {
+    "qwen2.5-coder:3b": {
+      "planned": 2,
+      "assessed": 2,
+      "passed": 0,
+      "interval": {
+        "lower": 0,
+        "upper": 0.6576197724933469,
+        "n": 2,
+        "method": "Wilson95; independent-trial assumption may not hold for repeated model inputs"
+      }
+    },
+    "qwen3.5:27b": {
+      "planned": 2,
+      "assessed": 0,
+      "passed": 0,
+      "interval": {
+        "lower": null,
+        "upper": null,
+        "n": 0,
+        "method": "Wilson95"
+      }
+    }
+  },
+  "repeats": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "task": "H88-copay",
+      "both_passed": false,
+      "same_answer_hash": false
+    },
+    {
+      "model": "qwen3.5:27b",
+      "task": "H88-copay",
+      "both_passed": false,
+      "same_answer_hash": false
+    }
+  ],
+  "prompt_comparisons": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "task": "D88-copay",
+      "scoped": "abstained",
+      "control": "abstained",
+      "same_schema_and_budget": true
+    },
+    {
+      "model": "qwen3.5:27b",
+      "task": "D88-copay",
+      "scoped": "interrupted",
+      "control": "not_run",
+      "same_schema_and_budget": true
+    }
+  ],
+  "counts": {
+    "abstained": 8,
+    "interrupted": 1,
+    "not_run": 7
+  },
+  "timeouts": 0,
+  "actual_calls": 9,
+  "elapsed_seconds": 107.72,
+  "repaired": 0,
+  "complete": false,
+  "qualified": false,
+  "scope": "Tiny paired assessment; model groups/co-dependent inputs are not an independent large sample. Explicit abstentions and all unattempted trials remain visible. No automatic qualification."
+}

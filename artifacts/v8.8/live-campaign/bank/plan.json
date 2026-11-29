@@ -1,0 +1,1474 @@
+{
+  "kind": "sealed-v88-v93-study",
+  "source_hash": "095f2500de7bf97f3f457081c9d76ce0b466af2609b80da1ae592f954a3234b8",
+  "code_commit": "3e500e3ebf851d2a8c8ca5b6a501ec4b366c4374",
+  "cohort_hash": "723f4b54e3aa02d6e81af0ab83df2ac29d8cafeb7e2bea23ae9a27a434377d79",
+  "cohort": {
+    "version": "private-bank-v1",
+    "request_multiplier": 1,
+    "target": {
+      "minimum_unique_fresh": 12
+    },
+    "tasks": [
+      {
+        "id": "AB-H91-000",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-000",
+            "title": "Private input-only holdout H91-000",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m200",
+                "data": {
+                  "claim_id": "CLAIM-H91-000",
+                  "member_id": "M200",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "preventive",
+                      "allowed_cents": 140133,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-000"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-001",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-001",
+            "title": "Private input-only holdout H91-001",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-H91-001",
+                  "member_id": "M100",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "medical",
+                      "allowed_cents": 305825,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-001"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-002",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-002",
+            "title": "Private input-only holdout H91-002",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m200",
+                "data": {
+                  "claim_id": "CLAIM-H91-002",
+                  "member_id": "M200",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "prescription",
+                      "allowed_cents": 184608,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-002"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-003",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-003",
+            "title": "Private input-only holdout H91-003",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-H91-003",
+                  "member_id": "M100",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "hearing",
+                      "allowed_cents": 61342,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-003"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-004",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-004",
+            "title": "Private input-only holdout H91-004",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m300",
+                "data": {
+                  "claim_id": "CLAIM-H91-004",
+                  "member_id": "M300",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "hospital",
+                      "allowed_cents": 340838,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-004"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-005",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-005",
+            "title": "Private input-only holdout H91-005",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m300",
+                "data": {
+                  "claim_id": "CLAIM-H91-005",
+                  "member_id": "M300",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "hospital",
+                      "allowed_cents": 17599,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-005"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-006",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-006",
+            "title": "Private input-only holdout H91-006",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m200",
+                "data": {
+                  "claim_id": "CLAIM-H91-006",
+                  "member_id": "M200",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "hospital",
+                      "allowed_cents": 458751,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-006"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-007",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-007",
+            "title": "Private input-only holdout H91-007",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m100",
+                "data": {
+                  "claim_id": "CLAIM-H91-007",
+                  "member_id": "M100",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "vision",
+                      "allowed_cents": 456858,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-007"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-008",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-008",
+            "title": "Private input-only holdout H91-008",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m300",
+                "data": {
+                  "claim_id": "CLAIM-H91-008",
+                  "member_id": "M300",
+                  "plan_id": "medicare_b",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "dme",
+                      "allowed_cents": 300778,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-008"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-009",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-009",
+            "title": "Private input-only holdout H91-009",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m400",
+                "data": {
+                  "claim_id": "CLAIM-H91-009",
+                  "member_id": "M400",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "vision",
+                      "allowed_cents": 497798,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-009"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-010",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-010",
+            "title": "Private input-only holdout H91-010",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m400",
+                "data": {
+                  "claim_id": "CLAIM-H91-010",
+                  "member_id": "M400",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "lab",
+                      "allowed_cents": 61350,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-010"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "AB-H91-011",
+        "split": "reserved_until_exposed",
+        "plan": {
+          "objective": "Predict unseen synthetic inputs",
+          "risk": "financial",
+          "case": {
+            "id": "AB-H91-011",
+            "title": "Private input-only holdout H91-011",
+            "rule_ids": [
+              "BN-001",
+              "BN-002",
+              "BN-004",
+              "BN-005",
+              "BN-006"
+            ],
+            "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+            "assumptions": [],
+            "steps": [
+              {
+                "action": "submit",
+                "actor": "customer-m200",
+                "data": {
+                  "claim_id": "CLAIM-H91-011",
+                  "member_id": "M200",
+                  "plan_id": "medicare_advantage",
+                  "service_date": "2026-03-19",
+                  "lines": [
+                    {
+                      "id": "LINE-ONE",
+                      "service": "hospital",
+                      "allowed_cents": 409897,
+                      "other_payer_cents": 0
+                    }
+                  ],
+                  "operation_key": "holdout-operation-H91-011"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "bank": {
+    "kind": "input_only_holdout",
+    "inputs": [
+      {
+        "id": "AB-H91-000",
+        "title": "Private input-only holdout H91-000",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-H91-000",
+              "member_id": "M200",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "preventive",
+                  "allowed_cents": 140133,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-000"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-001",
+        "title": "Private input-only holdout H91-001",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-H91-001",
+              "member_id": "M100",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 305825,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-001"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-002",
+        "title": "Private input-only holdout H91-002",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-H91-002",
+              "member_id": "M200",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "prescription",
+                  "allowed_cents": 184608,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-002"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-003",
+        "title": "Private input-only holdout H91-003",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-H91-003",
+              "member_id": "M100",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hearing",
+                  "allowed_cents": 61342,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-003"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-004",
+        "title": "Private input-only holdout H91-004",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m300",
+            "data": {
+              "claim_id": "CLAIM-H91-004",
+              "member_id": "M300",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hospital",
+                  "allowed_cents": 340838,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-004"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-005",
+        "title": "Private input-only holdout H91-005",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m300",
+            "data": {
+              "claim_id": "CLAIM-H91-005",
+              "member_id": "M300",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hospital",
+                  "allowed_cents": 17599,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-005"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-006",
+        "title": "Private input-only holdout H91-006",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-H91-006",
+              "member_id": "M200",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hospital",
+                  "allowed_cents": 458751,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-006"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-007",
+        "title": "Private input-only holdout H91-007",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-H91-007",
+              "member_id": "M100",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "vision",
+                  "allowed_cents": 456858,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-007"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-008",
+        "title": "Private input-only holdout H91-008",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m300",
+            "data": {
+              "claim_id": "CLAIM-H91-008",
+              "member_id": "M300",
+              "plan_id": "medicare_b",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "dme",
+                  "allowed_cents": 300778,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-008"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-009",
+        "title": "Private input-only holdout H91-009",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m400",
+            "data": {
+              "claim_id": "CLAIM-H91-009",
+              "member_id": "M400",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "vision",
+                  "allowed_cents": 497798,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-009"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-010",
+        "title": "Private input-only holdout H91-010",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m400",
+            "data": {
+              "claim_id": "CLAIM-H91-010",
+              "member_id": "M400",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "lab",
+                  "allowed_cents": 61350,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-010"
+            }
+          }
+        ]
+      },
+      {
+        "id": "AB-H91-011",
+        "title": "Private input-only holdout H91-011",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-H91-011",
+              "member_id": "M200",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hospital",
+                  "allowed_cents": 409897,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-011"
+            }
+          }
+        ]
+      }
+    ],
+    "input_hash": "2c27ed62b160aa3a30c1d31952bd36e360a37595f4dead8a9937f4edc2dc48f5",
+    "expected_values_present": false,
+    "scope": "Keep seed/inputs private until assessment. A published or locally exposed input is not a fresh holdout; training exclusion is not proven."
+  },
+  "trials": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-000",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-001",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-002",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-003",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-004",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-005",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-006",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-007",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-008",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-009",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-010",
+      "role": "assessment"
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-011",
+      "role": "assessment"
+    }
+  ],
+  "inputs": {
+    "AB-H91-000": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-000",
+        "title": "Private input-only holdout H91-000",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-H91-000",
+              "member_id": "M200",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "preventive",
+                  "allowed_cents": 140133,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-000"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-001": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-001",
+        "title": "Private input-only holdout H91-001",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-H91-001",
+              "member_id": "M100",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "medical",
+                  "allowed_cents": 305825,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-001"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-002": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-002",
+        "title": "Private input-only holdout H91-002",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-H91-002",
+              "member_id": "M200",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "prescription",
+                  "allowed_cents": 184608,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-002"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-003": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-003",
+        "title": "Private input-only holdout H91-003",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-H91-003",
+              "member_id": "M100",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hearing",
+                  "allowed_cents": 61342,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-003"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-004": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-004",
+        "title": "Private input-only holdout H91-004",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m300",
+            "data": {
+              "claim_id": "CLAIM-H91-004",
+              "member_id": "M300",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hospital",
+                  "allowed_cents": 340838,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-004"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-005": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-005",
+        "title": "Private input-only holdout H91-005",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m300",
+            "data": {
+              "claim_id": "CLAIM-H91-005",
+              "member_id": "M300",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hospital",
+                  "allowed_cents": 17599,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-005"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-006": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-006",
+        "title": "Private input-only holdout H91-006",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-H91-006",
+              "member_id": "M200",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hospital",
+                  "allowed_cents": 458751,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-006"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-007": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-007",
+        "title": "Private input-only holdout H91-007",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m100",
+            "data": {
+              "claim_id": "CLAIM-H91-007",
+              "member_id": "M100",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "vision",
+                  "allowed_cents": 456858,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-007"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-008": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-008",
+        "title": "Private input-only holdout H91-008",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m300",
+            "data": {
+              "claim_id": "CLAIM-H91-008",
+              "member_id": "M300",
+              "plan_id": "medicare_b",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "dme",
+                  "allowed_cents": 300778,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-008"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-009": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-009",
+        "title": "Private input-only holdout H91-009",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m400",
+            "data": {
+              "claim_id": "CLAIM-H91-009",
+              "member_id": "M400",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "vision",
+                  "allowed_cents": 497798,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-009"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-010": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-010",
+        "title": "Private input-only holdout H91-010",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m400",
+            "data": {
+              "claim_id": "CLAIM-H91-010",
+              "member_id": "M400",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "lab",
+                  "allowed_cents": 61350,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-010"
+            }
+          }
+        ]
+      }
+    },
+    "AB-H91-011": {
+      "objective": "Predict unseen synthetic inputs",
+      "risk": "financial",
+      "case": {
+        "id": "AB-H91-011",
+        "title": "Private input-only holdout H91-011",
+        "rule_ids": [
+          "BN-001",
+          "BN-002",
+          "BN-004",
+          "BN-005",
+          "BN-006"
+        ],
+        "rationale": "Sealed input-only boundary and lifecycle assessment; model authors all expectations.",
+        "assumptions": [],
+        "steps": [
+          {
+            "action": "submit",
+            "actor": "customer-m200",
+            "data": {
+              "claim_id": "CLAIM-H91-011",
+              "member_id": "M200",
+              "plan_id": "medicare_advantage",
+              "service_date": "2026-03-19",
+              "lines": [
+                {
+                  "id": "LINE-ONE",
+                  "service": "hospital",
+                  "allowed_cents": 409897,
+                  "other_payer_cents": 0
+                }
+              ],
+              "operation_key": "holdout-operation-H91-011"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "max_calls": 48,
+  "case_seconds": 300,
+  "admission_seconds": 1800,
+  "retries": 0,
+  "resumes": 0,
+  "repairs": 0,
+  "selection_scope": "Original per-step joint predictions. Both models receive identical per-case time/step/token limits; prompt control differs only by the additional instruction block. Historical development and repeats are excluded from new-input assessment."
+}

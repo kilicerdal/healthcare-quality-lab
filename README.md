@@ -1,4 +1,17 @@
-# Healthcare Quality Lab — V8.7
+# Healthcare Quality Lab — V9.3
+
+[Six-version completion matrix](docs/V8.8_V9.3_COMPLETION_MATRIX.md) · [Final report](docs/V9.3_REPORT.md) · [Operating guide](docs/V9.3_OPERATING_GUIDE.md) · [Continuation handoff](docs/CLAUDE_HANDOFF.md)
+
+V8.8–V9.3 implements the 70 capability backlog: claim-scoped generation, exposure-aware studies, abstention and uncertainty, stateful fault witnesses, grounded assistant/review gates, broad coverage catalogs, a command center, evidence exports, CI and recovery.
+
+**Engineering:**1353/1353 local/hosted checks; 279/279 full-browser checks; 88 authored HTTP journeys; 34/34 authored trusted faults. Counts overlap. [GitHub Actions](https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46240324592).
+
+**AI remains unqualified:**21 calls produced 20 abstentions and one schema-rejected larger-model response; seven later paired trials were unrun. No accepted original AI test or AI mutation score is claimed. Human rule review is pending. Software implementation is not proof that every empirical reliability goal was achieved.
+
+Start `.venv/bin/python -m tools.reliability_showcase`, then open http://127.0.0.1:8902/engineering. Saved replay makes zero model calls. All policies/data are synthetic. Other projects and the V4 draft are preserved.
+
+# Archived V8.7 overview
+
 
 [Detailed report](docs/V8.7_REPORT.md) · [Printable report](docs/V8.7_REPORT.html) · [Operating guide](docs/V8.7_GUIDE.md) · [Learning walkthrough](docs/V8.7_LEARNING_WALKTHROUGH.md)
 
