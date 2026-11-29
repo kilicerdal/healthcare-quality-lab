@@ -17,4 +17,14 @@
 ........................................................................ [ 90%]
 ........................................................................ [ 95%]
 .............................................................            [100%]
-1357 passed in 243.74s (0:04:03)
+=============================== warnings summary ===============================
+tests/e2e/test_advanced_browser.py::test_authored_advanced_control_review_and_http_execution[chromium]
+  /__t/Python/3.13.18/x64/lib/python3.13/site-packages/_pytest/fixtures.py:1392: PytestRemovedIn10Warning: Session-scoped fixtures defined as instance methods are deprecated.
+  Instance attributes set in the 'base_url' fixture will NOT be visible to test methods,
+  as each test gets a new instance while the fixture runs only once per class.
+  Use a @classmethod decorator below @pytest.fixture and set attributes on cls instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#class-scoped-fixture-as-instance-method
+    fixturefunc = resolve_fixture_function(fixturedef, request)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1357 passed, 1 warning in 275.22s (0:04:35)

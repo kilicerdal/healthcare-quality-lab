@@ -1,0 +1,522 @@
+{
+  "run": {
+    "conclusion": "cancelled",
+    "headSha": "d876a088c142d78c0096bcc4d4bb0f2c247fa964",
+    "jobs": [
+      {
+        "completedAt": "2026-11-29T08:59:55Z",
+        "conclusion": "cancelled",
+        "databaseId": 141288471601,
+        "name": "scheduled_browsers",
+        "startedAt": "2026-11-29T08:50:33Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T08:50:35Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T08:50:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:42Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v7",
+            "number": 2,
+            "startedAt": "2026-11-29T08:50:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:42Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v7",
+            "number": 3,
+            "startedAt": "2026-11-29T08:50:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:47Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-dev.txt",
+            "number": 4,
+            "startedAt": "2026-11-29T08:50:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:47Z",
+            "conclusion": "success",
+            "name": "Configure Ubuntu package downloads",
+            "number": 5,
+            "startedAt": "2026-11-29T08:50:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "cancelled",
+            "name": "Run python -m playwright install --with-deps chromium firefox webkit",
+            "number": 6,
+            "startedAt": "2026-11-29T08:50:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "skipped",
+            "name": "Run python -m pytest tests/e2e --browser chromium --browser firefox --browser webkit --tracing retain-on-failure --screenshot only-on-failure -q --junitxml artifacts/v7.0/scheduled-browser-results.xml",
+            "number": 7,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:53Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 8,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:53Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-python@v7",
+            "number": 15,
+            "startedAt": "2026-11-29T08:59:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:54Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v7",
+            "number": 16,
+            "startedAt": "2026-11-29T08:59:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:54Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "startedAt": "2026-11-29T08:59:54Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46242675890/job/141288471601"
+      },
+      {
+        "completedAt": "2026-11-29T08:59:56Z",
+        "conclusion": "cancelled",
+        "databaseId": 141288471745,
+        "name": "browsers (webkit)",
+        "startedAt": "2026-11-29T08:50:33Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T08:50:35Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T08:50:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:43Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v7",
+            "number": 2,
+            "startedAt": "2026-11-29T08:50:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:43Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v7",
+            "number": 3,
+            "startedAt": "2026-11-29T08:50:43Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:50Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-dev.txt",
+            "number": 4,
+            "startedAt": "2026-11-29T08:50:43Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:50Z",
+            "conclusion": "success",
+            "name": "Configure Ubuntu package downloads",
+            "number": 5,
+            "startedAt": "2026-11-29T08:50:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "cancelled",
+            "name": "Run python -m playwright install --with-deps webkit",
+            "number": 6,
+            "startedAt": "2026-11-29T08:50:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "skipped",
+            "name": "Cross-browser core and advanced journeys",
+            "number": 7,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:54Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 8,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:54Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-python@v7",
+            "number": 15,
+            "startedAt": "2026-11-29T08:59:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:54Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v7",
+            "number": 16,
+            "startedAt": "2026-11-29T08:59:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:54Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "startedAt": "2026-11-29T08:59:54Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46242675890/job/141288471745"
+      },
+      {
+        "completedAt": "2026-11-29T08:59:54Z",
+        "conclusion": "cancelled",
+        "databaseId": 141288471781,
+        "name": "browsers (firefox)",
+        "startedAt": "2026-11-29T08:50:33Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T08:50:34Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T08:50:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:41Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v7",
+            "number": 2,
+            "startedAt": "2026-11-29T08:50:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:41Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v7",
+            "number": 3,
+            "startedAt": "2026-11-29T08:50:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:50Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-dev.txt",
+            "number": 4,
+            "startedAt": "2026-11-29T08:50:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:50Z",
+            "conclusion": "success",
+            "name": "Configure Ubuntu package downloads",
+            "number": 5,
+            "startedAt": "2026-11-29T08:50:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "cancelled",
+            "name": "Run python -m playwright install --with-deps firefox",
+            "number": 6,
+            "startedAt": "2026-11-29T08:50:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "skipped",
+            "name": "Cross-browser core and advanced journeys",
+            "number": 7,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:53Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 8,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:53Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-python@v7",
+            "number": 15,
+            "startedAt": "2026-11-29T08:59:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:53Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v7",
+            "number": 16,
+            "startedAt": "2026-11-29T08:59:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:54Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "startedAt": "2026-11-29T08:59:54Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46242675890/job/141288471781"
+      },
+      {
+        "completedAt": "2026-11-29T08:59:59Z",
+        "conclusion": "cancelled",
+        "databaseId": 141288471860,
+        "name": "verify",
+        "startedAt": "2026-11-29T08:50:34Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T08:50:36Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T08:50:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:43Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v7",
+            "number": 2,
+            "startedAt": "2026-11-29T08:50:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:46Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v7",
+            "number": 3,
+            "startedAt": "2026-11-29T08:50:43Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:52Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-dev.txt",
+            "number": 4,
+            "startedAt": "2026-11-29T08:50:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:50:52Z",
+            "conclusion": "success",
+            "name": "Configure Ubuntu package downloads",
+            "number": 5,
+            "startedAt": "2026-11-29T08:50:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "cancelled",
+            "name": "Run python -m playwright install --with-deps chromium",
+            "number": 6,
+            "startedAt": "2026-11-29T08:50:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "skipped",
+            "name": "Full regression and known faults",
+            "number": 7,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "skipped",
+            "name": "Broader mutation and resilience evidence",
+            "number": 8,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "skipped",
+            "name": "Engineering command center evidence without inference",
+            "number": 9,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:51Z",
+            "conclusion": "skipped",
+            "name": "Build, inspect and rehearse release",
+            "number": 10,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:58Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 11,
+            "startedAt": "2026-11-29T08:59:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:58Z",
+            "conclusion": "skipped",
+            "name": "Post Run actions/setup-python@v7",
+            "number": 21,
+            "startedAt": "2026-11-29T08:59:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:58Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v7",
+            "number": 22,
+            "startedAt": "2026-11-29T08:59:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:59:58Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "startedAt": "2026-11-29T08:59:58Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46242675890/job/141288471860"
+      },
+      {
+        "completedAt": "2026-11-29T08:29:30Z",
+        "conclusion": "success",
+        "databaseId": 141288472741,
+        "name": "fast",
+        "startedAt": "2026-11-29T08:27:21Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-29T08:27:22Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-29T08:27:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:27:29Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v7",
+            "number": 2,
+            "startedAt": "2026-11-29T08:27:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:27:31Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v7",
+            "number": 3,
+            "startedAt": "2026-11-29T08:27:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:27:35Z",
+            "conclusion": "success",
+            "name": "Run python -m pip install -r requirements-dev.txt",
+            "number": 4,
+            "startedAt": "2026-11-29T08:27:31Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:27:35Z",
+            "conclusion": "success",
+            "name": "Run python -m pip check",
+            "number": 5,
+            "startedAt": "2026-11-29T08:27:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:29:28Z",
+            "conclusion": "success",
+            "name": "Fast unit and API gate",
+            "number": 6,
+            "startedAt": "2026-11-29T08:27:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:29:29Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 7,
+            "startedAt": "2026-11-29T08:29:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:29:29Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v7",
+            "number": 13,
+            "startedAt": "2026-11-29T08:29:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:29:29Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v7",
+            "number": 14,
+            "startedAt": "2026-11-29T08:29:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-29T08:29:29Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "startedAt": "2026-11-29T08:29:29Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46242675890/job/141288472741"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46242675890/attempts/2"
+  },
+  "scope": "Retained unsuccessful infrastructure attempt; no passing credit. Later CI-only fixes are documented in the report."
+}

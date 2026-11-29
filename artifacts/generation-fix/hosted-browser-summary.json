@@ -1,0 +1,14 @@
+{
+  "source_hash": "9a3770eb6b066ea1fc61a5b4715ccfcf4b6565a3e0bed3f322a2c07c01560b99",
+  "total": 279,
+  "passed": 279,
+  "failed": 0,
+  "skipped": 0,
+  "by_browser": {
+    "chromium": 93,
+    "firefox": 93,
+    "webkit": 93
+  },
+  "run": 46246610799,
+  "scope": "Overlaps standard and dedicated browser jobs; not additional independent scenarios."
+}

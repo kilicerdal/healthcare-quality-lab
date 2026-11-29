@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "source_hash": "9a3770eb6b066ea1fc61a5b4715ccfcf4b6565a3e0bed3f322a2c07c01560b99",
+  "operations": 40,
+  "latency_median_ms": 0.9336625000173626,
+  "latency_p95_ms": 1.2424250000435677,
+  "duration_seconds": 0.077,
+  "concurrent_attempts": 16,
+  "successful_payments": 1,
+  "ledger_entries": 1,
+  "restart_preserved": true,
+  "rollback_preserved": true,
+  "scope": "Bounded local synthetic rehearsal; timings describe this machine, not capacity, SLA or production load certification."
+}

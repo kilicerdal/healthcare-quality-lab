@@ -17,3 +17,5 @@ CI-only commit `6495844` replaces stalled apt downloads with digest-pinned Playw
 Container follow-up `ba06bab` aligns ephemeral home ownership for Firefox and removes host-path pip caching from the container verify job.
 
 CI commit `9de7e20` trusts only the exact mounted checkout for Git provenance checks and tests Git access before regression.
+
+Final implementation/evidence was pushed to main at `329bda3`. All final main workflows passed: quality/full-browser/release `46246610799`, full Python compatibility `46246612851`, portable `46246614787`. Verified actual receipts: 1357 standard, 279 full-browser (93 each), Python3.11 and3.12 each1357,88 authored HTTP,34 trusted faults. All20 follow-up durable jobs are completed with zero leases. The final receipt/report-only publication has the same tested source fingerprint and introduces no new inference or promotion. No numerical model qualification is claimed.

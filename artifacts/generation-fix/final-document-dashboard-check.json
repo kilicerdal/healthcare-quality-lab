@@ -1,0 +1,9 @@
+{
+  "report_tables": 2,
+  "desktop_mobile_report_no_overflow": true,
+  "dashboard_model_records": 20,
+  "dashboard_labels_generation_source_historical": true,
+  "dashboard_no_posts": true,
+  "no_page_errors": true,
+  "live_model_calls": 0
+}

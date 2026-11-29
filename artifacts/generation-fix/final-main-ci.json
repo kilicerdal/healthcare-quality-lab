@@ -1,0 +1,1159 @@
+{
+  "checked_at": "2026-11-29T09:30:47.799380+00:00",
+  "source_hash": "9a3770eb6b066ea1fc61a5b4715ccfcf4b6565a3e0bed3f322a2c07c01560b99",
+  "tested_main_commit": "329bda364ab8b1f3b09292286720c298dfc00d03",
+  "runs": [
+    {
+      "conclusion": "success",
+      "headSha": "329bda364ab8b1f3b09292286720c298dfc00d03",
+      "jobs": [
+        {
+          "completedAt": "2026-11-29T09:19:16Z",
+          "conclusion": "success",
+          "databaseId": 141295083722,
+          "name": "fast",
+          "startedAt": "2026-11-29T09:16:52Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:16:54Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:16:52Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:05Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 2,
+              "startedAt": "2026-11-29T09:16:54Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:09Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:17:05Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:15Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install -r requirements-dev.txt",
+              "number": 4,
+              "startedAt": "2026-11-29T09:17:09Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:15Z",
+              "conclusion": "success",
+              "name": "Run python -m pip check",
+              "number": 5,
+              "startedAt": "2026-11-29T09:17:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:14Z",
+              "conclusion": "success",
+              "name": "Fast unit and API gate",
+              "number": 6,
+              "startedAt": "2026-11-29T09:17:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:14Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 7,
+              "startedAt": "2026-11-29T09:19:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:15Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 13,
+              "startedAt": "2026-11-29T09:19:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:15Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 14,
+              "startedAt": "2026-11-29T09:19:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:15Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 15,
+              "startedAt": "2026-11-29T09:19:15Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246610799/job/141295083722"
+        },
+        {
+          "completedAt": "2026-11-29T09:28:42Z",
+          "conclusion": "success",
+          "databaseId": 141295706890,
+          "name": "scheduled_browsers",
+          "startedAt": "2026-11-29T09:19:18Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:19:21Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:19:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:40Z",
+              "conclusion": "success",
+              "name": "Initialize containers",
+              "number": 2,
+              "startedAt": "2026-11-29T09:19:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:48Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:19:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:49Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 4,
+              "startedAt": "2026-11-29T09:19:48Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:49Z",
+              "conclusion": "success",
+              "name": "Prepare owned browser container workspace",
+              "number": 5,
+              "startedAt": "2026-11-29T09:19:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:55Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install -r requirements-dev.txt",
+              "number": 6,
+              "startedAt": "2026-11-29T09:19:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:28:37Z",
+              "conclusion": "success",
+              "name": "Run python -m pytest tests/e2e --browser chromium --browser firefox --browser webkit --tracing retain-on-failure --screenshot only-on-failure -q --junitxml artifacts/v7.0/scheduled-browser-results.xml",
+              "number": 7,
+              "startedAt": "2026-11-29T09:19:55Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:28:40Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 8,
+              "startedAt": "2026-11-29T09:28:37Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:28:40Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 14,
+              "startedAt": "2026-11-29T09:28:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:28:40Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 15,
+              "startedAt": "2026-11-29T09:28:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:28:41Z",
+              "conclusion": "success",
+              "name": "Stop containers",
+              "number": 16,
+              "startedAt": "2026-11-29T09:28:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:28:41Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-29T09:28:41Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246610799/job/141295706890"
+        },
+        {
+          "completedAt": "2026-11-29T09:21:34Z",
+          "conclusion": "success",
+          "databaseId": 141295706900,
+          "name": "browsers (firefox)",
+          "startedAt": "2026-11-29T09:19:18Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:19:22Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:19:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:41Z",
+              "conclusion": "success",
+              "name": "Initialize containers",
+              "number": 2,
+              "startedAt": "2026-11-29T09:19:22Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:49Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:19:41Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:49Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 4,
+              "startedAt": "2026-11-29T09:19:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:50Z",
+              "conclusion": "success",
+              "name": "Prepare owned browser container workspace",
+              "number": 5,
+              "startedAt": "2026-11-29T09:19:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:56Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install -r requirements-dev.txt",
+              "number": 6,
+              "startedAt": "2026-11-29T09:19:50Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:30Z",
+              "conclusion": "success",
+              "name": "Cross-browser core and advanced journeys",
+              "number": 7,
+              "startedAt": "2026-11-29T09:19:56Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:32Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 8,
+              "startedAt": "2026-11-29T09:21:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:33Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 14,
+              "startedAt": "2026-11-29T09:21:32Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:33Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 15,
+              "startedAt": "2026-11-29T09:21:33Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:33Z",
+              "conclusion": "success",
+              "name": "Stop containers",
+              "number": 16,
+              "startedAt": "2026-11-29T09:21:33Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:33Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-29T09:21:33Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246610799/job/141295706900"
+        },
+        {
+          "completedAt": "2026-11-29T09:26:38Z",
+          "conclusion": "success",
+          "databaseId": 141295706915,
+          "name": "verify",
+          "startedAt": "2026-11-29T09:19:19Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:19:23Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:19:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:43Z",
+              "conclusion": "success",
+              "name": "Initialize containers",
+              "number": 2,
+              "startedAt": "2026-11-29T09:19:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:53Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:19:43Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:53Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 4,
+              "startedAt": "2026-11-29T09:19:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:53Z",
+              "conclusion": "success",
+              "name": "Prepare owned browser container workspace",
+              "number": 5,
+              "startedAt": "2026-11-29T09:19:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:00Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install -r requirements-dev.txt",
+              "number": 6,
+              "startedAt": "2026-11-29T09:19:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:24:37Z",
+              "conclusion": "success",
+              "name": "Full regression and known faults",
+              "number": 7,
+              "startedAt": "2026-11-29T09:20:00Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:24:49Z",
+              "conclusion": "success",
+              "name": "Broader mutation and resilience evidence",
+              "number": 8,
+              "startedAt": "2026-11-29T09:24:37Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:26:14Z",
+              "conclusion": "success",
+              "name": "Engineering command center evidence without inference",
+              "number": 9,
+              "startedAt": "2026-11-29T09:24:49Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:26:23Z",
+              "conclusion": "success",
+              "name": "Build, inspect and rehearse release",
+              "number": 10,
+              "startedAt": "2026-11-29T09:26:14Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:26:33Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 11,
+              "startedAt": "2026-11-29T09:26:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:26:33Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 20,
+              "startedAt": "2026-11-29T09:26:33Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:26:34Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 21,
+              "startedAt": "2026-11-29T09:26:33Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:26:35Z",
+              "conclusion": "success",
+              "name": "Stop containers",
+              "number": 22,
+              "startedAt": "2026-11-29T09:26:34Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:26:35Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 23,
+              "startedAt": "2026-11-29T09:26:35Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246610799/job/141295706915"
+        },
+        {
+          "completedAt": "2026-11-29T09:21:43Z",
+          "conclusion": "success",
+          "databaseId": 141295706952,
+          "name": "browsers (webkit)",
+          "startedAt": "2026-11-29T09:19:19Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:19:22Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:19:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:43Z",
+              "conclusion": "success",
+              "name": "Initialize containers",
+              "number": 2,
+              "startedAt": "2026-11-29T09:19:22Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:53Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:19:43Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:53Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 4,
+              "startedAt": "2026-11-29T09:19:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:53Z",
+              "conclusion": "success",
+              "name": "Prepare owned browser container workspace",
+              "number": 5,
+              "startedAt": "2026-11-29T09:19:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:00Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install -r requirements-dev.txt",
+              "number": 6,
+              "startedAt": "2026-11-29T09:19:53Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:36Z",
+              "conclusion": "success",
+              "name": "Cross-browser core and advanced journeys",
+              "number": 7,
+              "startedAt": "2026-11-29T09:20:00Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:39Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 8,
+              "startedAt": "2026-11-29T09:21:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:40Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 14,
+              "startedAt": "2026-11-29T09:21:39Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:40Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 15,
+              "startedAt": "2026-11-29T09:21:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:40Z",
+              "conclusion": "success",
+              "name": "Stop containers",
+              "number": 16,
+              "startedAt": "2026-11-29T09:21:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:21:40Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-29T09:21:40Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246610799/job/141295706952"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246610799"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "329bda364ab8b1f3b09292286720c298dfc00d03",
+      "jobs": [
+        {
+          "completedAt": "2026-11-29T09:22:14Z",
+          "conclusion": "success",
+          "databaseId": 141295089895,
+          "name": "Deterministic Python 3.11",
+          "startedAt": "2026-11-29T09:16:54Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:16:58Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:16:55Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:17Z",
+              "conclusion": "success",
+              "name": "Initialize containers",
+              "number": 2,
+              "startedAt": "2026-11-29T09:16:58Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:32Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:17:17Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:32Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 4,
+              "startedAt": "2026-11-29T09:17:32Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:32Z",
+              "conclusion": "success",
+              "name": "Prepare owned browser container workspace",
+              "number": 5,
+              "startedAt": "2026-11-29T09:17:32Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:40Z",
+              "conclusion": "success",
+              "name": "Install pinned development requirements",
+              "number": 6,
+              "startedAt": "2026-11-29T09:17:32Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:22:09Z",
+              "conclusion": "success",
+              "name": "Verify full deterministic suite and known faults",
+              "number": 7,
+              "startedAt": "2026-11-29T09:17:40Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:22:11Z",
+              "conclusion": "success",
+              "name": "Retain per-runtime verification",
+              "number": 8,
+              "startedAt": "2026-11-29T09:22:09Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:22:11Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 14,
+              "startedAt": "2026-11-29T09:22:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:22:11Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 15,
+              "startedAt": "2026-11-29T09:22:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:22:11Z",
+              "conclusion": "success",
+              "name": "Stop containers",
+              "number": 16,
+              "startedAt": "2026-11-29T09:22:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:22:11Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-29T09:22:11Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246612851/job/141295089895"
+        },
+        {
+          "completedAt": "2026-11-29T09:23:39Z",
+          "conclusion": "success",
+          "databaseId": 141295090052,
+          "name": "Deterministic Python 3.12",
+          "startedAt": "2026-11-29T09:16:53Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:16:54Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:16:54Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:25Z",
+              "conclusion": "success",
+              "name": "Initialize containers",
+              "number": 2,
+              "startedAt": "2026-11-29T09:16:54Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:29Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:17:25Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:29Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 4,
+              "startedAt": "2026-11-29T09:17:29Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:29Z",
+              "conclusion": "success",
+              "name": "Prepare owned browser container workspace",
+              "number": 5,
+              "startedAt": "2026-11-29T09:17:29Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:37Z",
+              "conclusion": "success",
+              "name": "Install pinned development requirements",
+              "number": 6,
+              "startedAt": "2026-11-29T09:17:29Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:23:35Z",
+              "conclusion": "success",
+              "name": "Verify full deterministic suite and known faults",
+              "number": 7,
+              "startedAt": "2026-11-29T09:17:37Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:23:36Z",
+              "conclusion": "success",
+              "name": "Retain per-runtime verification",
+              "number": 8,
+              "startedAt": "2026-11-29T09:23:35Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:23:36Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 14,
+              "startedAt": "2026-11-29T09:23:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:23:36Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 15,
+              "startedAt": "2026-11-29T09:23:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:23:37Z",
+              "conclusion": "success",
+              "name": "Stop containers",
+              "number": 16,
+              "startedAt": "2026-11-29T09:23:36Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:23:37Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 17,
+              "startedAt": "2026-11-29T09:23:37Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246612851/job/141295090052"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246612851"
+    },
+    {
+      "conclusion": "success",
+      "headSha": "329bda364ab8b1f3b09292286720c298dfc00d03",
+      "jobs": [
+        {
+          "completedAt": "2026-11-29T09:20:22Z",
+          "conclusion": "success",
+          "databaseId": 141295095747,
+          "name": "portable (3.13)",
+          "startedAt": "2026-11-29T09:16:55Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:16:58Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:16:56Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:11Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 2,
+              "startedAt": "2026-11-29T09:16:58Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:18Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:17:11Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:24Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install -r requirements-dev.txt",
+              "number": 4,
+              "startedAt": "2026-11-29T09:17:18Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:24Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.doctor",
+              "number": 5,
+              "startedAt": "2026-11-29T09:17:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:24Z",
+              "conclusion": "success",
+              "name": "Run python -m pip check",
+              "number": 6,
+              "startedAt": "2026-11-29T09:17:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:20Z",
+              "conclusion": "success",
+              "name": "Run python -m pytest tests/unit tests/api -q --junitxml artifacts/v8.0/portable.xml",
+              "number": 7,
+              "startedAt": "2026-11-29T09:17:24Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:15Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.v8_rehearsal --output artifacts/v8.0/adapter-rehearsal.json",
+              "number": 8,
+              "startedAt": "2026-11-29T09:19:20Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:15Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.evidence_bundle build --output artifacts/v8.0/ci-evidence.zip artifacts/v8.0/adapter-rehearsal.json artifacts/v8.0/portable.xml",
+              "number": 9,
+              "startedAt": "2026-11-29T09:20:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:15Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.evidence_bundle verify artifacts/v8.0/ci-evidence.zip",
+              "number": 10,
+              "startedAt": "2026-11-29T09:20:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:19Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 11,
+              "startedAt": "2026-11-29T09:20:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:19Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 21,
+              "startedAt": "2026-11-29T09:20:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:19Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 22,
+              "startedAt": "2026-11-29T09:20:19Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:19Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 23,
+              "startedAt": "2026-11-29T09:20:19Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246614787/job/141295095747"
+        },
+        {
+          "completedAt": "2026-11-29T09:20:32Z",
+          "conclusion": "success",
+          "databaseId": 141295095946,
+          "name": "portable (3.11)",
+          "startedAt": "2026-11-29T09:16:55Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:16:56Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:16:56Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:03Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 2,
+              "startedAt": "2026-11-29T09:16:56Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:04Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:17:03Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:08Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install -r requirements-dev.txt",
+              "number": 4,
+              "startedAt": "2026-11-29T09:17:04Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:08Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.doctor",
+              "number": 5,
+              "startedAt": "2026-11-29T09:17:08Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:08Z",
+              "conclusion": "success",
+              "name": "Run python -m pip check",
+              "number": 6,
+              "startedAt": "2026-11-29T09:17:08Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:33Z",
+              "conclusion": "success",
+              "name": "Run python -m pytest tests/unit tests/api -q --junitxml artifacts/v8.0/portable.xml",
+              "number": 7,
+              "startedAt": "2026-11-29T09:17:08Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:28Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.v8_rehearsal --output artifacts/v8.0/adapter-rehearsal.json",
+              "number": 8,
+              "startedAt": "2026-11-29T09:19:33Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:28Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.evidence_bundle build --output artifacts/v8.0/ci-evidence.zip artifacts/v8.0/adapter-rehearsal.json artifacts/v8.0/portable.xml",
+              "number": 9,
+              "startedAt": "2026-11-29T09:20:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:28Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.evidence_bundle verify artifacts/v8.0/ci-evidence.zip",
+              "number": 10,
+              "startedAt": "2026-11-29T09:20:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:30Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 11,
+              "startedAt": "2026-11-29T09:20:28Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:30Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 21,
+              "startedAt": "2026-11-29T09:20:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:30Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 22,
+              "startedAt": "2026-11-29T09:20:30Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:30Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 23,
+              "startedAt": "2026-11-29T09:20:30Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246614787/job/141295095946"
+        },
+        {
+          "completedAt": "2026-11-29T09:20:29Z",
+          "conclusion": "success",
+          "databaseId": 141295095956,
+          "name": "portable (3.12)",
+          "startedAt": "2026-11-29T09:16:55Z",
+          "status": "completed",
+          "steps": [
+            {
+              "completedAt": "2026-11-29T09:16:58Z",
+              "conclusion": "success",
+              "name": "Set up job",
+              "number": 1,
+              "startedAt": "2026-11-29T09:16:56Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:09Z",
+              "conclusion": "success",
+              "name": "Run actions/checkout@v7",
+              "number": 2,
+              "startedAt": "2026-11-29T09:16:58Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:15Z",
+              "conclusion": "success",
+              "name": "Run actions/setup-python@v7",
+              "number": 3,
+              "startedAt": "2026-11-29T09:17:09Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:21Z",
+              "conclusion": "success",
+              "name": "Run python -m pip install -r requirements-dev.txt",
+              "number": 4,
+              "startedAt": "2026-11-29T09:17:15Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:21Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.doctor",
+              "number": 5,
+              "startedAt": "2026-11-29T09:17:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:17:21Z",
+              "conclusion": "success",
+              "name": "Run python -m pip check",
+              "number": 6,
+              "startedAt": "2026-11-29T09:17:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:19:27Z",
+              "conclusion": "success",
+              "name": "Run python -m pytest tests/unit tests/api -q --junitxml artifacts/v8.0/portable.xml",
+              "number": 7,
+              "startedAt": "2026-11-29T09:17:21Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:23Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.v8_rehearsal --output artifacts/v8.0/adapter-rehearsal.json",
+              "number": 8,
+              "startedAt": "2026-11-29T09:19:27Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:23Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.evidence_bundle build --output artifacts/v8.0/ci-evidence.zip artifacts/v8.0/adapter-rehearsal.json artifacts/v8.0/portable.xml",
+              "number": 9,
+              "startedAt": "2026-11-29T09:20:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:23Z",
+              "conclusion": "success",
+              "name": "Run python -m tools.evidence_bundle verify artifacts/v8.0/ci-evidence.zip",
+              "number": 10,
+              "startedAt": "2026-11-29T09:20:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:26Z",
+              "conclusion": "success",
+              "name": "Run actions/upload-artifact@v4",
+              "number": 11,
+              "startedAt": "2026-11-29T09:20:23Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:26Z",
+              "conclusion": "success",
+              "name": "Post Run actions/setup-python@v7",
+              "number": 21,
+              "startedAt": "2026-11-29T09:20:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:26Z",
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v7",
+              "number": 22,
+              "startedAt": "2026-11-29T09:20:26Z",
+              "status": "completed"
+            },
+            {
+              "completedAt": "2026-11-29T09:20:26Z",
+              "conclusion": "success",
+              "name": "Complete job",
+              "number": 23,
+              "startedAt": "2026-11-29T09:20:26Z",
+              "status": "completed"
+            }
+          ],
+          "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246614787/job/141295095956"
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246614787"
+    }
+  ],
+  "model_qualification": false,
+  "scope": "All final implementation workflows green. Later receipt/report-only commit does not alter tested source."
+}
