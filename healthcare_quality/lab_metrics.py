@@ -25,12 +25,13 @@ def classify(record):
  if record.get('resumed') or record.get('repaired') or record.get('retry_of'):return 'nonoriginal'
  for c in calls:
   try:
-   if json.loads(c.get('response',{}).get('text','{}')).get('decision')=='abstain':return 'abstained'
+   envelope=json.loads(c.get('response',{}).get('text','{}'))
+   if envelope.get('decision')=='abstain' and envelope.get('prediction') is None:return 'abstained'
   except (ValueError,TypeError):pass
  if record.get('stop_reason')=='time_budget' or any('timeout' in c.get('error','').lower() for c in calls):return 'timeout'
  if any(c['phase']=='provider_error' for c in calls):return 'provider_error'
  if record['state']!='completed':return 'interrupted'
- if a.get('eligible') and all(c['phase']=='response_frozen' and not c.get('response',{}).get('reused_frozen_model_response') for c in calls):return 'original_pass'
+ if a.get('eligible') and len(calls)==len(row.get('first',{}).get('answer',{}).get('observations',[])) and bool(calls) and all(c.get('generation',{}).get('phase') in ('joint_step','lifecycle_reuse') and c['phase']=='response_frozen' and not c.get('response',{}).get('reused_frozen_model_response') for c in calls):return 'original_pass'
  if row.get('first',{}).get('error') or not a.get('schema_valid'):return 'invalid_output'
  return 'incorrect_values'
 

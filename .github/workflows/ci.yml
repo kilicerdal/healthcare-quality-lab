@@ -1,4 +1,4 @@
-name: V8.7 quality and release checks
+name: V9.3 quality and release checks
 on:
   push:
   pull_request:
@@ -65,18 +65,20 @@ jobs:
           python -m tools.integrations --output artifacts/v7.0/ci-integrations.json
           python -m tools.effectiveness --output artifacts/v7.0/ci-effectiveness.json
           python -m tools.portfolio_rehearsal --output artifacts/v7.0/ci-portfolio-rehearsal.json
+      - name: Engineering command center evidence without inference
+        run: python -m tools.engineering_acceptance --output artifacts/v9.3/engineering.json
       - name: Build, inspect and rehearse release
         run: |
           python -m tools.release build --output releases/ci
-          python -m tools.release inspect releases/ci/v8.7.0-source.zip
-          python -m tools.rehearse releases/ci/v8.7.0-source.zip --output artifacts/v7.0/ci-runtime-rehearsal.json
+          python -m tools.release inspect releases/ci/v9.3.0-source.zip
+          python -m tools.rehearse releases/ci/v9.3.0-source.zip --engineering --output artifacts/v7.0/ci-runtime-rehearsal.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: healthcare-quality-lab-v7.0-evidence
           path: |
-            releases/ci/v8.7.0-source.zip
-            releases/ci/v8.7.0-manifest.json
+            releases/ci/v9.3.0-source.zip
+            releases/ci/v9.3.0-manifest.json
             artifacts/
   browsers:
     if: github.event_name != 'pull_request'
@@ -135,9 +137,11 @@ jobs:
           printf 'Acquire::Retries "1";\nAcquire::http::Timeout "15";\nAcquire::https::Timeout "15";\n' | sudo tee /etc/apt/apt.conf.d/zzzz-hql-downloads
           apt-config dump Acquire::Retries Acquire::http::Timeout Acquire::https::Timeout
       - run: python -m playwright install --with-deps chromium firefox webkit
-      - run: python -m pytest tests/e2e --browser chromium --browser firefox --browser webkit -q --junitxml artifacts/v7.0/scheduled-browser-results.xml
+      - run: python -m pytest tests/e2e --browser chromium --browser firefox --browser webkit --tracing retain-on-failure --screenshot only-on-failure -q --junitxml artifacts/v7.0/scheduled-browser-results.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: v7.0-scheduled-browser-evidence
-          path: artifacts/v7.0/
+          path: |
+            artifacts/v7.0/
+            test-results/

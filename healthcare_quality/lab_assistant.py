@@ -29,10 +29,14 @@ def design_review(case):
  return dict(input_hash=digest(case),steps=len(steps),estimated_calls=len(steps),required_assertions=list(SUCCESS_FIELDS),rule_ids=rules,warnings=warnings,expected_values_supplied=False,scope='Structural review before inference; not evidence that generated expected values will be correct.')
 
 def context(mode,data):
- if mode=='explain':return dict(schema=EXPLAIN,context=data,instruction='Explain only supplied facts as hypotheses, cite supplied F identifiers, and distinguish error categories. Do not invent file citations or proven root causes. No code or fixes.')
+ if mode=='explain':return dict(schema=EXPLAIN,context={k:data[k] for k in ('facts','timeline','rules','diagnosis') if k in data},instruction='Explain only supplied facts as hypotheses, cite supplied F identifiers, and distinguish error categories. Do not invent file citations or proven root causes. No code or fixes.')
  if mode in ('gap','design'):
   # Whitelist facts; never forward an arbitrary caller's numerical expected answers.
-  clean=dict(rules=RULES,coverage=data.get('coverage',[]),input_case=data.get('input_case'),required_assertions=list(SUCCESS_FIELDS))
+  case=deepcopy(data.get('input_case'))
+  if case:
+   case={k:case[k] for k in ('id','title','rule_ids','rationale','assumptions','steps') if k in case}
+   case['steps']=[{k:s[k] for k in ('action','actor','data')} for s in case['steps']]
+  clean=dict(rules=RULES,coverage=[{k:r[k] for k in ('case_id','title','plans','services','rules','actions','outcomes') if k in r} for r in data.get('coverage',[])],input_case=case,required_assertions=list(SUCCESS_FIELDS))
   return dict(schema=GAPS,context=clean,instruction='Suggest test conditions and assertions grounded in supplied synthetic rules. Do not supply numerical expected values, executable code, approval or execution.')
  raise ValueError('Unknown assistant mode')
 

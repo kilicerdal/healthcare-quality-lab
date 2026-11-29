@@ -70,6 +70,7 @@ def score(cases):
 
 def reduce_case(case,id,budget=16):
  from healthcare_quality.advanced_schema import validate
+ if type(budget) is not int or not 1<=budget<=16 or id not in {f['id'] for f in catalog()}:raise ValueError('Trusted fault and1–16 attempts required')
  if observe(case,id)['passed'] or not observe(case)['passed']:raise ValueError('Need healthy baseline and reproducible fault')
  attempts=0;best=deepcopy(case)
  for end in range(1,min(len(case['steps']),budget)+1):

@@ -17,7 +17,10 @@ class Provider:
   if self.abstain:answer=dict(decision='abstain',reason='Insufficient confidence',prediction=None)
   else:
    raw=wire(self.plan);step=schema['properties']['prediction']['anyOf'][0]['properties']['observations']['items']['properties']['step_id']['enum'][0]
-   o=next(o for o in raw['observations'] if o['step_id']==step);prediction=dict(quotes=[q for q in raw['quotes'] if q['quote_id']==o['quote_id']],observations=[o]);answer=dict(decision='predict',reason='',prediction=prediction)
+   o=next(o for o in raw['observations'] if o['step_id']==step);prediction=dict(quotes=[q for q in raw['quotes'] if q['quote_id']==o['quote_id']],observations=[o])
+   if 'quotes' not in schema['properties']['prediction']['anyOf'][0]['properties']:
+    prediction.pop('quotes');o['quote_id']='Q01'
+   answer=dict(decision='predict',reason='',prediction=prediction)
   return dict(text=json.dumps(answer),latency_ms=1,input_tokens=1,output_tokens=1)
 @pytest.mark.parametrize('task',cohort()['tasks'],ids=lambda t:t['id'])
 def test_claim_scoped_generation_freezes_all_steps_before_scoring(task,tmp_path):
@@ -42,3 +45,14 @@ def test_exposure_survives_new_study_paths_and_renamed_identifiers(tmp_path):
  copy=deepcopy(case);copy['steps'][0]['data']['claim_id']='ANOTHER-ID';copy['steps'][0]['data']['lines'][0]['id']='NEW-ID'
  assert not ExposureJournal(tmp_path/'journal.sqlite').reserve(copy,'second',{})['first_local_exposure']
  assert interval(0,0)['lower'] is None and interval(8,12)['lower']<8/12<interval(8,12)['upper']
+
+def test_prompt_control_changes_only_declared_instruction_block():
+ t=cohort()['tasks'][0];scoped=g.prompt(t['plan'],'S01',profile='scoped');control=g.prompt(t['plan'],'S01',profile='control');assert scoped.replace('\n'+g.IMPROVEMENTS,'')==control
+
+def test_custom_private_bank_keeps_exact_cohort_identity(tmp_path):
+ from healthcare_quality.lab_domains import holdout
+ from healthcare_quality.ai_schema import digest
+ from tools.engineering_study import prepare
+ plan=prepare(('qwen2.5-coder:3b',),holdout(819));task=plan['cohort']['tasks'][0];provider=Provider(task['plan'])
+ lab=g.ScopedLab(tmp_path/'custom.sqlite',provider,threading.Lock(),protocol=g.protocol(cohort_data=plan['cohort']),evaluator=evaluate)
+ r=lab.start(dict(models=['qwen2.5-coder:3b'],tasks=[task['id']],repeats=1,strategy='stepwise',self_review=False));assert classify(r)=='original_pass' and r['protocol']['cohort_hash']==plan['cohort_hash']

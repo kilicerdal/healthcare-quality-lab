@@ -4,7 +4,7 @@ from healthcare_quality.reliability_protocol import step,line,task,cohort as pre
 
 def cohort():
  old={x['id']:x for x in previous()['tasks']};tasks=[]
- for id,source in [('D88-copay','R87-02'),('D88-family','R87-10')]:
+ for id,source in [('D88-copay','R87-02'),('D88-family','R87-10'),('D88-adjust','R87-11'),('D88-appeal','R87-12')]:
   t=deepcopy(old[source]);t['id']=id;t['split']='historical_exposed';tasks.append(t)
  for id,source in [('H88-copay','D88-copay'),('H88-family','D88-family')]:
   t=deepcopy(next(x for x in tasks if x['id']==source));t['id']=id;t['split']='reserved_until_exposed';c=t['plan']['case'];c.update(id='AB-'+id,title='New sealed '+id)

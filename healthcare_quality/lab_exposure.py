@@ -25,4 +25,7 @@ class ExposureJournal:
   from healthcare_quality.reliability_protocol import cohort
   from healthcare_quality.deductible_expectations import cohort as older
   for data in (older(),cohort()):
-   for task in data['tasks']:self.reserve(task['plan']['case'],'published-before-v88',dict(task=task['id']))
+   for task in data['tasks']:
+    case=task['plan']['case']
+    for n in range(1,len(case['steps'])+1):
+     prefix=deepcopy(case);prefix['steps']=prefix['steps'][:n];self.reserve(prefix,'published-before-v88',dict(task=task['id']))

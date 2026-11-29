@@ -14,9 +14,10 @@ def signoff(body,identity,author):
 
 def promotion(study,engineering,signoffs):
  from healthcare_quality.lab_metrics import interval
- blockers=[];fresh=study.get('assessment',{});n=fresh.get('planned',0);passed=fresh.get('passed',0);ci=interval(passed,n)
+ blockers=[];fresh=study.get('assessment',{});n=fresh.get('planned',0);passed=fresh.get('passed',0);ci=interval(passed,n) if fresh.get('assessed')==n else interval(0,0)
  if engineering.get('source_hash')!=source_hash() or engineering.get('status')!='passed':blockers.append('Current-source engineering acceptance required')
- if n<12 or fresh.get('assessed')!=n:blockers.append('At least12 completely assessed new inputs required')
+ if not engineering.get('ci_executed'):blockers.append('Hosted acceptance receipt required')
+ if n<12 or fresh.get('unique_new_inputs',0)<12 or fresh.get('assessed')!=n:blockers.append('At least12 completely assessed new inputs required')
  if not n or passed/n<.8 or (ci['lower'] or 0)<.6:blockers.append('Declared accuracy and uncertainty thresholds not met')
  if study.get('timeouts',0) or study.get('repaired',0):blockers.append('Unresolved timeouts or repaired-answer credit')
  if not review()['passed']:blockers.append('Fixed rule vectors failed')

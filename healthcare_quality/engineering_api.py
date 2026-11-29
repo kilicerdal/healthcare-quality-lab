@@ -15,7 +15,15 @@ def register(app,body):
   from healthcare_quality.reliability_evidence import read
   path=Path(app.config.get('ENGINEERING_EVIDENCE',ROOT/'artifacts/v9.3/engineering.json'))
   if not path.is_file():return dict(status='not_recorded',coverage=[],model_records=[],packets=[],reviews=[])
-  try:return read(path)
+  try:
+   data=read(path)
+   from healthcare_quality.lab_review import promotion
+   studies=data.get('studies',[]);primary=next((x for x in studies if x.get('name')=='bank'),studies[0] if studies else {})
+   verification=ROOT/'artifacts/v9.3/hosted-verification.json'
+   if not verification.exists():verification=ROOT/'artifacts/verification.json'
+   engineering=json.loads(verification.read_text()) if verification.exists() else {}
+   with store.transaction() as db:reviews=[json.loads(x[0]) for x in db.execute('SELECT record_json FROM ai_experiments') if json.loads(x[0]).get('kind')=='independent_rule_review']
+   data['promotion']=promotion(primary,engineering,reviews);return data
   except (ValueError,KeyError):raise StudioError('INVALID_EVIDENCE','Saved evidence failed integrity checks',409)
  @app.get('/engineering')
  def engineering_page():return render_template('engineering.html')

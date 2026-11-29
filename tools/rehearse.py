@@ -44,12 +44,14 @@ def running(target):
             try:process.wait(timeout=5)
             except subprocess.TimeoutExpired:process.kill();process.wait(timeout=5)
 
-def journey(base):
+def journey(base,require_engineering=False):
     claim_id="REL-"+uuid4().hex[:12]
     status,health,headers=request(base,"/api/health");assert status==200
     if int(health["version"].split(".")[0])>=5:
         assert request(base,"/api/ready")[1]["status"]=="ready"
         assert len(headers["x-request-id"])==32
+    if require_engineering and tuple(int(x) for x in health['version'].split('.')[:2])>=(9,3):
+        status,saved,_=request(base,'/api/advanced/engineering');assert status==200 and saved['authored_passed']==saved['authored_total'] and saved['faults']['detected']==34 and saved['matches_current_source']
     status,result,_=request(base,"/api/evaluate",{"plan_id":"commercial_ppo","service":"medical","amount_cents":100000});assert status==200 and result["payout_cents"]==90000
     payload={"claim_id":claim_id,"member_id":"M100","service":"medical","amount_cents":100000}
     assert request(base,"/api/claims",payload,"customer-m100")[0]==201
@@ -63,13 +65,13 @@ def journey(base):
     assert request(base,"/api/ai/experiments",{})[0]==400
     return {"version":health["version"],"claim_id":claim_id,"payout_cents":90000,"payment_cents":90000,"events":3,"revision":3,"checks":["health","payout","submit","duplicate_rejected","ownership_rejected","skip_approval_rejected","approve","pay","ledger_and_history","invalid_generation_rejected_without_inference"]}
 
-def rehearse(archive,target,baseline=None):
+def rehearse(archive,target,baseline=None,engineering=False):
     target=Path(target).resolve();phases=[];baseline_claim=None
     if baseline:
         prior=stage(baseline,target);activate(target,prior["release_id"])
         with running(target) as base:baseline_claim=journey(base);phases.append({"phase":"baseline",**baseline_claim})
     current=stage(archive,target);activate(target,current["release_id"])
-    with running(target) as base:current_claim=journey(base);phases.append({"phase":"new_release",**current_claim})
+    with running(target) as base:current_claim=journey(base,engineering);phases.append({"phase":"new_release",**current_claim})
     if baseline:
         rollback(target)
         with running(target) as base:
@@ -85,6 +87,6 @@ def rehearse(archive,target,baseline=None):
     return {"status":"passed","recorded_at":datetime.now(timezone.utc).isoformat(),"archive":str(Path(archive).resolve()),"active_release":pointer(target)["current"],"rollback_verified":bool(baseline),"phases":phases,"live_model_calls":0,"scope":"Actual staged archives and loopback Waitress HTTP, with separate per-release synthetic state. Pointer changes take effect on next server start; no hot swap or database migration."}
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument("archive");parser.add_argument("--baseline");parser.add_argument("--target",default=str(ROOT/".local/rehearsal"));parser.add_argument("--output",default=str(ROOT/"artifacts/v5/deployment-rehearsal.json"));args=parser.parse_args()
-    record=rehearse(args.archive,args.target,args.baseline);output=Path(args.output);output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(record,indent=2)+"\n");print(json.dumps(record,indent=2))
+    parser=argparse.ArgumentParser();parser.add_argument("archive");parser.add_argument("--baseline");parser.add_argument("--engineering",action="store_true");parser.add_argument("--target",default=str(ROOT/".local/rehearsal"));parser.add_argument("--output",default=str(ROOT/"artifacts/v5/deployment-rehearsal.json"));args=parser.parse_args()
+    record=rehearse(args.archive,args.target,args.baseline,args.engineering);output=Path(args.output);output.parent.mkdir(parents=True,exist_ok=True);output.write_text(json.dumps(record,indent=2)+"\n");print(json.dumps(record,indent=2))
 if __name__=="__main__":main()
