@@ -1,0 +1,495 @@
+{
+  "scope": "All70 accepted improvements; implementation is distinct from actual model reliability and independent human sign-off.",
+  "items": [
+    {
+      "id": 1,
+      "title": "Partial-copay predictions",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 2,
+      "title": "Per-claim state separation",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 3,
+      "title": "Member/family balance separation",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 4,
+      "title": "Complex-case timeout reduction",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 5,
+      "title": "Adjustment and appeal assessment",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 6,
+      "title": "Public calculation worksheets",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 7,
+      "title": "Internal consistency checks",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 8,
+      "title": "Precise failure classification",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 9,
+      "title": "Prompt regression checks",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 10,
+      "title": "Explicit abstention",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 11,
+      "title": "Larger input bank",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 12,
+      "title": "Cross-study exposure tracking",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 13,
+      "title": "Frozen evaluation plans",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 14,
+      "title": "Representative repeat trials",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 15,
+      "title": "Accuracy uncertainty intervals",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 16,
+      "title": "Equal-budget model comparison",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 17,
+      "title": "Controlled prompt comparison",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 18,
+      "title": "Separate original/retry/resume/repair outcomes",
+      "stage": "v8.8",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 19,
+      "title": "Independent rule-review workflow",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 20,
+      "title": "Explicit promotion criteria",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 21,
+      "title": "Medicare A scenarios",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 22,
+      "title": "Medicare B scenarios",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 23,
+      "title": "Advantage Part C scenarios",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 24,
+      "title": "Part D scenarios",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 25,
+      "title": "Commercial PPO/HMO comparison",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 26,
+      "title": "Dental and vision scenarios",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 27,
+      "title": "Effective/termination/plan changes",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 28,
+      "title": "Authorization correction journeys",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 29,
+      "title": "Other-payer boundaries",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 30,
+      "title": "Policy-version comparison",
+      "stage": "v9.1",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 31,
+      "title": "Same-member multiple claims",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 32,
+      "title": "Partial deductible across claims",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 33,
+      "title": "Individual OOP exhaustion",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 34,
+      "title": "Annual benefit exhaustion",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 35,
+      "title": "Shared-family journeys",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 36,
+      "title": "Earlier reversal preserves later claims",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 37,
+      "title": "Paid adjustment ledger",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 38,
+      "title": "Appeal/rejection readbacks",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 39,
+      "title": "Service-year boundaries",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 40,
+      "title": "Concurrent claim submissions",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 41,
+      "title": "Six survivor investigation",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 42,
+      "title": "Prior individual usage witnesses",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 43,
+      "title": "Lifecycle mutations",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 44,
+      "title": "Ledger mutations",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 45,
+      "title": "Authorization mutations",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 46,
+      "title": "Detection by scenario family",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 47,
+      "title": "Unique contribution ranking",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 48,
+      "title": "Semantic duplicates",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 49,
+      "title": "Bounded failure reduction",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 50,
+      "title": "Assertion completeness",
+      "stage": "v8.9",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 51,
+      "title": "Structured mismatch view",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 52,
+      "title": "Account timeline",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 53,
+      "title": "Applicable rule links",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 54,
+      "title": "Optional grounded explanations",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 55,
+      "title": "Explanation quality rubric",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 56,
+      "title": "AI coverage-gap suggestions",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 57,
+      "title": "Pre-inference design review",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 58,
+      "title": "Read-only investigation",
+      "stage": "v9.0",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 59,
+      "title": "Readable status labels",
+      "stage": "v9.2",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 60,
+      "title": "Headline completeness",
+      "stage": "v9.2",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 61,
+      "title": "Plan/service/rule/model/outcome filters",
+      "stage": "v9.2",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 62,
+      "title": "Version comparisons",
+      "stage": "v9.2",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 63,
+      "title": "Recruiter walkthrough",
+      "stage": "v9.2",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 64,
+      "title": "Repeatable one-command fault demo",
+      "stage": "v9.2",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 65,
+      "title": "Reviewable evidence exports",
+      "stage": "v9.2",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 66,
+      "title": "Firefox retrieval investigation",
+      "stage": "v9.3",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 67,
+      "title": "Distinct CI gates",
+      "stage": "v9.3",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 68,
+      "title": "Strict evidence compatibility",
+      "stage": "v9.3",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 69,
+      "title": "Release with saved dashboard evidence",
+      "stage": "v9.3",
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": 70,
+      "title": "Disposable recovery exercise",
+      "stage": "v9.3",
+      "status": "planned",
+      "evidence": []
+    }
+  ]
+}
