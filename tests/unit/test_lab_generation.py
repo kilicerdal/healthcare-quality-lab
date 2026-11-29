@@ -14,7 +14,7 @@ class Provider:
  def status(self):return dict(models=[dict(name='qwen2.5-coder:3b',digest='offline')])
  def generate(self,model,prompt,schema):
   self.prompts.append(prompt)
-  if self.abstain:answer=dict(decision='abstain',reason='Insufficient confidence',prediction=None)
+  if self.abstain:answer=dict(decision='abstain',reason='calculation_uncertainty',prediction=None)
   else:
    raw=wire(self.plan);step=schema['properties']['prediction']['anyOf'][0]['properties']['observations']['items']['properties']['step_id']['enum'][0]
    o=next(o for o in raw['observations'] if o['step_id']==step);prediction=dict(quotes=[q for q in raw['quotes'] if q['quote_id']==o['quote_id']],observations=[o])
@@ -56,3 +56,27 @@ def test_custom_private_bank_keeps_exact_cohort_identity(tmp_path):
  plan=prepare(('qwen2.5-coder:3b',),holdout(819));task=plan['cohort']['tasks'][0];provider=Provider(task['plan'])
  lab=g.ScopedLab(tmp_path/'custom.sqlite',provider,threading.Lock(),protocol=g.protocol(cohort_data=plan['cohort']),evaluator=evaluate)
  r=lab.start(dict(models=['qwen2.5-coder:3b'],tasks=[task['id']],repeats=1,strategy='stepwise',self_review=False));assert classify(r)=='original_pass' and r['protocol']['cohort_hash']==plan['cohort_hash']
+
+def test_oversized_reason_is_retained_as_invalid_output_and_next_job_can_run(tmp_path):
+ task=cohort()['tasks'][0]
+ class BadReason(Provider):
+  def generate(self,*args):
+   result=super().generate(*args);body=json.loads(result['text']);body['reason']='x'*408;result['text']=json.dumps(body);return result
+ provider=BadReason(task['plan']);lab=g.ScopedLab(tmp_path/'bad.sqlite',provider,threading.Lock(),protocol=g.protocol(),evaluator=evaluate)
+ request=dict(models=['qwen2.5-coder:3b'],tasks=[task['id']],repeats=1,strategy='stepwise',self_review=False)
+ r=lab.start(request);assert r['state']=='completed' and classify(r)=='invalid_output'
+ call=r['rows'][0]['calls'][0];assert call['validation']['error_type']=='ValidationError' and len(json.loads(call['response']['text'])['reason'])==408
+ lab.provider=Provider(task['plan']);second=lab.start(request);assert classify(second)=='original_pass'
+
+def test_prediction_reason_is_empty_and_abstention_must_have_a_reason_code():
+ from jsonschema import Draft202012Validator,ValidationError
+ task=cohort()['tasks'][0];raw=wire(task['plan']);spec=g.schema(task['plan'],'S01')
+ Draft202012Validator(spec).validate(dict(decision='predict',reason='',prediction=raw))
+ with pytest.raises(ValidationError):Draft202012Validator(spec).validate(dict(decision='predict',reason='calculation_uncertainty',prediction=raw))
+ with pytest.raises(ValidationError):Draft202012Validator(spec).validate(dict(decision='abstain',reason='',prediction=None))
+
+def test_facts_are_supplied_before_rules_and_irrelevant_plans_are_removed():
+ task=cohort()['tasks'][0];text=g.prompt(task['plan'],'S01');assert text.index('IMMUTABLE INPUT')<text.index('TASK RULES')
+ payload=json.loads(text.split('IMMUTABLE INPUT FACTS AND OWN PRIOR PREDICTIONS:\n',1)[1].split('\nTASK RULES:',1)[0])
+ assert len(payload['facts']['plans'])==1 and payload['facts']['plans'][0]['id']=='commercial_ppo'
+ assert len(payload['facts']['policies'])==3 and payload['current_request']['data']['lines'][0]['allowed_cents']==10007

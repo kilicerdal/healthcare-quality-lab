@@ -26,3 +26,15 @@ def test_timeout_stops_all_remaining_trials_and_keeps_denominator(tmp_path,monke
  monkeypatch.setattr(study,'ScopedLab',Timeout);r=study.run(study.prepare(('qwen2.5-coder:3b',)),tmp_path/'out',tmp_path/'state',tmp_path/'journal',provider=object());assert r['timeouts']==1 and r['assessment']['planned']==2 and r['assessment']['assessed']==0
  assert all(e['outcome']=='not_run' for e in r['entries'][1:])
 def test_disposable_recovery_restores_data_and_fences_late_model_output():assert exercise()['passed']
+
+def test_completed_schema_rejection_does_not_skip_remaining_trials(tmp_path,monkeypatch):
+ class InvalidFirst(Lab):
+  count=0
+  def start(self,*a,**kw):
+   r=super().start(*a,**kw);self.count+=1
+   if self.count==1:
+    r['rows'][0]['calls'][0]['validation']=dict(valid=False,error_type='ValidationError');r['rows'][0]['first']['assessment']={};r['rows'][0]['first']['error']='ValidationError'
+   return r
+ monkeypatch.setattr(study,'ScopedLab',InvalidFirst)
+ r=study.run(study.prepare(('qwen2.5-coder:3b',)),tmp_path/'out',tmp_path/'state',tmp_path/'journal',provider=object())
+ assert r['entries'][0]['outcome']=='invalid_output' and all(e['outcome']!='not_run' for e in r['entries'])

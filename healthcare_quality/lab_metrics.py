@@ -23,6 +23,7 @@ def consistency(answer):
 def classify(record):
  row=record['rows'][0];a=row.get('first',{}).get('assessment',{});calls=row['calls']
  if record.get('resumed') or record.get('repaired') or record.get('retry_of'):return 'nonoriginal'
+ if any(c.get('validation',{}).get('valid') is False for c in calls):return 'invalid_output'
  for c in calls:
   try:
    envelope=json.loads(c.get('response',{}).get('text','{}'))
