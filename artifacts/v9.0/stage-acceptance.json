@@ -1,0 +1,9 @@
+{
+  "stage": "v9.0",
+  "source_hash": "c98c39a1e80212c5bff5638c3656584bc2c42fa7a3b878c208392e5d0963c775",
+  "tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "live_inference": false,
+  "scope": "Stage-focused engineering acceptance; final full regression/live model study recorded separately."
+}
