@@ -1,0 +1,63 @@
+{
+  "source_hash": "8dbca2b1bf4a0f887d11f6be142d7bbbd5856dfe7a8d3aa875ef40160b0175ae",
+  "old_results": "artifacts/v8.8/live-campaign/paired/results.json",
+  "previously_unrun": [
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-family",
+      "role": "development",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-adjust",
+      "role": "development",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-appeal",
+      "role": "development",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "assessment",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-family",
+      "role": "assessment",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "repeat",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "control",
+      "task": "D88-copay",
+      "role": "prompt_comparison",
+      "outcome": "not_run",
+      "reason": "Uncertain provider state; no further calls"
+    }
+  ],
+  "scope": "New-source reassessment of exposed inputs. Eight large-model cases include the seven previously unrun trials and the rejected-envelope regression. Original evidence unchanged. No fresh/first-ever accuracy claim."
+}

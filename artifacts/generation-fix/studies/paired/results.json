@@ -1,0 +1,284 @@
+{
+  "source_hash": "8dbca2b1bf4a0f887d11f6be142d7bbbd5856dfe7a8d3aa875ef40160b0175ae",
+  "plan_hash": "269270e23128e7470d9a6eac1d7494a1bec4c72a9dd2da0912857278fdb507b8",
+  "entries": [
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-copay",
+      "role": "development",
+      "exposure": {
+        "input_hash": "e0fcfa1e783643444e3d1a8f59984c9594fb151b62ab0ab32e7b5cf422b83f95",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "original_pass",
+      "calls": 1,
+      "file": "00-D88-copay.json",
+      "sha256": "e00b91d19fd7fbc24d6370bf25399d5ddf5820d9b4ca9d9ac103a2f81f4aefae",
+      "answer_hash": "d21c8754585ebb58c8aa32d78a7eb0fefbb0a5e0f9ccd23121dbeec496de1881",
+      "diagnosis": {
+        "outcome": "original_pass",
+        "categories": [],
+        "internal_consistency": [],
+        "answer_hash": "d21c8754585ebb58c8aa32d78a7eb0fefbb0a5e0f9ccd23121dbeec496de1881",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 61.2715
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-family",
+      "role": "development",
+      "exposure": {
+        "input_hash": "eb74883bc36b99b4c6515af16c1cab65864c8670eb634c704042c15379d86eaa",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 4,
+      "file": "01-D88-family.json",
+      "sha256": "339cbd847480c29bf3e43c669bb2ab6c75d2af10cc79dfde114273d806526971",
+      "answer_hash": "672f2cc666bc92d61106f5126ce67568c801792e3e22f45afa31165937f8e801",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "worksheet"
+        ],
+        "internal_consistency": [],
+        "answer_hash": "672f2cc666bc92d61106f5126ce67568c801792e3e22f45afa31165937f8e801",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 244.28864
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-adjust",
+      "role": "development",
+      "exposure": {
+        "input_hash": "90591b05d2edb47006a1f2736b86683c40e46ebcf0d103334f81d9858acf7984",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 5,
+      "file": "02-D88-adjust.json",
+      "sha256": "d7a9c4d331d5ca5e6e71cb2523bd612057062cde1b8387b63866b00b22d909b7",
+      "answer_hash": "9ed06171789fe5e0b29c893ac9343b2d14d2ac633af5b1e244c283dae9179bf9",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "claim_state",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [],
+        "answer_hash": "9ed06171789fe5e0b29c893ac9343b2d14d2ac633af5b1e244c283dae9179bf9",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 259.56966
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "D88-appeal",
+      "role": "development",
+      "exposure": {
+        "input_hash": "ec5a3e60c7b21aa3d8ff0044bfbbdd10f3526ff105275233e4d1204a479f6f3b",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 5,
+      "file": "03-D88-appeal.json",
+      "sha256": "43189419b82b2ecfbc888cffc82c0846a03de9d7fa4864ed705cfc124dda7887",
+      "answer_hash": "9652930956aef5333eb11046f8c4e17f04d830677ffecda6f852e9200f946631",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "claim_state",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [],
+        "answer_hash": "9652930956aef5333eb11046f8c4e17f04d830677ffecda6f852e9200f946631",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 224.52874
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "99e7cf694ce9ba4584de4dbcdd158acda22e2f9114155c3cd91c4d3ba9b92ff7",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/paired",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "04-H88-copay.json",
+      "sha256": "c41d2415e9c7407c89ac35082414dc00f5046c680ab707d666092c2db0ab463e",
+      "answer_hash": "f8c6c5916225c5a06b1b8bc2d3109f43672a6752b19c23c645d7c89685d3b5d5",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "worksheet"
+        ],
+        "internal_consistency": [],
+        "answer_hash": "f8c6c5916225c5a06b1b8bc2d3109f43672a6752b19c23c645d7c89685d3b5d5",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 53.8957
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-family",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "5c00e296cd18b60958b941b104c1862ea17602b0efeebeaf6a78bc836c45c159",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/paired",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 3,
+      "file": "05-H88-family.json",
+      "sha256": "f1be5f9bf5711ec729dc60ee599f356f83df243ad5aaf33f3c593f29020f9af8",
+      "answer_hash": "69334bed20d1eb33288225b5f6e26d048078cc832642ad63520c55149317f437",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "worksheet"
+        ],
+        "internal_consistency": [],
+        "answer_hash": "69334bed20d1eb33288225b5f6e26d048078cc832642ad63520c55149317f437",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 172.98859
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "scoped",
+      "task": "H88-copay",
+      "role": "repeat",
+      "exposure": {
+        "input_hash": "99e7cf694ce9ba4584de4dbcdd158acda22e2f9114155c3cd91c4d3ba9b92ff7",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/paired",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "06-H88-copay.json",
+      "sha256": "1682ce1f67f4ce983c02b909d70c95e8e4db707e50a98c168ca7446446ae9e6e",
+      "answer_hash": "f8c6c5916225c5a06b1b8bc2d3109f43672a6752b19c23c645d7c89685d3b5d5",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "worksheet"
+        ],
+        "internal_consistency": [],
+        "answer_hash": "f8c6c5916225c5a06b1b8bc2d3109f43672a6752b19c23c645d7c89685d3b5d5",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 24.339
+    },
+    {
+      "model": "qwen3.5:27b",
+      "profile": "control",
+      "task": "D88-copay",
+      "role": "prompt_comparison",
+      "exposure": {
+        "input_hash": "e0fcfa1e783643444e3d1a8f59984c9594fb151b62ab0ab32e7b5cf422b83f95",
+        "first_local_exposure": false,
+        "first_study": "published-before-v88",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "07-D88-copay.json",
+      "sha256": "cb0f97837838405662043963e5e6bb258a06ad5c417480f1abfd145ab5c6b208",
+      "answer_hash": "740f0d8c32d601ff8cf3c355b80a38df70ab0512b34c052904d717b6437a1722",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "ledger"
+        ],
+        "internal_consistency": [],
+        "answer_hash": "740f0d8c32d601ff8cf3c355b80a38df70ab0512b34c052904d717b6437a1722",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 64.464
+    }
+  ],
+  "assessment": {
+    "planned": 2,
+    "assessed": 2,
+    "passed": 0,
+    "unique_new_inputs": 0,
+    "interval": {
+      "lower": 0,
+      "upper": 0.6576197724933469,
+      "n": 2,
+      "method": "Wilson95; independent-trial assumption may not hold for repeated model inputs"
+    }
+  },
+  "by_model": {
+    "qwen3.5:27b": {
+      "planned": 2,
+      "assessed": 2,
+      "passed": 0,
+      "interval": {
+        "lower": 0,
+        "upper": 0.6576197724933469,
+        "n": 2,
+        "method": "Wilson95; independent-trial assumption may not hold for repeated model inputs"
+      }
+    }
+  },
+  "repeats": [
+    {
+      "model": "qwen3.5:27b",
+      "task": "H88-copay",
+      "both_passed": false,
+      "same_answer_hash": true
+    }
+  ],
+  "prompt_comparisons": [
+    {
+      "model": "qwen3.5:27b",
+      "task": "D88-copay",
+      "scoped": "original_pass",
+      "control": "incorrect_values",
+      "same_schema_and_budget": true
+    }
+  ],
+  "counts": {
+    "original_pass": 1,
+    "incorrect_values": 7
+  },
+  "timeouts": 0,
+  "actual_calls": 21,
+  "elapsed_seconds": 1106.86,
+  "repaired": 0,
+  "complete": true,
+  "qualified": false,
+  "scope": "Tiny paired assessment; model groups/co-dependent inputs are not an independent large sample. Explicit abstentions and all unattempted trials remain visible. No automatic qualification."
+}

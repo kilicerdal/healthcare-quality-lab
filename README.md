@@ -1,14 +1,18 @@
 # Healthcare Quality Lab — V9.3
 
-[Six-version completion matrix](docs/V8.8_V9.3_COMPLETION_MATRIX.md) · [Final report](docs/V9.3_REPORT.md) · [Operating guide](docs/V9.3_OPERATING_GUIDE.md) · [Continuation handoff](docs/CLAUDE_HANDOFF.md)
+[Generation fix report](docs/GENERATION_FIX_REPORT.md) · [Printable report](docs/GENERATION_FIX_REPORT.html) · [Six-version completion matrix](docs/V8.8_V9.3_COMPLETION_MATRIX.md) · [Operating guide](docs/V9.3_OPERATING_GUIDE.md)
 
 V8.8–V9.3 implements the 70 capability backlog: claim-scoped generation, exposure-aware studies, abstention and uncertainty, stateful fault witnesses, grounded assistant/review gates, broad coverage catalogs, a command center, evidence exports, CI and recovery.
 
-**Engineering:**1353/1353 local/hosted checks; 279/279 full-browser checks; 88 authored HTTP journeys; 34/34 authored trusted faults. Counts overlap. [GitHub Actions](https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46240324592).
+**Schema failure fixed:** invalid model envelopes are retained and classified without crashing the campaign. The complete schema branches work with the local decoder. All seven previously skipped larger-model trials have now run.
 
-**AI remains unqualified:**21 calls produced 20 abstentions and one schema-rejected larger-model response; seven later paired trials were unrun. No accepted original AI test or AI mutation score is claimed. Human rule review is pending. Software implementation is not proof that every empirical reliability goal was achieved.
+**Measured AI follow-up:** 12 small-model bank cases all produced predictions with wrong values. Eight larger-model trials produced one original pass and seven wrong-value results. The follow-up used 33 calls, with no abstention, timeout, automatic retry, resume or numerical repair. Inputs were already exposed; this is reassessment, not a new unseen-input accuracy claim. Invalid/incorrect results stay blocked. Human rule review and model qualification remain pending.
+
+**Local engineering acceptance:** 1,357/1,357 checks, including 93 Chromium browser checks, plus 88 authored HTTP journeys and 34/34 authored trusted faults. Counts overlap; authored fault detection is separate from AI performance. Hosted delivery status is recorded in the generation fix report. The saved model dashboard retains its generation fingerprint and is labeled historical after the CI-only container fix; current authored controls are verified separately.
 
 Start `.venv/bin/python -m tools.reliability_showcase`, then open http://127.0.0.1:8902/engineering. Saved replay makes zero model calls. All policies/data are synthetic. Other projects and the V4 draft are preserved.
+
+The original failed campaign remains unchanged under `artifacts/v8.8/live-campaign/`; the follow-up is under `artifacts/generation-fix/`. The original [V9.3 report](docs/V9.3_REPORT.md) retains the pre-fix results.
 
 # Archived V8.7 overview
 

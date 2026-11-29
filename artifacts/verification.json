@@ -1,17 +1,17 @@
 {
   "status": "passed",
   "version": "9.3.0",
-  "recorded_at": "2026-11-29T03:01:44.993265-05:00",
+  "recorded_at": "2026-11-29T04:03:42.870620-05:00",
   "recorded_date": "2026-11-29",
-  "source_hash": "095f2500de7bf97f3f457081c9d76ce0b466af2609b80da1ae592f954a3234b8",
+  "source_hash": "6014e87068a307e38f42fb7da351742f128ca6de16b6f78a10442199ceb1652f",
   "evaluation_contract_hash": "f3a43a87280b012175cc9306e8cf3c51689e72e0551014a6f6520cf365042dfd",
   "workflow_contract_hash": "c0084cefa0b7b9b7045cd72d1054fa2dbcda48002b405c0ea92629f506c56ef3",
-  "tests_total": 1353,
-  "tests_passed": 1353,
+  "tests_total": 1357,
+  "tests_passed": 1357,
   "tests_failed": 0,
   "tests_skipped": 0,
   "categories": {
-    "unit": 1070,
+    "unit": 1074,
     "api": 190,
     "e2e": 93
   },
@@ -23,7 +23,7 @@
   "ai_case_language": "declarative DSL 1.0",
   "live_model_in_core_tests": false,
   "reference_examples": 28,
-  "duration_seconds": 261.03,
+  "duration_seconds": 244.22,
   "environment": {
     "python": "3.13.18",
     "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",

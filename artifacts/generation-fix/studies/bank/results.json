@@ -1,0 +1,475 @@
+{
+  "source_hash": "8dbca2b1bf4a0f887d11f6be142d7bbbd5856dfe7a8d3aa875ef40160b0175ae",
+  "plan_hash": "7faa1744b483465761478ece4a7cfd70c2bc5c557bff42b15210ba78df9ebee4",
+  "entries": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-000",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "6a0ec1d517a9d3f3e817bde480218b9c0e9cbe75c36fcfd0e5d803f13e944825",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "00-AB-H91-000.json",
+      "sha256": "33ed86c2e441996563d1db5654903d83e55dd02c84270baa7f302e1a95e817d7",
+      "answer_hash": "50740604344adbd95ebd9e949419a770a775caabaef6bb18ac98a9794cc7c02e",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "50740604344adbd95ebd9e949419a770a775caabaef6bb18ac98a9794cc7c02e",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 9.75826
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-001",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "0e3a2ff2c3bcfc8377d5dc3440d9c7a17a6d7dcba566ee68b6bff7cc7ea89af5",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "01-AB-H91-001.json",
+      "sha256": "69f90f2037af3f664bb74c706b27193e51a052ae6c7226e9768ce1436e06e583",
+      "answer_hash": "2ad873dc251a33f46d94f00ec194d6fcc93348d22c16f7b4848af7637afe37dc",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "2ad873dc251a33f46d94f00ec194d6fcc93348d22c16f7b4848af7637afe37dc",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.62258
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-002",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "2afb95832d79fce5614e2a432e30e9c4184f740d0d0667332d6c6b80fd66ad39",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "02-AB-H91-002.json",
+      "sha256": "39ca9896696f3cc106ceaae2e5e4e5ea64ca11ac8ca3d0aec059ce662f00d50d",
+      "answer_hash": "ee9d0102ea91d1cad1ffe18a62f99a75cdc33ccdebe5faf66b83fbc9b64bf0ef",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "ee9d0102ea91d1cad1ffe18a62f99a75cdc33ccdebe5faf66b83fbc9b64bf0ef",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.69091
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-003",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "59f72d35aa2b5081611a93cedf05563c446904cd4e4f42ab940100ed58c5c686",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "03-AB-H91-003.json",
+      "sha256": "b3f77f425f2cea3a90c514670f63440aeb4ebc2fab4631b82cb9614a60419bc7",
+      "answer_hash": "ce1145a72554330abb1fcd9b199c5fe809e33c38a371ccb158e0a060e5f4074c",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "ce1145a72554330abb1fcd9b199c5fe809e33c38a371ccb158e0a060e5f4074c",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.50836
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-004",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "15e0c1dcda7e88f3d394b1991a3a348be3fce295715ec3baaede84e7c9c23ffb",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "04-AB-H91-004.json",
+      "sha256": "dd7fafe1c41275e38fd9a43822d864d6565fcb8eccac83628a485a93454e6645",
+      "answer_hash": "89a719e6d20f02f25c634b6e470de0de78b6e5425c18cf6827ffbc91c50050fa",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "89a719e6d20f02f25c634b6e470de0de78b6e5425c18cf6827ffbc91c50050fa",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.68351
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-005",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "31e39f7a7fd9bba4e738171ff3b9ab0dcb2bd52e7405618ae78820f011f817bc",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "05-AB-H91-005.json",
+      "sha256": "2b986d528a50c9f0d9765f5650cdd295495bb868fef9ffd0ca3ff670647076b9",
+      "answer_hash": "df9623f1ea58b4f6de1c5214acb16200574c2e2345a17e866d9a97b002d57700",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "df9623f1ea58b4f6de1c5214acb16200574c2e2345a17e866d9a97b002d57700",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.499120000000001
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-006",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "c8903b8533408ed4b4e93cd18173e5adcecf86610b3818b77fb9443abb67cdec",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "06-AB-H91-006.json",
+      "sha256": "523634181fa37ab6327125b76c11f53b5a100fb0adb54f5de45b20a4dfd39056",
+      "answer_hash": "1210d10db813a3e6538e7a5962e7551c5c4672e067e1a3b91e960c628b47c2c0",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "1210d10db813a3e6538e7a5962e7551c5c4672e067e1a3b91e960c628b47c2c0",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.69266
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-007",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "b3bfeb134cb3416937eb3550397d44db10651d88689b4db49c8f79ed5a166493",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "07-AB-H91-007.json",
+      "sha256": "2e0b242c84fbc2b3b065340250bd6016944b22925dbea7fb627318d014523e87",
+      "answer_hash": "035965f7f478b6a40abee250288b7d22a5dd87dc55cb46a94bcb6e57f5bcc863",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "035965f7f478b6a40abee250288b7d22a5dd87dc55cb46a94bcb6e57f5bcc863",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.732299999999999
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-008",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "f81148c95a82c77b35d508d08b24e2c54b88e50cfe6bc06ffbbd0da5f36775f8",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "08-AB-H91-008.json",
+      "sha256": "6bb7777bddda2357cae0021c0e806daef4dcd79f1a1f90e341a45e255e74d059",
+      "answer_hash": "8b8d265138d8e300f40f43a2c89a1bcabe04240f665eeb2bf6de69c96e4986b8",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "8b8d265138d8e300f40f43a2c89a1bcabe04240f665eeb2bf6de69c96e4986b8",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.84904
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-009",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "f5ce6294eb01364ae833211fdc7984425b5579dfd1f09eea9155f58ab2e74bbe",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "09-AB-H91-009.json",
+      "sha256": "8d4fd452cae04af039a5378cccaf67d463f0031e804209aafbd97956f7f31187",
+      "answer_hash": "b99c49a221cdeaa97712d4e6f88be33f7e96c9b0a8c4528e6fb1e07a2c6e2a64",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "b99c49a221cdeaa97712d4e6f88be33f7e96c9b0a8c4528e6fb1e07a2c6e2a64",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.7676
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-010",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "e0f522c9db15ef2c889fdec51c186fce4cbf4b48ca22cb98970385508ccb91e9",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "10-AB-H91-010.json",
+      "sha256": "3d603d99ee3785c3d1fe57ce3f00665c56bee5386a18a42ca429d0d055fd31e7",
+      "answer_hash": "92db3e28a392a311779f270b456673b024c536cf35926b9258cd1b7c0d4d3ebe",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "92db3e28a392a311779f270b456673b024c536cf35926b9258cd1b7c0d4d3ebe",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.54933
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "profile": "scoped",
+      "task": "AB-H91-011",
+      "role": "assessment",
+      "exposure": {
+        "input_hash": "267ecf6272dbd194b8cb0f581d5cc67f9773cd2337eb0f853f4511d42101603d",
+        "first_local_exposure": false,
+        "first_study": "artifacts/v8.8/live-campaign/bank",
+        "scope": "Local journal exposure only; not proof of model training exclusion or external blindness."
+      },
+      "outcome": "incorrect_values",
+      "calls": 1,
+      "file": "11-AB-H91-011.json",
+      "sha256": "18bc0fea25d333773466dd0c73e1749802d5b0efd36db3ec5ea593361640ecca",
+      "answer_hash": "7b58e2336bae7a628262ed1c0983f15f79dfd16b0e8e6efa444b8744ed2031d0",
+      "diagnosis": {
+        "outcome": "incorrect_values",
+        "categories": [
+          "account_usage",
+          "arithmetic",
+          "ledger",
+          "worksheet"
+        ],
+        "internal_consistency": [
+          {
+            "step": 1,
+            "field": "eligible_cents",
+            "kind": "money_conservation"
+          }
+        ],
+        "answer_hash": "7b58e2336bae7a628262ed1c0983f15f79dfd16b0e8e6efa444b8744ed2031d0",
+        "expected_values_changed": 0
+      },
+      "provider_seconds": 8.69221
+    }
+  ],
+  "assessment": {
+    "planned": 12,
+    "assessed": 12,
+    "passed": 0,
+    "unique_new_inputs": 0,
+    "interval": {
+      "lower": 2.7755575615628914e-17,
+      "upper": 0.24249400665524085,
+      "n": 12,
+      "method": "Wilson95; independent-trial assumption may not hold for repeated model inputs"
+    }
+  },
+  "by_model": {
+    "qwen2.5-coder:3b": {
+      "planned": 12,
+      "assessed": 12,
+      "passed": 0,
+      "interval": {
+        "lower": 2.7755575615628914e-17,
+        "upper": 0.24249400665524085,
+        "n": 12,
+        "method": "Wilson95; independent-trial assumption may not hold for repeated model inputs"
+      }
+    }
+  },
+  "repeats": [],
+  "prompt_comparisons": [],
+  "counts": {
+    "incorrect_values": 12
+  },
+  "timeouts": 0,
+  "actual_calls": 12,
+  "elapsed_seconds": 106.33,
+  "repaired": 0,
+  "complete": true,
+  "qualified": false,
+  "scope": "Tiny paired assessment; model groups/co-dependent inputs are not an independent large sample. Explicit abstentions and all unattempted trials remain visible. No automatic qualification."
+}

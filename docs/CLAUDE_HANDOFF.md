@@ -1,23 +1,19 @@
-# Continuation handoff — Healthcare Quality Lab
+# Continuation state — Healthcare Quality Lab
 
-## Repository and boundaries
+Standalone project: `/Users/erdalkilic/Documents/Healthcare Quality Lab`. Do not open VS Code or touch sibling projects. Preserve the pre-existing dirty `docs/V4_REPORT.md`.
 
-Standalone project: `/Users/erdalkilic/Documents/Healthcare Quality Lab`. Branch: `codex/v88-through-v93`. Tested implementation commit: `3e500e3ebf851d2a8c8ca5b6a501ec4b366c4374`. Do not touch sibling projects or the pre-existing dirty `docs/V4_REPORT.md`. Do not open VS Code unless the user changes that preference. Main/releases are not promoted.
+The user explicitly authorized finishing the schema/abstention repair, running the seven skipped trials, testing and pushing main. Generation source is frozen at `d876a088c142d78c0096bcc4d4bb0f2c247fa964`; source fingerprint `8dbca2b1bf4a0f887d11f6be142d7bbbd5856dfe7a8d3aa875ef40160b0175ae`.
 
-## Delivered
+`ScopedLab._call` now catches `jsonschema.ValidationError`, retains raw text and validation metadata, and completes known invalid-output jobs so later trials continue. Complete disjoint schema branches avoid the local decoder's partial-oneOf problem. Facts-first/action-specific prompts remove unsupported blanket abstention; genuine abstention remains available and earns no pass.
 
-All 70 capability records map to implementation/tests in `docs/V8.8_V9.3_COMPLETION_MATRIX.md`. Six reports cover V8.8 through V9.3. New modules are `lab_generation`, `lab_metrics`, `lab_exposure`, `lab_journeys`, `lab_faults`, `lab_assistant`, `lab_review`, `lab_domains`, `lab_recovery` and `engineering_api`. CLI tools: `engineering_study`, `engineering_campaign`, `engineering_acceptance`; saved UI: `/engineering`.
+All seven formerly unrun trials completed, plus the rejected-envelope regression: eight larger-model trials, 21 calls, one original pass and seven incorrect-value results. The small-model bank produced 12 incorrect-value predictions in 12 calls. No follow-up abstention, timeout, invalid envelope, retry, resume or numeric repair. Two development probes are separate. Original campaign evidence is unchanged. These exposed-input reassessments do not establish unseen accuracy or model qualification.
 
-1353 local and hosted standard checks and 279 full-browser checks passed. 88 authored HTTP journeys and 34 trusted fault controls passed. Final receipts are in `artifacts/v9.3/`. The original V8.7 study remains unchanged.
+Saved generation-source dashboard evidence includes 20 model records, 88 passing authored HTTP journeys and 34/34 authored trusted faults; AI-only fault score has no eligible assessment pass. Local full checks passed 1,357/1,357. See `docs/GENERATION_FIX_REPORT.md` for hosted delivery status, detailed rationale and remaining limitations.
 
-## Important unresolved results
+No human signoff was invented. Do not retune on exposed assessment cases or overwrite raw evidence. Preserve `.local/engineering-exposure.sqlite`; private state databases are not publication artifacts. No cloud calls or model downloads were added.
 
-Do NOT claim reliable AI generation or 70 successful empirical outcomes. The small model abstained 20 times across the bank/paired studies. The larger model froze a prediction with correct copay 7/payout 0, but its reason was 408 characters (schema max 300). `lab_generation.ScopedLab._call` catches ValueError/KeyError/TypeError but not jsonschema.ValidationError; the outer durable lab failed safely, and the controller labeled that job interrupted and stopped seven later trials. This should be classified as invalid output and handled explicitly in a subsequent reviewed change, without weakening the original schema or relabeling the old attempt. The original raw artifact and diagnostic are in `artifacts/v8.8/`.
+CI-only commit `6495844` replaces stalled apt downloads with digest-pinned Playwright 1.65.2 Noble. Delivery fingerprint `9a3770eb6b066ea1fc61a5b4715ccfcf4b6565a3e0bed3f322a2c07c01560b99` differs from generation source solely because workflows are fingerprinted. The saved model dashboard remains honestly historical. Current authored delivery evidence is separate at `artifacts/generation-fix/delivery-engineering.json`.
 
-No original AI test passed this new campaign, so no new AI mutation score is claimed. Authored 34/34 detection must remain separate. Do not use the frozen numeric-subobject diagnostic as accepted/repaired model credit. Actual independent human rule review is pending; review/promotion APIs are implemented but no human attestation has been invented.
+Container follow-up `ba06bab` aligns ephemeral home ownership for Firefox and removes host-path pip caching from the container verify job.
 
-The old intermittent Firefox retrieval cause was not conclusively proven. The UI now disables retrieval until binding and shows in-flight feedback; CI retains failure traces/screenshots. Current matrix passed on its first attempt.
-
-## Continue safely
-
-Preserve all raw JSON and the persistent exposure journal. Future prompt changes need a new candidate and new input assessment; do not tune against published heldouts. Do not generate more calls merely to chase passing results. Do not add cloud costs or download models without scope review. Reports document the limits and operating commands. The user is frustrated by delivery time: prefer narrow fixes, bounded runs and concrete evidence over further broad feature work.
+CI commit `9de7e20` trusts only the exact mounted checkout for Git provenance checks and tests Git access before regression.
