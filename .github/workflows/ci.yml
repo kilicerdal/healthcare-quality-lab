@@ -46,7 +46,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
-          cache: pip
+      - name: Align ephemeral container home ownership
+        run: chown "$(id -u):$(id -g)" "$HOME"
       - run: python -m pip install -r requirements-dev.txt
       - name: Full regression and known faults
         run: python -m tools.verify
@@ -89,6 +90,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - name: Align ephemeral container home ownership
+        run: chown "$(id -u):$(id -g)" "$HOME"
       - run: python -m pip install -r requirements-dev.txt
       - name: Cross-browser core and advanced journeys
         run: python -m pytest tests/e2e/test_browser.py tests/e2e/test_workflow_browser.py tests/e2e/test_research_browser.py tests/e2e/test_advanced_browser.py tests/e2e/test_design_browser.py tests/e2e/test_investigation_browser.py tests/e2e/test_traceability_browser.py tests/e2e/test_effectiveness_browser.py tests/e2e/test_experiments_browser.py tests/e2e/test_portfolio_browser.py tests/e2e/test_v8_workbench_browser.py tests/e2e/test_expectations_browser.py tests/e2e/test_compact_browser.py --browser ${{ matrix.browser }} -q --junitxml artifacts/v7.0/${{ matrix.browser }}-results.xml
@@ -112,6 +115,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - name: Align ephemeral container home ownership
+        run: chown "$(id -u):$(id -g)" "$HOME"
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest tests/e2e --browser chromium --browser firefox --browser webkit --tracing retain-on-failure --screenshot only-on-failure -q --junitxml artifacts/v7.0/scheduled-browser-results.xml
       - uses: actions/upload-artifact@v4
