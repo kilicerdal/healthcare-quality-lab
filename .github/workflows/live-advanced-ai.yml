@@ -54,7 +54,7 @@ jobs:
           correction=""
           if [ "$HQL_CORRECT" = true ]; then correction="--correct"; fi
           .venv/bin/python -m tools.advanced_evaluate --model "$HQL_MODEL" --tasks "$@" --repeats "$HQL_REPEATS" $correction --state .local/advanced-evaluation.sqlite --output artifacts/v6.5/live-${{ github.run_id }}.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: advanced-ollama-${{ github.run_id }}

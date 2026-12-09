@@ -28,7 +28,7 @@ jobs:
       - run: python -m pip check
       - name: Fast unit and API gate
         run: python -m pytest tests/unit tests/api -q --junitxml artifacts/v7.0/fast-results.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: v7.0-fast-evidence
@@ -68,7 +68,7 @@ jobs:
           python -m tools.release build --output releases/ci
           python -m tools.release inspect releases/ci/v9.3.0-source.zip
           python -m tools.rehearse releases/ci/v9.3.0-source.zip --engineering --output artifacts/v7.0/ci-runtime-rehearsal.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: healthcare-quality-lab-v7.0-evidence
@@ -101,7 +101,7 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - name: Cross-browser core and advanced journeys
         run: python -m pytest tests/e2e/test_browser.py tests/e2e/test_workflow_browser.py tests/e2e/test_research_browser.py tests/e2e/test_advanced_browser.py tests/e2e/test_design_browser.py tests/e2e/test_investigation_browser.py tests/e2e/test_traceability_browser.py tests/e2e/test_effectiveness_browser.py tests/e2e/test_experiments_browser.py tests/e2e/test_portfolio_browser.py tests/e2e/test_v8_workbench_browser.py tests/e2e/test_expectations_browser.py tests/e2e/test_compact_browser.py --browser ${{ matrix.browser }} -q --junitxml artifacts/v7.0/${{ matrix.browser }}-results.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: v7.0-${{ matrix.browser }}-evidence
@@ -128,7 +128,7 @@ jobs:
           git -C "$GITHUB_WORKSPACE" rev-parse HEAD
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest tests/e2e --browser chromium --browser firefox --browser webkit --tracing retain-on-failure --screenshot only-on-failure -q --junitxml artifacts/v7.0/scheduled-browser-results.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: v7.0-scheduled-browser-evidence
