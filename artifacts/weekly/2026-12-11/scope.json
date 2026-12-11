@@ -1,0 +1,21 @@
+{
+  "base_commit": "fb98ba556944d2bb242f86cd1b568fce420f9798",
+  "source_hash": "3f45268de0bd01081eb432d24e76971c484d9b403cfe35ca396b8462540ffcd4",
+  "isolated_checkout": "/private/tmp/hql-weekly-2026-12-11",
+  "production_change": "Require the model study source hash to match the current source at the promotion gate.",
+  "new_regression_cases": 3,
+  "reproduction": {
+    "before_passed": 1,
+    "before_failed": 2,
+    "after_passed": 3
+  },
+  "focused_passed": 15,
+  "full_passed": 1360,
+  "live_model_calls": 0,
+  "model_values_repaired": 0,
+  "human_attestations_created": 0,
+  "recorded_at": "2026-12-11T14:19:17.170938+00:00",
+  "scope": "Offline fixtures reproduce stale/missing model provenance; no AI accuracy or production readiness claim.",
+  "before_xml_sha256": "089b6a7ae72d0ef10cf96495393ec6c1e40ec6fa958e215f780f85f2eee6b712",
+  "before_evidence_encoding": "gzip; original XML bytes preserved"
+}
