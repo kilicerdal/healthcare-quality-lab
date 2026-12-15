@@ -61,4 +61,4 @@ Reports disclose exact checks, remaining limits and PR boundaries. No phase auto
 
 ## Concurrent work
 
-PR #13 was merged while phase 1 was being implemented. Phase 1 is based on PR #14's existing Firefox test-race fix and current-entry documentation, so those changes remain reviewable in their owning PR. PR #15 contains related supply-chain work; it is separate from this correctness delivery and must be reconciled before phase 5.
+PR #13 was merged while phase 1 was being implemented. Phase 1 inherited PR #14's existing Firefox test-race fix and current-entry documentation. PR #14 has merged, and phase 1 targets main directly. PR #15 contains related supply-chain work; it is separate from this correctness delivery and must be reconciled before phase 5.

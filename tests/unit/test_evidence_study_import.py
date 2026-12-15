@@ -7,6 +7,7 @@ from healthcare_quality.lab_generation import ScopedLab
 from healthcare_quality.lab_scenarios import cohort
 from tests.unit.test_lab_generation import Provider
 from healthcare_quality.study_integrity import summary
+from healthcare_quality.ai_schema import digest
 
 pytestmark=[pytest.mark.unit,pytest.mark.regression]
 
@@ -56,3 +57,17 @@ def test_bad_import_rejected_before_any_http_execution(tmp_path,monkeypatch):
     def forbidden(*args):raise AssertionError('Invalid evidence reached HTTP execution')
     monkeypatch.setattr(acceptance,'run',forbidden)
     with pytest.raises(ValueError):acceptance.build(tmp_path)
+
+
+def test_development_pass_metadata_cannot_override_independent_recheck(recorded):
+    folder,plan,result=recorded;entry=result['entries'][0];path=folder/entry['file'];raw=json.loads(path.read_text())
+    # Keep literal response and expanded answer consistent, but make both wrong.
+    # Only the stale eligibility flag still says this development prediction passed.
+    body=json.loads(raw['rows'][0]['calls'][0]['response']['text'])
+    body['prediction']['quotes'][0]['values']['other_payer_cents']=1
+    raw['rows'][0]['calls'][0]['response']['text']=json.dumps(body)
+    raw['rows'][0]['first']['answer']['observations'][0]['expect']['other_payer_cents']=1
+    hashed=digest(raw['rows'][0]['first']['answer']);raw['rows'][0]['first']['assessment']['answer_hash']=hashed;entry['answer_hash']=hashed
+    path.write_text(json.dumps(raw));entry['sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+    (folder/'results.json').write_text(json.dumps(result))
+    with pytest.raises(ValueError,match='independent recheck'):acceptance.load_study(folder)

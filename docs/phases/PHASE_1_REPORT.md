@@ -82,4 +82,15 @@ After incorporating the merged PR #13 guard and PR #14's existing Firefox test s
 
 The integrated source also passed **88/88 authored HTTP journeys**, **34/34 trusted application faults**, **6/6 evaluator baselines** and **90/90 evaluator rejection controls**. The integrated and pre-integration authored HTTP/fault receipts are stored as lossless gzip JSON with checksums in `artifact-index.json`; their original JSON bytes are preserved.
 
-PR #14's subsequent README-only clarification was incorporated after the integrated run. It changes no fingerprinted implementation, test or workflow file. The final phase source fingerprint is `a39c7f43fd13f797e08ec3c5696287c5aa0804e3286ec9f4a75eeec201caaf13`. The final report and roadmap clearly distinguish the already merged PR #13, this correctness phase, and the separately owned PR #15 supply-chain work.
+PR #14's subsequent README-only clarification was incorporated after the integrated run. It changes no fingerprinted implementation, test or workflow file. That integrated checkpoint source fingerprint is `a39c7f43fd13f797e08ec3c5696287c5aa0804e3286ec9f4a75eeec201caaf13`. The final report and roadmap clearly distinguish the already merged PR #13, this correctness phase, and the separately owned PR #15 supply-chain work.
+
+
+### Final adversarial closure and delivery source
+
+One additional adversarial regression exposed a remaining false-pass path: a development trial could retain a cached eligible flag even when its literal response and stored answer agreed on a wrong other-payer value. The importer had independently rechecked only passing assessment trials. The regression failed against the pre-hardening phase code; its original JUnit bytes are retained in `development-grade-before.xml.gz`.
+
+The importer now verifies the stored answer digest and independently rechecks **every reported original pass**, including development, repeat and comparison trials. Only assessment cases can receive AI defect-scoring credit. This closes the false-pass path without rejecting legitimate development passes or repairing numerical values.
+
+**Final delivery verification: 1,447/1,447 passed**, with **zero failures and zero skipped tests**, **93 Chromium checks**, **7/7 evaluator seeds**, **5/5 workflow seeds** and **193/193 focused checks**. Final-source authored controls again passed **88/88 HTTP journeys**, **34/34 trusted application faults**, **6/6 evaluator baselines** and **90/90 evaluator rejection controls**. The earlier 1,446-check receipt is retained as `pre-hardening-verification.json`; the current `local-verification.json` describes the final source.
+
+The final delivery source fingerprint is `e38bc9a336969ea60773d56d028882fe62919feb335d797cb38930fa43047d46`. PR #14 has now merged through its owning review, so the phase draft PR targets main directly. The 40-item inventory retains the other 32 items as planned and identifies the separately owned supply-chain work in PR #15. No main merge or other PR approval was performed by this phase.

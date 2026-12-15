@@ -1,10 +1,12 @@
 {
   "intermediate_full_passed": 1432,
-  "final_full_passed": 1443,
-  "final_focused_passed": 189,
+  "final_full_passed": 1447,
+  "final_focused_passed": 193,
   "exploratory_setup_errors": [
     "Two focused runs used a restricted sandbox; the new loopback HTTP test could not bind a port. Approved local-network execution passed.",
     "One targeted command named a nonexistent optional test file; no tests ran in that command."
   ],
-  "scope": "Setup failures are distinct from product failures. Final source verification has zero failing/skipped tests."
+  "scope": "Setup failures are distinct from product failures. Final source verification has zero failing/skipped tests.",
+  "pre_hardening_integrated_passed": 1446,
+  "development_grade_regression_before": "One expected failing regression reproduced acceptance of wrong development output with a stale eligibility flag; fixed by rechecking every reported pass."
 }

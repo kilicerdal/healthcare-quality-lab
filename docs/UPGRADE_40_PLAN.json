@@ -361,7 +361,8 @@
   ],
   "dependency_pr": "https://github.com/kilicerdal/healthcare-quality-lab/pull/14",
   "related_supply_chain_pr": "https://github.com/kilicerdal/healthcare-quality-lab/pull/15",
-  "phase_1_source_hash": "a39c7f43fd13f797e08ec3c5696287c5aa0804e3286ec9f4a75eeec201caaf13",
-  "phase_1_local_checks": 1446,
-  "review_base_snapshot": "0d14bcc323194b7964f83cc24a314bc219a9b685"
+  "phase_1_source_hash": "e38bc9a336969ea60773d56d028882fe62919feb335d797cb38930fa43047d46",
+  "phase_1_local_checks": 1447,
+  "review_base_snapshot": "0d14bcc323194b7964f83cc24a314bc219a9b685",
+  "dependency_pr_state": "PR #14 merged; phase PR targets main"
 }

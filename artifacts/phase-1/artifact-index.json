@@ -14,6 +14,13 @@
       "compressed_sha256": "9e4365138473a076b73386e373612a4269fc3feb0f048bb3477223321214aab8",
       "uncompressed_bytes": 3489384,
       "source_hash": "a39c7f43fd13f797e08ec3c5696287c5aa0804e3286ec9f4a75eeec201caaf13"
+    },
+    {
+      "file": "final-engineering.json.gz",
+      "uncompressed_sha256": "6fc48c174e0a4a43cccd2e940b87f2b0ecdaeeca07475dda906bfa89fed565a8",
+      "compressed_sha256": "a261294f79097ca1d8ceb0bcf3e953f16fc28ac343ad53f50ae148a3b2b27aa8",
+      "uncompressed_bytes": 3489384,
+      "source_hash": "e38bc9a336969ea60773d56d028882fe62919feb335d797cb38930fa43047d46"
     }
   ]
 }

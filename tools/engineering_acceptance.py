@@ -44,11 +44,12 @@ def _load_study(folder):
   if e['outcome'] in ('original_pass','incorrect_values'):
    from healthcare_quality.evidence_import import verify_prediction_record
    verify_prediction_record(tasks[e['task']]['plan'],r)
+   if r['rows'][0]['first']['assessment'].get('answer_hash')!=digest(r['rows'][0]['first']['answer']):raise ValueError('Stored answer hash differs from answer')
   p=packet(tasks[e['task']],r);p['task']=e['task']+' / '+e['model']+' / '+e['role']+' / '+e['profile'];packets.append(p);records.append(dict(task=e['task'],packet_id=p['task'],model=e['model'],role=e['role'],profile=e['profile'],outcome=e['outcome'],source_hash=r['protocol']['source_hash'],model_digests=r['protocol']['model_digests'],settings=r['protocol']['provider_settings'],calls=r['rows'][0]['calls'],artifact=str(path.resolve().relative_to(ROOT))))
-  if e['role']=='assessment' and e['outcome']=='original_pass':
+  if e['outcome']=='original_pass':
    gate=evaluate(tasks[e['task']]['plan'],r['rows'][0]['first']['answer'])
    if not gate['eligible']:raise ValueError('Original prediction failed independent recheck')
-   eligible+=gate['cases']
+   if e['role']=='assessment':eligible+=gate['cases']
  return result,records,packets,eligible,plan
 
 def load_study(folder):
