@@ -46,12 +46,15 @@ def coverage():
 
 def holdout(seed,size=32):
  if type(seed) is not int or type(size) is not int or not 12<=size<=100:raise ValueError('Integer seed and12–100 inputs required')
- rng=random.Random(seed);templates=input_cases()[:30];result=[]
+ rng=random.Random(seed);groups={}
+ for c in input_cases():
+  pid=c['steps'][0]['data']['plan_id'];groups.setdefault(pid,[]).append(c)
+ order=sorted(groups);rng.shuffle(order);result=[]
  for n in range(size):
-  c=deepcopy(rng.choice(templates));id='H91-'+str(n).zfill(3);c.update(id='AB-'+id,title='Private input-only holdout '+id);c['steps']=c['steps'][:1];s=c['steps'][0];member=rng.choice(['M100','M200','M300','M400']);s['actor']='customer-'+member.lower();s['data'].update(claim_id='CLAIM-'+id,operation_key='holdout-operation-'+id,member_id=member)
+  pid=order[n%len(order)];c=deepcopy(rng.choice(groups[pid]));id='H91-'+str(n).zfill(3);c.update(id='AB-'+id,title='Private input-only holdout '+id);c['steps']=c['steps'][:1];s=c['steps'][0];member=rng.choice(['M100','M200','M300','M400']);s['actor']='customer-'+member.lower();s['data'].update(claim_id='CLAIM-'+id,operation_key='holdout-operation-'+id,member_id=member)
   for l in s['data']['lines']:l['allowed_cents']=rng.randint(10001,500003);l['other_payer_cents']=0
   result.append(c)
- return dict(kind='input_only_holdout',inputs=result,input_hash=digest(result),expected_values_present=False,scope='Keep seed/inputs private until assessment. A published or locally exposed input is not a fresh holdout; training exclusion is not proven.')
+ return dict(kind='input_only_holdout',sampling_version='balanced-plan-v1',plan_counts={p:sum(c['steps'][0]['data']['plan_id']==p for c in result) for p in order},inputs=result,input_hash=digest(result),expected_values_present=False,scope='Keep seed/inputs private until assessment. A published or locally exposed input is not a fresh holdout; training exclusion is not proven.')
 
 def policy_comparison():
  facts=json.loads((DATA/'benefits_v60.json').read_text());rows=[]

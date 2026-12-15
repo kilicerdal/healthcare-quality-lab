@@ -1,0 +1,362 @@
+{
+  "scope": "Five reviewable implementation phases; no automatic main merge. Feature completion is distinct from model accuracy.",
+  "phases": [
+    {
+      "id": 1,
+      "title": "Correctness foundation",
+      "item_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "report": "docs/phases/PHASE_1_REPORT.md"
+    },
+    {
+      "id": 2,
+      "title": "AI generation and measurement",
+      "item_ids": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "report": "docs/phases/PHASE_2_REPORT.md"
+    },
+    {
+      "id": 3,
+      "title": "Deeper test exploration",
+      "item_ids": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "report": "docs/phases/PHASE_3_REPORT.md"
+    },
+    {
+      "id": 4,
+      "title": "Synthetic healthcare scenarios",
+      "item_ids": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "report": "docs/phases/PHASE_4_REPORT.md"
+    },
+    {
+      "id": 5,
+      "title": "Evidence, showcase and engineering",
+      "item_ids": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "report": "docs/phases/PHASE_5_REPORT.md"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "title": "Fix study completion reporting",
+      "phase": 1,
+      "status": "implemented_for_draft_review",
+      "pr": null
+    },
+    {
+      "id": 2,
+      "title": "Harden malformed-response classification",
+      "phase": 1,
+      "status": "implemented_for_draft_review",
+      "pr": null
+    },
+    {
+      "id": 3,
+      "title": "Balance holdout generation",
+      "phase": 1,
+      "status": "implemented_for_draft_review",
+      "pr": null
+    },
+    {
+      "id": 4,
+      "title": "Review source-provenance guard PR 13",
+      "phase": 1,
+      "status": "existing_draft_pr",
+      "pr": "https://github.com/kilicerdal/healthcare-quality-lab/pull/13"
+    },
+    {
+      "id": 5,
+      "title": "Validate study-summary consistency",
+      "phase": 1,
+      "status": "implemented_for_draft_review",
+      "pr": null
+    },
+    {
+      "id": 6,
+      "title": "Strengthen worksheet invariants",
+      "phase": 1,
+      "status": "implemented_for_draft_review",
+      "pr": null
+    },
+    {
+      "id": 7,
+      "title": "Validate evidence imports",
+      "phase": 1,
+      "status": "implemented_for_draft_review",
+      "pr": null
+    },
+    {
+      "id": 8,
+      "title": "Measure evaluator effectiveness separately",
+      "phase": 1,
+      "status": "implemented_for_draft_review",
+      "pr": null
+    },
+    {
+      "id": 9,
+      "title": "Stage complex model predictions",
+      "phase": 2,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 10,
+      "title": "Explicit model state tables",
+      "phase": 2,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 11,
+      "title": "Controlled prompt experiments",
+      "phase": 2,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 12,
+      "title": "Development failure corpus",
+      "phase": 2,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 13,
+      "title": "Fresh scenario-family assessments",
+      "phase": 2,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 14,
+      "title": "Measure abstention quality",
+      "phase": 2,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 15,
+      "title": "Profile installed models by task and budget",
+      "phase": 2,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 16,
+      "title": "Measure repeatability",
+      "phase": 2,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 17,
+      "title": "Generated state-machine tests",
+      "phase": 3,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 18,
+      "title": "Cross-claim interleavings",
+      "phase": 3,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 19,
+      "title": "Cross-process idempotency",
+      "phase": 3,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 20,
+      "title": "Exposure-journal concurrency",
+      "phase": 3,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 21,
+      "title": "Transaction-boundary failure injection",
+      "phase": 3,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 22,
+      "title": "Versioned API contract",
+      "phase": 3,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 23,
+      "title": "Bounded randomized regression",
+      "phase": 3,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 24,
+      "title": "General failure reduction",
+      "phase": 3,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 25,
+      "title": "Benefit-year transitions",
+      "phase": 4,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 26,
+      "title": "Coordination-of-benefits workflows",
+      "phase": 4,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 27,
+      "title": "Retroactive eligibility corrections",
+      "phase": 4,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 28,
+      "title": "Related hospital encounters",
+      "phase": 4,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 29,
+      "title": "Dental frequency and lifetime limits",
+      "phase": 4,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 30,
+      "title": "Vision benefit timing",
+      "phase": 4,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 31,
+      "title": "Prescription quantity and refill rules",
+      "phase": 4,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 32,
+      "title": "Missing and contradictory eligibility facts",
+      "phase": 4,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 33,
+      "title": "Dashboard run summary",
+      "phase": 5,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 34,
+      "title": "Complete failure replay",
+      "phase": 5,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 35,
+      "title": "Explain blocked decisions",
+      "phase": 5,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 36,
+      "title": "Matched-cohort version comparisons",
+      "phase": 5,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 37,
+      "title": "Consolidate version infrastructure",
+      "phase": 5,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 38,
+      "title": "Experiment-wide tracing",
+      "phase": 5,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 39,
+      "title": "Security scanning and dependency review",
+      "phase": 5,
+      "status": "planned",
+      "pr": null
+    },
+    {
+      "id": 40,
+      "title": "Remove duplicated CI work",
+      "phase": 5,
+      "status": "planned",
+      "pr": null
+    }
+  ]
+}

@@ -16,19 +16,34 @@ from healthcare_quality.advanced_runner import run
 from healthcare_quality.reliability_evidence import seal
 from tools.fingerprints import ROOT,source_hash
 from tools.reliability_study import save
+from healthcare_quality.study_integrity import load_object,validate_result
 
-def load_study(folder):
- folder=Path(folder);result=json.loads((folder/'results.json').read_text());plan=json.loads((folder/'plan.json').read_text());records=[];packets=[];eligible=[]
+def _load_study(folder):
+ folder=Path(folder)
+ if folder.is_symlink():raise ValueError('Study directory may not be a symlink')
+ result=load_object(folder/'results.json',root=folder);plan=load_object(folder/'plan.json',root=folder);records=[];packets=[];eligible=[]
+ validate_result(result,plan)
+ if digest(plan['cohort'])!=plan['cohort_hash'] or plan['inputs']!={t['id']:t['plan'] for t in plan['cohort']['tasks']}:raise ValueError('Cohort or input identity differs from sealed plan')
  if result['plan_hash']!=digest(plan) or result['source_hash']!=source_hash():raise ValueError('Changed plan or historical model source; preserve without current credit')
  tasks={t['id']:t for t in plan['cohort']['tasks']}
  for e in result['entries']:
-  if not e.get('file'):continue
-  if Path(e['file']).name!=e['file']:raise ValueError('Invalid raw evidence path')
-  path=folder/e['file'];raw=path.read_bytes()
+  if not e.get('file'):
+   if e['outcome'] in ('original_pass','incorrect_values','invalid_output','abstained') or e.get('calls',0):raise ValueError('Assessed trial lacks raw evidence')
+   continue
+  if not isinstance(e['file'],str) or Path(e['file']).name!=e['file']:raise ValueError('Invalid raw evidence path')
+  path=folder/e['file'];r,raw=load_object(path,root=folder,with_bytes=True)
   if hashlib.sha256(raw).hexdigest()!=e['sha256']:raise ValueError('Changed raw model file')
-  r=json.loads(raw)
+  if len(r.get('rows',[]))!=1 or r['rows'][0].get('task_id')!=e['task'] or r['rows'][0].get('model')!=e['model'] or len(r['rows'][0].get('calls',[]))!=e.get('calls'):
+   raise ValueError('Raw trial identity or request count differs from summary')
+  from healthcare_quality.lab_exposure import input_key
+  if e.get('exposure',{}).get('input_hash')!=input_key(tasks[e['task']]['plan']['case']):raise ValueError('Exposure identity differs from input case')
+  if r['protocol']['version']!='scoped-expectations-2-'+e['profile'] or r['protocol']['selection']['models']!=[e['model']] or r['protocol']['selection']['tasks']!=[e['task']]:raise ValueError('Raw model/profile selection differs from sealed trial')
+  if any(c.get('generation',{}).get('profile')!=e['profile'] for c in r['rows'][0]['calls']):raise ValueError('Frozen call profile differs from trial')
   if r['protocol']['cohort_hash']!=plan['cohort_hash']:raise ValueError('Model cohort differs from sealed plan')
   if r['protocol']['source_hash']!=source_hash() or diagnose(r)['outcome']!=e['outcome']:raise ValueError('Source/outcome drift')
+  if e['outcome'] in ('original_pass','incorrect_values'):
+   from healthcare_quality.evidence_import import verify_prediction_record
+   verify_prediction_record(tasks[e['task']]['plan'],r)
   p=packet(tasks[e['task']],r);p['task']=e['task']+' / '+e['model']+' / '+e['role']+' / '+e['profile'];packets.append(p);records.append(dict(task=e['task'],packet_id=p['task'],model=e['model'],role=e['role'],profile=e['profile'],outcome=e['outcome'],source_hash=r['protocol']['source_hash'],model_digests=r['protocol']['model_digests'],settings=r['protocol']['provider_settings'],calls=r['rows'][0]['calls'],artifact=str(path.resolve().relative_to(ROOT))))
   if e['role']=='assessment' and e['outcome']=='original_pass':
    gate=evaluate(tasks[e['task']]['plan'],r['rows'][0]['first']['answer'])
@@ -36,14 +51,19 @@ def load_study(folder):
    eligible+=gate['cases']
  return result,records,packets,eligible,plan
 
+def load_study(folder):
+ try:return _load_study(folder)
+ except (KeyError,TypeError,IndexError,AttributeError,RecursionError) as error:raise ValueError('Malformed study evidence') from error
+
 def build(study=None):
- inputs=input_cases();authored=[compile_case(c) for c in inputs]+journeys();executions=[run(authored[n:n+3],'http') for n in range(0,len(authored),3)]
- if any(r['failed'] for r in executions):raise ValueError('Authored HTTP baseline failed')
- fault_result=score(journeys());reductions=[reduce_case(journeys()[0],'AST-294')];results=[];records=[];packets=[];ai=[];all_inputs=deepcopy(inputs)
+ inputs=input_cases();results=[];records=[];packets=[];ai=[];all_inputs=deepcopy(inputs)
  if study:
   for folder in sorted(Path(study).iterdir()):
    if folder.is_dir() and (folder/'results.json').exists():
     result,rs,ps,cases,plan=load_study(folder);results.append(dict(name=folder.name,**result));records+=rs;packets+=ps;ai+=cases;all_inputs += [t['plan']['case'] for t in plan['cohort']['tasks']]
+ authored=[compile_case(c) for c in inputs]+journeys();executions=[run(authored[n:n+3],'http') for n in range(0,len(authored),3)]
+ if any(r['failed'] for r in executions):raise ValueError('Authored HTTP baseline failed')
+ fault_result=score(journeys());reductions=[reduce_case(journeys()[0],'AST-294')]
  # Keep semantically unique original AI cases; no retry/repaired/reference-authored credit.
  from healthcare_quality.lab_exposure import input_key
  unique={input_key(c):c for c in ai};ai_faults=score(list(unique.values())) if unique else None
@@ -64,7 +84,7 @@ def build(study=None):
  for r in results:versions.append(dict(version='v9.3 / '+r['name'],source_hash=r['source_hash'],outcomes=json.dumps(r['counts']),scope=r['scope']))
  backlog=json.loads((ROOT/'docs/V8.8_V9.3_BACKLOG.json').read_text())
  unique_inputs={c['id']:c for c in all_inputs}
- payload=dict(kind='engineering_command_center',source_hash=source_hash(),coverage=views,input_cases=list(unique_inputs.values()),authored_passed=sum(x['passed'] for x in executions),authored_total=len(authored),http_executions=executions,faults=fault_result,ai_faults=ai_faults,reductions=reductions,concurrency=concurrent_submissions(),recovery=exercise(),policy_comparison=policy_comparison(),model_records=records,packets=packets,studies=results,study_summary=summary,study_complete=bool(results and primary['complete']),versions=versions,promotion=decision,backlog=backlog,source_scope='Exact current source required for new model credit; historical versions displayed separately. No inference on page load or evidence build.')
+ payload=dict(kind='engineering_command_center',source_hash=source_hash(),coverage=views,input_cases=list(unique_inputs.values()),authored_passed=sum(x['passed'] for x in executions),authored_total=len(authored),http_executions=executions,faults=fault_result,ai_faults=ai_faults,reductions=reductions,concurrency=concurrent_submissions(),recovery=exercise(),policy_comparison=policy_comparison(),model_records=records,packets=packets,studies=results,study_summary=summary,study_complete=bool(results and primary['complete']),study_assessment_complete=bool(primary.get('assessment_complete',primary.get('complete',False))),study_progress=primary.get('progress'),versions=versions,promotion=decision,backlog=backlog,source_scope='Exact current source required for new model credit; historical versions displayed separately. No inference on page load or evidence build.')
  return payload
 
 def main():

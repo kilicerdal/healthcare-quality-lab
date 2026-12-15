@@ -61,8 +61,10 @@ jobs:
           python -m tools.integrations --output artifacts/v7.0/ci-integrations.json
           python -m tools.effectiveness --output artifacts/v7.0/ci-effectiveness.json
           python -m tools.portfolio_rehearsal --output artifacts/v7.0/ci-portfolio-rehearsal.json
-      - name: Engineering command center evidence without inference
-        run: python -m tools.engineering_acceptance --output artifacts/v9.3/engineering.json
+      - name: Engineering command center and evaluator evidence without inference
+        run: |
+          python -m tools.engineering_acceptance --output artifacts/v9.3/engineering.json
+          python -m tools.evaluator_effectiveness --output artifacts/phase-1/ci-evaluator.json
       - name: Build, inspect and rehearse release
         run: |
           python -m tools.release build --output releases/ci

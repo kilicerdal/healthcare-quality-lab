@@ -1,0 +1,23 @@
+{
+  "base_commit": "fb98ba556944d2bb242f86cd1b568fce420f9798",
+  "source_files": {
+    "metrics": "2e6a14809654ee65e931fd92bf7f8afe9cefc7d5421b0f898a4b0941aae7ebb6",
+    "study": "1b31bcccf61946f434f70561de0837c45525836159952ee0c4aa729391011c44",
+    "domains": "c1ea5547a3f54c66210593195a2419d384c975e42a08e6d797408a86ca4754ae"
+  },
+  "malformed_response": "AttributeError: 'list' object has no attribute 'get'",
+  "progress": {
+    "sealed_trials": 8,
+    "recorded": 1,
+    "planned_assessments": 0,
+    "complete": true
+  },
+  "holdout_plans": [
+    "medicare_a",
+    "medicare_advantage",
+    "medicare_b",
+    "medicare_d"
+  ],
+  "live_model_calls": 0,
+  "scope": "Trusted git baseline source executed in memory to reproduce three defects; no model calls or original file edits."
+}
