@@ -4,6 +4,7 @@
 
 [Current main-branch CI](https://github.com/kilicerdal/healthcare-quality-lab/actions?query=branch%3Amain) reports the current source separately from the historical counts and captures below.
 
+[Upgrade roadmap](docs/UPGRADE_ROADMAP.md) · 
 [Generation fix report](docs/GENERATION_FIX_REPORT.md) · [Printable report](docs/GENERATION_FIX_REPORT.html) · [Six-version completion matrix](docs/V8.8_V9.3_COMPLETION_MATRIX.md) · [Operating guide](docs/V9.3_OPERATING_GUIDE.md)
 
 V8.8–V9.3 implements the 70 capability backlog: claim-scoped generation, exposure-aware studies, abstention and uncertainty, stateful fault witnesses, grounded assistant/review gates, broad coverage catalogs, a command center, evidence exports, CI and recovery.
