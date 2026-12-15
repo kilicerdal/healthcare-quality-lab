@@ -1,5 +1,7 @@
 # Healthcare Quality Lab — V9.3
 
+**Current engineering source: V9.3.** Start with the [current operating guide](docs/V9.3_OPERATING_GUIDE.md). The [V8.1 GitHub Release](https://github.com/kilicerdal/healthcare-quality-lab/releases/tag/v8.1.0) remains a historical published package; it does not contain the current V9.3 implementation. Model qualification and human rule review remain pending.
+
 [Generation fix report](docs/GENERATION_FIX_REPORT.md) · [Printable report](docs/GENERATION_FIX_REPORT.html) · [Six-version completion matrix](docs/V8.8_V9.3_COMPLETION_MATRIX.md) · [Operating guide](docs/V9.3_OPERATING_GUIDE.md)
 
 V8.8–V9.3 implements the 70 capability backlog: claim-scoped generation, exposure-aware studies, abstention and uncertainty, stateful fault witnesses, grounded assistant/review gates, broad coverage catalogs, a command center, evidence exports, CI and recovery.
