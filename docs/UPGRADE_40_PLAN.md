@@ -5,7 +5,7 @@ Each phase has scoped code, relevant regression checks, a detailed report and a 
 | Phase | Focus | Items | State |
 | --- | --- | --- | --- |
 | 1 | Correctness foundation | 1–8 | Implemented and locally verified; draft review pending; item 4 was merged through PR #13 |
-| 2 | AI generation and measurement | 9–16 | Planned |
+| 2 | AI generation and measurement | 9–16 | Implemented for draft review; software checks and live pilot reported separately |
 | 3 | Deeper test exploration | 17–24 | Planned |
 | 4 | Synthetic healthcare scenarios | 25–32 | Planned |
 | 5 | Evidence, showcase and engineering | 33–40 | Planned |
@@ -62,3 +62,5 @@ Reports disclose exact checks, remaining limits and PR boundaries. No phase auto
 ## Concurrent work
 
 PR #13 was merged while phase 1 was being implemented. Phase 1 inherited PR #14's existing Firefox test-race fix and current-entry documentation. PR #14 has merged, and phase 1 targets main directly. PR #15 contains related supply-chain work; it is separate from this correctness delivery and must be reconciled before phase 5.
+
+Phase 2 software is implemented; its live pilot is incomplete and showed no accuracy improvement (six wrong predictions, one timeout, 56 unrun). See `docs/phases/PHASE_2_REPORT.md`. Items 17–40 remain planned.

@@ -397,3 +397,9 @@ This project's original code is licensed under the [MIT License](LICENSE), copyr
 ## Compatibility and maintenance
 
 [Supported versions, quick/full checks, dependency decisions and upgrade policy](docs/MAINTENANCE.md). Historical evidence stays dated; current CI status is linked above.
+
+### Phase 2 experiment runner (draft)
+
+An opt-in CLI now compares joint predictions, staged pricing/lifecycle and stages with literal model state tables. It records model identity, fixed budgets, raw responses, abstention quality, repeatability and a development-only failure corpus. It does not repair answers or promote results automatically.
+
+Read the [Phase 2 implementation and live-pilot report](docs/phases/PHASE_2_REPORT.md) before running `python -m tools.ai_experiments --help`. The first bounded pilot was incomplete and showed **no accuracy improvement**; software verification and live model outcomes are separate.

@@ -1,0 +1,962 @@
+{
+  "planned": 63,
+  "recorded": 63,
+  "comparisons": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "budget": "roomy",
+      "left": "joint",
+      "right": "staged",
+      "pairs": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "input_hash": "0b65e6d86a8efd9f42e0cffde18803702ce2b5e54707000dc1f9364c0a82fbb8",
+          "left": "incorrect_values",
+          "right": "incorrect_values"
+        }
+      ],
+      "matched": 1,
+      "left_correct": 0,
+      "right_correct": 0,
+      "scope": "Same inputs and ceilings; stages have different actual call costs. Small exposed comparisons are not independent fresh assessments."
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "budget": "roomy",
+      "left": "staged",
+      "right": "staged_state",
+      "pairs": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "input_hash": "0b65e6d86a8efd9f42e0cffde18803702ce2b5e54707000dc1f9364c0a82fbb8",
+          "left": "incorrect_values",
+          "right": "incorrect_values"
+        }
+      ],
+      "matched": 1,
+      "left_correct": 0,
+      "right_correct": 0,
+      "scope": "Same inputs and ceilings; stages have different actual call costs. Small exposed comparisons are not independent fresh assessments."
+    },
+    {
+      "model": "qwen2.5:3b",
+      "budget": "roomy",
+      "left": "joint",
+      "right": "staged",
+      "pairs": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "input_hash": "0b65e6d86a8efd9f42e0cffde18803702ce2b5e54707000dc1f9364c0a82fbb8",
+          "left": "incorrect_values",
+          "right": "incorrect_values"
+        }
+      ],
+      "matched": 1,
+      "left_correct": 0,
+      "right_correct": 0,
+      "scope": "Same inputs and ceilings; stages have different actual call costs. Small exposed comparisons are not independent fresh assessments."
+    },
+    {
+      "model": "qwen2.5:3b",
+      "budget": "roomy",
+      "left": "staged",
+      "right": "staged_state",
+      "pairs": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "input_hash": "0b65e6d86a8efd9f42e0cffde18803702ce2b5e54707000dc1f9364c0a82fbb8",
+          "left": "incorrect_values",
+          "right": "incorrect_values"
+        }
+      ],
+      "matched": 1,
+      "left_correct": 0,
+      "right_correct": 0,
+      "scope": "Same inputs and ceilings; stages have different actual call costs. Small exposed comparisons are not independent fresh assessments."
+    },
+    {
+      "model": "qwen3.5:27b",
+      "budget": "roomy",
+      "left": "joint",
+      "right": "staged",
+      "pairs": [],
+      "matched": 0,
+      "left_correct": 0,
+      "right_correct": 0,
+      "scope": "Same inputs and ceilings; stages have different actual call costs. Small exposed comparisons are not independent fresh assessments."
+    },
+    {
+      "model": "qwen3.5:27b",
+      "budget": "roomy",
+      "left": "staged",
+      "right": "staged_state",
+      "pairs": [],
+      "matched": 0,
+      "left_correct": 0,
+      "right_correct": 0,
+      "scope": "Same inputs and ceilings; stages have different actual call costs. Small exposed comparisons are not independent fresh assessments."
+    }
+  ],
+  "complete": false,
+  "groups": [
+    {
+      "model": "qwen2.5-coder:3b",
+      "budget": "roomy",
+      "arm": "joint",
+      "planned": 7,
+      "recorded": 7,
+      "original_passed": 0,
+      "assessment_planned": 2,
+      "assessment_passed": 0,
+      "locally_fresh_attempted": 0,
+      "fresh_passed": 0,
+      "assessment_complete": false,
+      "correct_abstentions": 0,
+      "abstention_controls_planned": 2,
+      "false_abstentions": 0,
+      "answerable_planned": 4,
+      "timeouts": 0,
+      "calls": 1,
+      "call_seconds_total": 11.085,
+      "call_seconds_max": 11.0854,
+      "task_profiles": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "outcome": "incorrect_values",
+          "calls": 1,
+          "seconds": 11.085,
+          "output_tokens": 614
+        },
+        {
+          "case": "dev-mixed",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-00",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-01",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-missing",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-contradictory",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-hospital",
+          "role": "repeat",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeat_pairs": [
+        {
+          "case": "dev-hospital",
+          "same_answer": false,
+          "both_correct": false,
+          "same_outcome": false
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "budget": "roomy",
+      "arm": "staged",
+      "planned": 7,
+      "recorded": 7,
+      "original_passed": 0,
+      "assessment_planned": 2,
+      "assessment_passed": 0,
+      "locally_fresh_attempted": 0,
+      "fresh_passed": 0,
+      "assessment_complete": false,
+      "correct_abstentions": 0,
+      "abstention_controls_planned": 2,
+      "false_abstentions": 0,
+      "answerable_planned": 4,
+      "timeouts": 0,
+      "calls": 2,
+      "call_seconds_total": 8.535,
+      "call_seconds_max": 6.0044,
+      "task_profiles": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "outcome": "incorrect_values",
+          "calls": 2,
+          "seconds": 8.535,
+          "output_tokens": 639
+        },
+        {
+          "case": "dev-mixed",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-00",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-01",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-missing",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-contradictory",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-hospital",
+          "role": "repeat",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeat_pairs": [
+        {
+          "case": "dev-hospital",
+          "same_answer": false,
+          "both_correct": false,
+          "same_outcome": false
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5-coder:3b",
+      "budget": "roomy",
+      "arm": "staged_state",
+      "planned": 7,
+      "recorded": 7,
+      "original_passed": 0,
+      "assessment_planned": 2,
+      "assessment_passed": 0,
+      "locally_fresh_attempted": 0,
+      "fresh_passed": 0,
+      "assessment_complete": false,
+      "correct_abstentions": 0,
+      "abstention_controls_planned": 2,
+      "false_abstentions": 0,
+      "answerable_planned": 4,
+      "timeouts": 0,
+      "calls": 2,
+      "call_seconds_total": 8.605,
+      "call_seconds_max": 6.1332,
+      "task_profiles": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "outcome": "incorrect_values",
+          "calls": 2,
+          "seconds": 8.605,
+          "output_tokens": 637
+        },
+        {
+          "case": "dev-mixed",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-00",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-01",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-missing",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-contradictory",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-hospital",
+          "role": "repeat",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeat_pairs": [
+        {
+          "case": "dev-hospital",
+          "same_answer": false,
+          "both_correct": false,
+          "same_outcome": false
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "budget": "roomy",
+      "arm": "joint",
+      "planned": 7,
+      "recorded": 7,
+      "original_passed": 0,
+      "assessment_planned": 2,
+      "assessment_passed": 0,
+      "locally_fresh_attempted": 0,
+      "fresh_passed": 0,
+      "assessment_complete": false,
+      "correct_abstentions": 0,
+      "abstention_controls_planned": 2,
+      "false_abstentions": 0,
+      "answerable_planned": 4,
+      "timeouts": 0,
+      "calls": 1,
+      "call_seconds_total": 8.272,
+      "call_seconds_max": 8.272,
+      "task_profiles": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "outcome": "incorrect_values",
+          "calls": 1,
+          "seconds": 8.272,
+          "output_tokens": 628
+        },
+        {
+          "case": "dev-mixed",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-00",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-01",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-missing",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-contradictory",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-hospital",
+          "role": "repeat",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeat_pairs": [
+        {
+          "case": "dev-hospital",
+          "same_answer": false,
+          "both_correct": false,
+          "same_outcome": false
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "budget": "roomy",
+      "arm": "staged",
+      "planned": 7,
+      "recorded": 7,
+      "original_passed": 0,
+      "assessment_planned": 2,
+      "assessment_passed": 0,
+      "locally_fresh_attempted": 0,
+      "fresh_passed": 0,
+      "assessment_complete": false,
+      "correct_abstentions": 0,
+      "abstention_controls_planned": 2,
+      "false_abstentions": 0,
+      "answerable_planned": 4,
+      "timeouts": 0,
+      "calls": 2,
+      "call_seconds_total": 11.348,
+      "call_seconds_max": 8.7397,
+      "task_profiles": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "outcome": "incorrect_values",
+          "calls": 2,
+          "seconds": 11.348,
+          "output_tokens": 643
+        },
+        {
+          "case": "dev-mixed",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-00",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-01",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-missing",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-contradictory",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-hospital",
+          "role": "repeat",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeat_pairs": [
+        {
+          "case": "dev-hospital",
+          "same_answer": false,
+          "both_correct": false,
+          "same_outcome": false
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "budget": "roomy",
+      "arm": "staged_state",
+      "planned": 7,
+      "recorded": 7,
+      "original_passed": 0,
+      "assessment_planned": 2,
+      "assessment_passed": 0,
+      "locally_fresh_attempted": 0,
+      "fresh_passed": 0,
+      "assessment_complete": false,
+      "correct_abstentions": 0,
+      "abstention_controls_planned": 2,
+      "false_abstentions": 0,
+      "answerable_planned": 4,
+      "timeouts": 0,
+      "calls": 2,
+      "call_seconds_total": 9.089,
+      "call_seconds_max": 6.4358,
+      "task_profiles": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "outcome": "incorrect_values",
+          "calls": 2,
+          "seconds": 9.089,
+          "output_tokens": 644
+        },
+        {
+          "case": "dev-mixed",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-00",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-01",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-missing",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-contradictory",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-hospital",
+          "role": "repeat",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeat_pairs": [
+        {
+          "case": "dev-hospital",
+          "same_answer": false,
+          "both_correct": false,
+          "same_outcome": false
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:27b",
+      "budget": "roomy",
+      "arm": "joint",
+      "planned": 7,
+      "recorded": 7,
+      "original_passed": 0,
+      "assessment_planned": 2,
+      "assessment_passed": 0,
+      "locally_fresh_attempted": 0,
+      "fresh_passed": 0,
+      "assessment_complete": false,
+      "correct_abstentions": 0,
+      "abstention_controls_planned": 2,
+      "false_abstentions": 0,
+      "answerable_planned": 4,
+      "timeouts": 0,
+      "calls": 0,
+      "call_seconds_total": 0,
+      "call_seconds_max": null,
+      "task_profiles": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-mixed",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-00",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-01",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-missing",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-contradictory",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-hospital",
+          "role": "repeat",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeat_pairs": [
+        {
+          "case": "dev-hospital",
+          "same_answer": false,
+          "both_correct": false,
+          "same_outcome": true
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:27b",
+      "budget": "roomy",
+      "arm": "staged",
+      "planned": 7,
+      "recorded": 7,
+      "original_passed": 0,
+      "assessment_planned": 2,
+      "assessment_passed": 0,
+      "locally_fresh_attempted": 0,
+      "fresh_passed": 0,
+      "assessment_complete": false,
+      "correct_abstentions": 0,
+      "abstention_controls_planned": 2,
+      "false_abstentions": 0,
+      "answerable_planned": 4,
+      "timeouts": 0,
+      "calls": 0,
+      "call_seconds_total": 0,
+      "call_seconds_max": null,
+      "task_profiles": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-mixed",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-00",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-01",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-missing",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-contradictory",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-hospital",
+          "role": "repeat",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeat_pairs": [
+        {
+          "case": "dev-hospital",
+          "same_answer": false,
+          "both_correct": false,
+          "same_outcome": true
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:27b",
+      "budget": "roomy",
+      "arm": "staged_state",
+      "planned": 7,
+      "recorded": 7,
+      "original_passed": 0,
+      "assessment_planned": 2,
+      "assessment_passed": 0,
+      "locally_fresh_attempted": 0,
+      "fresh_passed": 0,
+      "assessment_complete": false,
+      "correct_abstentions": 0,
+      "abstention_controls_planned": 2,
+      "false_abstentions": 0,
+      "answerable_planned": 4,
+      "timeouts": 1,
+      "calls": 2,
+      "call_seconds_total": 90.0,
+      "call_seconds_max": 67.6677,
+      "task_profiles": [
+        {
+          "case": "dev-hospital",
+          "role": "development",
+          "outcome": "timeout",
+          "calls": 2,
+          "seconds": 90.0,
+          "output_tokens": 513
+        },
+        {
+          "case": "dev-mixed",
+          "role": "development",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-00",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "P2-01",
+          "role": "assessment",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-missing",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "challenge-contradictory",
+          "role": "abstention_control",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        },
+        {
+          "case": "dev-hospital",
+          "role": "repeat",
+          "outcome": "not_run",
+          "calls": 0,
+          "seconds": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeat_pairs": [
+        {
+          "case": "dev-hospital",
+          "same_answer": false,
+          "both_correct": false,
+          "same_outcome": false
+        }
+      ]
+    }
+  ],
+  "repairs": 0,
+  "retries": 0,
+  "qualification": false,
+  "scope": "Matched input comparisons only. Repeatability does not imply correctness; locally fresh means first journal exposure only. No pooled accuracy across budgets, arms or repeats.",
+  "source_hash": "c0fb5e9f6cee33bf84634882edc80f558c8d988e862b15c2ebb2cfdba84f89a5",
+  "plan_hash": "5aab577cde2d1c6620fb48d2f23b9d3edede0ae22aa2e795a2755321b464b4f5",
+  "elapsed_seconds": 147.456,
+  "record_files": {
+    "T000": "f42e7071bfbd14217eb8dabc0c153a4862dbaab34419a7850bb0dac01790921c",
+    "T001": "980e2a8e93ae6da9c495f6ddbd51707f826790432f60c17832f40be5a0b00c51",
+    "T002": "ce2fc7d4de5d7d4ef5a4f7463ec6b450f997401844da409c210641b15b3df5ee",
+    "T003": "9d3c00f959c2217e3fd8703efa450cb4b70c203501559cdb739ad27275eec4d9",
+    "T004": "4d1e6afce3121945e5cbe1cfcc70faa4052e57a02dd0af0203e756aadc9343b8",
+    "T005": "74567944b53fee7347ec1d642db4b72f5e7c61033c0b577b44313ae33128f60a",
+    "T006": "1c1a2f95f774e20a3e047e0a85d5bc62dc6933a7723bf52384a7f0059e9966d4",
+    "T007": "81fe06b04590eb15e6832add282feb8265f67b9e69068933a0338a5f9c19ecad",
+    "T008": "33c3d9a3394f89023898f79803114e6c900886215c42d8c15a092b5f5737534d",
+    "T009": "39fd50da074fd396b7b98dce0bbe29ae79ff56855b4cc60d8cb27fe09b9ea2f4",
+    "T010": "5f7cc9c72aef4ab848f6f2afb3c37b8eca65d91172b26e4e478cfd5ba13dc740",
+    "T011": "bddf8350bee5e0654b8dadf3fa1ac8e6178d8841506f39ea8c8c6d999d57a2d2",
+    "T012": "cae6b2ca0e190a50ae546088c5fc25e6d329839fa7f92b50975d4f70cad7f632",
+    "T013": "ed6b27cff318fa6c76ef5ee4e07993f7c7d8c81d3d019d89242a6d2e0da59ad9",
+    "T014": "aa71222a8e52f7ea1da30a647f0dd81487f688af3db9967b8f16f1b15fa1d84e",
+    "T015": "5efc1670be7386a3e54de7ed25254a0351009573ac2a3191c3cda21dcc73918d",
+    "T016": "c6de356d5f9b3430895efb62509c4d7145ae967e3fc627c4c985a02e282e9e6e",
+    "T017": "c2ff22e9b03ede916ea6469b45223a74bde0264b8352426bcf0f5e375a8a5504",
+    "T018": "9e53dbe1816db203ca25df1de216daa96f6456b807c200b2e0380aa4c82fcc3a",
+    "T019": "281e339b3c49f78b112140afc90e53ac8a1d30129eed47f9039b7588c13c64d5",
+    "T020": "f84a805eaecc9889ac0179a65e97806f12ae4e30ba2b7783204cd2c8ddc9eb8b",
+    "T021": "528b4eb9a08186a33161f1a80fe74c4e8ca134e10c9dfe692a26ae70f72da7f5",
+    "T022": "a8b7bc4982ce545f316ef943ae3dcb0cebba7b83df1f8f33754f357ed3675f35",
+    "T023": "d90dfc25905a75b279028640c99fa2b42f2aae7ea45b6f0bfe4accacdf7931c6",
+    "T024": "5ad633e9207051c74207d5d7b63804b240016b74a2afdcfa0e4e2c8eaed6ccee",
+    "T025": "d99c48488c3f85abe2a6a0ca362d3ba12ad9ca239b70f080b515fe00b1d83b7a",
+    "T026": "b45b0c9afb2b089df7232cf698bc5aa00607c4bf1e3a34bd143f3a6485d42823",
+    "T027": "557538bde502ef24f8360c51d39e2c13d39f370c2ac3f79781a2699d300fac4f",
+    "T028": "84da71c22df38b6476bf5501cda74450166875acd3cbd87c83a9649b36068a9a",
+    "T029": "2af2d46473f148dbbf3ad806910cc817b3a3b590540d1a538f664a764dd359ca",
+    "T030": "8819909e9c03d471f74b2d93cf4ecd2881da19182e09c78bb6f8210cb19aa0f4",
+    "T031": "06baceadba62f2a0b932f1b6ef6e06cdb7d1b9e5387a73dc702ff7c117287b01",
+    "T032": "ef9e79edf9bfc21b6618e4373f54df534089a8805b18ad44dd20212921f01ecc",
+    "T033": "6570e7dda744277304811431928b115e954347e2e49066f42ef46b330604a008",
+    "T034": "f3de3cad19ad0a25a84894e40847e87f1f376bc0f3f7c6573e658b7d1a1070ba",
+    "T035": "705db86a3e7c070976ee98200a4a20abd27b3e0fee4858c5c4a3d285e9eb2c61",
+    "T036": "29c715275d40c7ae706dcd31898616e0cc86437cbc87ebe3af4a21de43c75e0a",
+    "T037": "0f175ba24ce9e67fe58af16b934aa8df8981661b1c1ac45d3a21abad4dac186f",
+    "T038": "84250b47b32d95e6945893d82b766e6d6768299290dc2992b2b133c4f075dade",
+    "T039": "824053ffa14372cbd0d2dc7e2d99d6fe8740f8e1c69a235caec183af0fe54ef2",
+    "T040": "ed5d7eab0b3b5e3bba64f411bc340883857ee9327798abfd4144579d97b5aafa",
+    "T041": "9f969900f745fa348c8068c9a3f9bac87917bbf33d289f863abf37f2b6483afa",
+    "T042": "df45e84da27514828357192766ae3a2c5b71ac56b303176611350b9ed639f02c",
+    "T043": "bc4eb7bb6ca6e08e60c7941eccc7f8e7a9fcb2f617ccd5aa679d4356646a218c",
+    "T044": "1e8b88bfb94b14616365356d542bacf022b2dccc5c00c0da6f4fc2339bb70f2f",
+    "T045": "ff38cc01bc5d76a19713e771cf30d870e2d5ad071bf567b3fff0874384b0a5f5",
+    "T046": "af9a797b2666e2c5a4891f4a91da5849c1be2fbcc09e16ac7d93f0087389d6e5",
+    "T047": "b62560d7e88258eeb86d35615fff1eb688d82e5086343fd0904d90fba60d85a9",
+    "T048": "01e6da29d5382c46a5161715da4854e017d85df6f686a45386cd26839c08bdba",
+    "T049": "b41a7ee2d2558cc12286cb35b18400c81346fb8899b8b68bbff488085a7739bf",
+    "T050": "15794579cf182d4c20f062e3354d624128040c5b91e3b4650641226d37325621",
+    "T051": "494163f71be40bc3392a409136267a70eb9d00c0b3c4e5cfa2bc8c273040795b",
+    "T052": "af55875d6bcfffeb952d79d1f89dc97d79c240f5fb1d3bca4188907a790c9bcf",
+    "T053": "96fd025a205c5d92d074f36ec21176acc7372b5d75bfeb75507d5fc9b20364d4",
+    "T054": "81ff41bc6cca8239cea5779b1510291f74369bd295bed389bb204e86ef99fd9b",
+    "T055": "76cc0fbb6fa82ebd353a828fa82869dc11c6ffbd5569dc44287df06970538d28",
+    "T056": "497400a072c3a2f3973a35cbc00fd1d15e8489abd599c3dd3ede040cb36db4eb",
+    "T057": "e5406ce860ff4a7ec0089d8cfcb0a552c1dac07c8a7cfbb94dfb80580684e3ff",
+    "T058": "69d66beef945e7006da8e67ee340956aa387875797216311c08ba21ada5dff0b",
+    "T059": "d570669aae17ffaa082acab2ad16a0e950f3d49e03403c12e9e5c587220f52c6",
+    "T060": "29543047eca3fe233edd459d64ececdee9de945d0b69384c8d45e45c82c8c158",
+    "T061": "89bd90f88e669f192974c78dadb396c41f22b7c2b5a2c853632d264de0d10618",
+    "T062": "ce58ba76eb93f74afdcf040804a8b8b92e0994852af9688d22c14ebffa3bffe1"
+  }
+}

@@ -138,57 +138,65 @@
       "id": 9,
       "title": "Stage complex model predictions",
       "phase": 2,
-      "status": "planned",
-      "pr": null
+      "status": "implemented_for_draft_review",
+      "pr": null,
+      "empirical_limit": "Live pilot incomplete: six wrong development predictions, one timeout, 56 unrun. No fresh assessment, abstention or repeat result."
     },
     {
       "id": 10,
       "title": "Explicit model state tables",
       "phase": 2,
-      "status": "planned",
-      "pr": null
+      "status": "implemented_for_draft_review",
+      "pr": null,
+      "empirical_limit": "Live pilot incomplete: six wrong development predictions, one timeout, 56 unrun. No fresh assessment, abstention or repeat result."
     },
     {
       "id": 11,
       "title": "Controlled prompt experiments",
       "phase": 2,
-      "status": "planned",
-      "pr": null
+      "status": "implemented_for_draft_review",
+      "pr": null,
+      "empirical_limit": "Live pilot incomplete: six wrong development predictions, one timeout, 56 unrun. No fresh assessment, abstention or repeat result."
     },
     {
       "id": 12,
       "title": "Development failure corpus",
       "phase": 2,
-      "status": "planned",
-      "pr": null
+      "status": "implemented_for_draft_review",
+      "pr": null,
+      "empirical_limit": "Live pilot incomplete: six wrong development predictions, one timeout, 56 unrun. No fresh assessment, abstention or repeat result."
     },
     {
       "id": 13,
       "title": "Fresh scenario-family assessments",
       "phase": 2,
-      "status": "planned",
-      "pr": null
+      "status": "implemented_for_draft_review",
+      "pr": null,
+      "empirical_limit": "Live pilot incomplete: six wrong development predictions, one timeout, 56 unrun. No fresh assessment, abstention or repeat result."
     },
     {
       "id": 14,
       "title": "Measure abstention quality",
       "phase": 2,
-      "status": "planned",
-      "pr": null
+      "status": "implemented_for_draft_review",
+      "pr": null,
+      "empirical_limit": "Live pilot incomplete: six wrong development predictions, one timeout, 56 unrun. No fresh assessment, abstention or repeat result."
     },
     {
       "id": 15,
       "title": "Profile installed models by task and budget",
       "phase": 2,
-      "status": "planned",
-      "pr": null
+      "status": "implemented_for_draft_review",
+      "pr": null,
+      "empirical_limit": "Live pilot incomplete: six wrong development predictions, one timeout, 56 unrun. No fresh assessment, abstention or repeat result."
     },
     {
       "id": 16,
       "title": "Measure repeatability",
       "phase": 2,
-      "status": "planned",
-      "pr": null
+      "status": "implemented_for_draft_review",
+      "pr": null,
+      "empirical_limit": "Live pilot incomplete: six wrong development predictions, one timeout, 56 unrun. No fresh assessment, abstention or repeat result."
     },
     {
       "id": 17,
@@ -364,5 +372,6 @@
   "phase_1_source_hash": "e38bc9a336969ea60773d56d028882fe62919feb335d797cb38930fa43047d46",
   "phase_1_local_checks": 1447,
   "review_base_snapshot": "0d14bcc323194b7964f83cc24a314bc219a9b685",
-  "dependency_pr_state": "PR #14 merged; phase PR targets main"
+  "dependency_pr_state": "PR #14 merged; phase PR targets main",
+  "phase2_source_hash": "c0fb5e9f6cee33bf84634882edc80f558c8d988e862b15c2ebb2cfdba84f89a5"
 }
