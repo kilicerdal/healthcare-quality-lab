@@ -2,13 +2,13 @@
 
 ## Purpose and scope
 
-This is the first of five phases implementing the agreed 40 upgrades. It covers items 1–8: seven new correctness improvements in this branch, plus the source-provenance guard already implemented separately in draft PR #13. That PR is not duplicated or merged here. The remaining 32 upgrades are recorded in `docs/UPGRADE_40_PLAN.md` and its JSON inventory as phases 2–5.
+This is the first of five phases implementing the agreed 40 upgrades. It covers items 1–8: seven new correctness improvements in this branch, plus the source-provenance guard implemented separately in PR #13. PR #13 was merged into main by the owning review flow while this phase was running. Its change is inherited, not reimplemented here. The remaining 32 upgrades are recorded in `docs/UPGRADE_40_PLAN.md` and its JSON inventory as phases 2–5.
 
 The purpose is to make the lab's measurements and evidence dependable before attempting more AI-generation improvements. A passing application test suite does not establish that AI-generated financial expectations are correct. The preserved earlier follow-up contains 19 wrong-value cases out of 20; this phase does not relabel or repair them.
 
 ## Where the work was built
 
-The owning project is `/Users/erdalkilic/Documents/Healthcare Quality Lab`, repository `kilicerdal/healthcare-quality-lab`. Implementation used a clean isolated clone at `/private/tmp/hql-phase1-2026-12-14`, based on main commit `fb98ba556944d2bb242f86cd1b568fce420f9798`, on branch `codex/phase-1-correctness`.
+The owning project is `/Users/erdalkilic/Documents/Healthcare Quality Lab`, repository `kilicerdal/healthcare-quality-lab`. Implementation used a clean isolated clone at `/private/tmp/hql-phase1-2026-12-14`, based on main commit `fb98ba556944d2bb242f86cd1b568fce420f9798`, on branch `codex/phase-1-correctness`. During implementation, main advanced to `3767b83` through PR #13. This branch then incorporated PR #14 head `1f421277f842093b9f14f610337d522047186a9f` as its review base, inheriting the existing Firefox synchronization fix instead of duplicating it. The phase PR targets that branch until its owning PR is merged.
 
 The original checkout's uncommitted V4 draft and private state were not edited. Historical tracked verification artifacts and screenshots generated in the isolated clone were restored before publication; new evidence lives in `artifacts/phase-1/`. VS Code was not opened. Main merges and releases remain under user review.
 
@@ -27,7 +27,7 @@ The saved baseline reproduction executes trusted source from the exact base Git 
 | 1. Honest progress | `study_integrity.summary`, study runner and engineering view | Denominators come from the sealed plan from the beginning. Per-model assessment counts remain visible. The dashboard adds recorded and pending trial counts. |
 | 2. Malformed output | `lab_metrics.classify`, `diagnose`, `consistency` | Arrays, scalars, nulls, invalid JSON and malformed record shapes are classified safely. Known transport timeouts stay distinct. Literal records are never rewritten. |
 | 3. Balanced holdouts | `lab_domains.holdout` and bank preparation | Seeded round-robin plan sampling covers all eight plans, with counts differing by at most one. The study's 12-case prefix preserves all eight and recalculates metadata after truncation. Inputs contain no expected answers. |
-| 4. Source guard | Existing draft PR #13 | Blocks stale or missing study-source provenance. This branch leaves that change separate for review. |
+| 4. Source guard | Merged PR #13, inherited through main | Blocks stale or missing study-source provenance. That work remains attributed to its owning PR. |
 | 5. Summary consistency | `study_integrity` and dashboard reader | Recompute pass/failure/call totals from ordered trial records and validate them against the sealed plan. Reject changed counts, trial identities, freshness/model breakdowns, timeouts, impossible completion, or a displayed summary that disagrees with its primary study. |
 | 6. Worksheet invariants | `lab_metrics.consistency` | Check nonnegative integer money, line totals, deductible bounds, cost-sharing conservation, rejected-coverage costs, OOP caps, benefit caps and stored ledger arithmetic/snapshots. Contradictions cannot earn an original-pass label from a stale eligibility flag. |
 | 7. Evidence imports | Strict reader, acceptance loader and API | Reject duplicate JSON keys, non-finite numbers, non-object roots, oversized/deep files, path escapes and symlinks. Verify hashes, cohort/input identity, model/profile/step identities and call counts. Reassemble literal per-step model fields and compare them to the stored answer, including exact prior-model quote reuse. Invalid imports fail before authored HTTP controls execute. API failures return explicit 409 responses without inference. |
@@ -47,7 +47,7 @@ Checksums and consistency checks do not authenticate a model provider or prevent
 
 ## Verification and measured outcome
 
-- **Final full local verification: 1,443/1,443 passed**, zero failures and zero skipped tests. This includes **93 Chromium checks**, **7/7 evaluator seeds** and **5/5 workflow seeds**. The core suite grew from 1,357 to 1,443 checks, including import/tampering and malformed-output regressions.
+- **Initial phase-source local verification: 1,443/1,443 passed**, zero failures and zero skipped tests. This includes **93 Chromium checks**, **7/7 evaluator seeds** and **5/5 workflow seeds**. The initial phase branch grew from 1,357 to 1,443 checks, including import/tampering and malformed-output regressions.
 - **Focused checks: 189/189 passed** before final full verification. Final full verification also includes the additional dashboard-consistency checks.
 - **Authored application controls: 88/88 actual HTTP journeys and 34/34 trusted application faults detected.**
 - **Evaluator controls: 6/6 authored baselines accepted and 90/90 corruptions rejected**, with no surviving control. These are 15 mutation types across six fixtures, not 90 independent real-world defects or AI cases.
@@ -70,3 +70,16 @@ The qualification blockers in the authored-control snapshot were computed before
 Phase 1 makes progress reporting truthful, broadens input coverage, prevents several classes of contradictory evidence from being displayed or accepted, and demonstrates that the evaluator rejects a documented set of wrong answers. The implementation is ready for draft review after required hosted checks complete.
 
 It does not establish improved AI numerical accuracy. The next phase is items 9–16: smaller prediction stages, explicit state, controlled prompt/model experiments, separate development failures and fresh scenario-family evaluation. Phases 3–5 then deepen test exploration, documented synthetic healthcare scenarios, and evidence/showcase/engineering quality. Each remains a separately reviewable delivery with its own report.
+
+### Integration with concurrent reviews
+
+The final integrated source includes the three source-provenance tests merged through PR #13 and the test-only Firefox race fix from PR #14. Final integrated verification is recorded separately below; the original 1,443-check source receipt remains preserved. The supply-chain draft PR #15 is not part of this phase. No other PR was approved or merged by this work.
+
+
+### Final integrated local acceptance
+
+After incorporating the merged PR #13 guard and PR #14's existing Firefox test synchronization, **1,446/1,446 checks passed**, including **93 Chromium checks**, **7/7 evaluator seeds** and **5/5 workflow seeds**, with **zero failures and zero skipped tests**. This is the final integrated implementation source; the earlier 1,443-check receipt is retained as `pre-integration-verification.json`. The additional three tests came from the separately owned source-provenance PR.
+
+The integrated source also passed **88/88 authored HTTP journeys**, **34/34 trusted application faults**, **6/6 evaluator baselines** and **90/90 evaluator rejection controls**. The integrated and pre-integration authored HTTP/fault receipts are stored as lossless gzip JSON with checksums in `artifact-index.json`; their original JSON bytes are preserved.
+
+PR #14's subsequent README-only clarification was incorporated after the integrated run. It changes no fingerprinted implementation, test or workflow file. The final phase source fingerprint is `a39c7f43fd13f797e08ec3c5696287c5aa0804e3286ec9f4a75eeec201caaf13`. The final report and roadmap clearly distinguish the already merged PR #13, this correctness phase, and the separately owned PR #15 supply-chain work.

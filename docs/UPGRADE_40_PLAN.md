@@ -4,7 +4,7 @@ Each phase has scoped code, relevant regression checks, a detailed report and a 
 
 | Phase | Focus | Items | State |
 | --- | --- | --- | --- |
-| 1 | Correctness foundation | 1–8 | Implemented and locally verified; draft review pending; item 4 is existing PR #13 |
+| 1 | Correctness foundation | 1–8 | Implemented and locally verified; draft review pending; item 4 was merged through PR #13 |
 | 2 | AI generation and measurement | 9–16 | Planned |
 | 3 | Deeper test exploration | 17–24 | Planned |
 | 4 | Synthetic healthcare scenarios | 25–32 | Planned |
@@ -58,3 +58,7 @@ Reports disclose exact checks, remaining limits and PR boundaries. No phase auto
 38. Experiment-wide tracing — phase 5.
 39. Security scanning and dependency review — phase 5.
 40. Remove duplicated CI work — phase 5.
+
+## Concurrent work
+
+PR #13 was merged while phase 1 was being implemented. Phase 1 is based on PR #14's existing Firefox test-race fix and current-entry documentation, so those changes remain reviewable in their owning PR. PR #15 contains related supply-chain work; it is separate from this correctness delivery and must be reconciled before phase 5.

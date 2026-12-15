@@ -103,7 +103,7 @@
       "id": 4,
       "title": "Review source-provenance guard PR 13",
       "phase": 1,
-      "status": "existing_draft_pr",
+      "status": "merged_in_main",
       "pr": "https://github.com/kilicerdal/healthcare-quality-lab/pull/13"
     },
     {
@@ -358,5 +358,10 @@
       "status": "planned",
       "pr": null
     }
-  ]
+  ],
+  "dependency_pr": "https://github.com/kilicerdal/healthcare-quality-lab/pull/14",
+  "related_supply_chain_pr": "https://github.com/kilicerdal/healthcare-quality-lab/pull/15",
+  "phase_1_source_hash": "a39c7f43fd13f797e08ec3c5696287c5aa0804e3286ec9f4a75eeec201caaf13",
+  "phase_1_local_checks": 1446,
+  "review_base_snapshot": "0d14bcc323194b7964f83cc24a314bc219a9b685"
 }
