@@ -2,6 +2,8 @@
 
 **Current engineering source: V9.3.** Start with the [current operating guide](docs/V9.3_OPERATING_GUIDE.md). The [V8.1 GitHub Release](https://github.com/kilicerdal/healthcare-quality-lab/releases/tag/v8.1.0) remains a historical published package; it does not contain the current V9.3 implementation. Model qualification and human rule review remain pending.
 
+[Current main-branch CI](https://github.com/kilicerdal/healthcare-quality-lab/actions?query=branch%3Amain) reports the current source separately from the historical counts and captures below.
+
 [Generation fix report](docs/GENERATION_FIX_REPORT.md) · [Printable report](docs/GENERATION_FIX_REPORT.html) · [Six-version completion matrix](docs/V8.8_V9.3_COMPLETION_MATRIX.md) · [Operating guide](docs/V9.3_OPERATING_GUIDE.md)
 
 V8.8–V9.3 implements the 70 capability backlog: claim-scoped generation, exposure-aware studies, abstention and uncertainty, stateful fault witnesses, grounded assistant/review gates, broad coverage catalogs, a command center, evidence exports, CI and recovery.
@@ -10,9 +12,9 @@ V8.8–V9.3 implements the 70 capability backlog: claim-scoped generation, expos
 
 **Measured AI follow-up:** 12 small-model bank cases all produced predictions with wrong values. Eight larger-model trials produced one original pass and seven wrong-value results. The follow-up used 33 calls, with no abstention, timeout, automatic retry, resume or numerical repair. Inputs were already exposed; this is reassessment, not a new unseen-input accuracy claim. Invalid/incorrect results stay blocked. Human rule review and model qualification remain pending.
 
-**Local engineering acceptance:** 1,357/1,357 checks, including 93 Chromium browser checks, plus 88 authored HTTP journeys and 34/34 authored trusted faults. Counts overlap; authored fault detection is separate from AI performance. Hosted delivery status is recorded in the generation fix report. The saved model dashboard retains its generation fingerprint and is labeled historical after the CI-only container fix; current authored controls are verified separately.
+**Recorded engineering acceptance (before the December maintenance fixes):** 1,357/1,357 checks, including 93 Chromium browser checks, plus 88 authored HTTP journeys and 34/34 authored trusted faults. Counts overlap; authored fault detection is separate from AI performance. Hosted delivery status is recorded in the generation fix report. The saved model dashboard retains its generation fingerprint and is labeled historical after the CI-only container fix; current authored controls are verified separately.
 
-**Final main checks:** all green: [quality, 1,357 standard checks, 279 full-browser checks and release rehearsal](https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246610799), [full Python 3.11/3.12 verification](https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246612851), [portable Python 3.11–3.13](https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246614787).
+**Historical November 29 verification (earlier source):** [quality, 1,357 standard checks, 279 full-browser checks and release rehearsal](https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246610799), [full Python 3.11/3.12 verification](https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246612851), [portable Python 3.11–3.13](https://github.com/kilicerdal/healthcare-quality-lab/actions/runs/46246614787).
 
 Start `.venv/bin/python -m tools.reliability_showcase`, then open http://127.0.0.1:8902/engineering. Saved replay makes zero model calls. All policies/data are synthetic. Other projects and the V4 draft are preserved.
 
