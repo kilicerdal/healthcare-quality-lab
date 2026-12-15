@@ -1,0 +1,26 @@
+{
+  "scope": "Lossless gzip of authored engineering receipts; JSON bytes preserved. Not model-answer rewriting.",
+  "files": [
+    {
+      "file": "local-engineering.json.gz",
+      "uncompressed_sha256": "3441e5ecd749d2459a3bda9bcf3343818e459b9f4aff698afc2f20d6008162aa",
+      "compressed_sha256": "6808d1e2ec9bf5066636cbf5e095ba25892636a51e4d4f09ec7249bda4c6164e",
+      "uncompressed_bytes": 3489385,
+      "source_hash": "1f125ec8a264180dcdda8e8adef952d4672d4a405c9c31e1f9eaabfa500ff4f1"
+    },
+    {
+      "file": "integrated-engineering.json.gz",
+      "uncompressed_sha256": "17fbddf4cd50da3484328ba9ea694fc445ed5286891279ac2f22cf7b11c0c87e",
+      "compressed_sha256": "9e4365138473a076b73386e373612a4269fc3feb0f048bb3477223321214aab8",
+      "uncompressed_bytes": 3489384,
+      "source_hash": "a39c7f43fd13f797e08ec3c5696287c5aa0804e3286ec9f4a75eeec201caaf13"
+    },
+    {
+      "file": "final-engineering.json.gz",
+      "uncompressed_sha256": "6fc48c174e0a4a43cccd2e940b87f2b0ecdaeeca07475dda906bfa89fed565a8",
+      "compressed_sha256": "a261294f79097ca1d8ceb0bcf3e953f16fc28ac343ad53f50ae148a3b2b27aa8",
+      "uncompressed_bytes": 3489384,
+      "source_hash": "e38bc9a336969ea60773d56d028882fe62919feb335d797cb38930fa43047d46"
+    }
+  ]
+}

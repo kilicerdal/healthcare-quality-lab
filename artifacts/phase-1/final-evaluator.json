@@ -1,0 +1,580 @@
+{
+  "source_hash": "e38bc9a336969ea60773d56d028882fe62919feb335d797cb38930fa43047d46",
+  "baseline_passed": 6,
+  "baseline_total": 6,
+  "baselines": [
+    {
+      "task": "D88-copay",
+      "eligible": true
+    },
+    {
+      "task": "D88-family",
+      "eligible": true
+    },
+    {
+      "task": "D88-adjust",
+      "eligible": true
+    },
+    {
+      "task": "D88-appeal",
+      "eligible": true
+    },
+    {
+      "task": "H88-copay",
+      "eligible": true
+    },
+    {
+      "task": "H88-family",
+      "eligible": true
+    }
+  ],
+  "detected": 90,
+  "total": 90,
+  "survivors": [],
+  "controls": [
+    {
+      "task": "D88-copay",
+      "fault": "observation.payout_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.member_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.individual_deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.family_oop",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.revision",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.event_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.ledger_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "ledger.delta",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "worksheet.deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "worksheet.coverage",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "worksheet.boolean",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.missing",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.duplicate",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.identity",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-copay",
+      "fault": "observation.missing_money",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.payout_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.member_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.individual_deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.family_oop",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.revision",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.event_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.ledger_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "ledger.delta",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "worksheet.deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "worksheet.coverage",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "worksheet.boolean",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.missing",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.duplicate",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.identity",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-family",
+      "fault": "observation.missing_money",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.payout_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.member_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.individual_deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.family_oop",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.revision",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.event_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.ledger_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "ledger.delta",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "worksheet.deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "worksheet.coverage",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "worksheet.boolean",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.missing",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.duplicate",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.identity",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-adjust",
+      "fault": "observation.missing_money",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.payout_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.member_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.individual_deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.family_oop",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.revision",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.event_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.ledger_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "ledger.delta",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "worksheet.deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "worksheet.coverage",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "worksheet.boolean",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.missing",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.duplicate",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.identity",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "D88-appeal",
+      "fault": "observation.missing_money",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.payout_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.member_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.individual_deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.family_oop",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.revision",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.event_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.ledger_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "ledger.delta",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "worksheet.deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "worksheet.coverage",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "worksheet.boolean",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.missing",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.duplicate",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.identity",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-copay",
+      "fault": "observation.missing_money",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.payout_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.member_cents",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.individual_deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.family_oop",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.revision",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.event_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.ledger_count",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "ledger.delta",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "worksheet.deductible",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "worksheet.coverage",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "worksheet.boolean",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.missing",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.duplicate",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.identity",
+      "detected": true,
+      "answer_preserved": true
+    },
+    {
+      "task": "H88-family",
+      "fault": "observation.missing_money",
+      "detected": true,
+      "answer_preserved": true
+    }
+  ],
+  "passed": true,
+  "live_model_calls": 0,
+  "expected_values_repaired": 0,
+  "scope": "Reference-authored evaluator negative controls; no AI accuracy, application mutation score or independent-human-review credit."
+}

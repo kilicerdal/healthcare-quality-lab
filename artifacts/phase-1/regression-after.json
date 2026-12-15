@@ -1,0 +1,25 @@
+{
+  "source_hash": "1f125ec8a264180dcdda8e8adef952d4672d4a405c9c31e1f9eaabfa500ff4f1",
+  "malformed_response": "invalid_output",
+  "progress": {
+    "planned": 8,
+    "recorded": 1,
+    "remaining": 7,
+    "unattempted": 7,
+    "finished": false
+  },
+  "planned_assessments": 2,
+  "complete": false,
+  "balanced_plan_counts": {
+    "commercial_ppo": 4,
+    "medicare_advantage": 4,
+    "medicare_b": 4,
+    "medicare_d": 4,
+    "medicare_a": 4,
+    "vision": 4,
+    "dental": 4,
+    "commercial_hmo": 4
+  },
+  "live_model_calls": 0,
+  "scope": "Offline software regression examples; not a model study or AI accuracy score."
+}

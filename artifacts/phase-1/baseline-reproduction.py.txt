@@ -1,0 +1,15 @@
+from pathlib import Path
+import subprocess,json,types,hashlib
+BASE='fb98ba556944d2bb242f86cd1b568fce420f9798'
+def old(path):
+    text=subprocess.check_output(['git','show',BASE+':'+path],text=True)
+    module=types.ModuleType('trusted_baseline');module.__file__=str(Path(path).resolve())
+    exec(compile(text,path,'exec'),module.__dict__)
+    return module,hashlib.sha256(text.encode()).hexdigest()
+metrics,mhash=old('healthcare_quality/lab_metrics.py');study,shash=old('tools/engineering_study.py');domains,dhash=old('healthcare_quality/lab_domains.py')
+record=dict(state='completed',rows=[dict(calls=[dict(phase='response_frozen',response=dict(text='[]'))],first=dict(assessment=dict(schema_valid=False)))])
+try:outcome=metrics.classify(record)
+except Exception as e:outcome=type(e).__name__+': '+str(e)
+plan=study.prepare(('qwen2.5-coder:3b',));r=study.summary(plan,[dict(plan['trials'][0],outcome='incorrect_values',calls=1)],1)
+bank=domains.holdout(123)
+print(json.dumps(dict(base_commit=BASE,source_files=dict(metrics=mhash,study=shash,domains=dhash),malformed_response=outcome,progress=dict(sealed_trials=len(plan['trials']),recorded=1,planned_assessments=r['assessment']['planned'],complete=r['complete']),holdout_plans=sorted({c['steps'][0]['data']['plan_id'] for c in bank['inputs']}),live_model_calls=0,scope='Trusted git baseline source executed in memory to reproduce three defects; no model calls or original file edits.'),indent=2))
