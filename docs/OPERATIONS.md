@@ -42,4 +42,13 @@ A staged source payload containing __pycache__, .pyc or .pyo is rejected. Restag
 
 ## Remote CI and deployment
 
-The GitHub Actions workflow needs only contents:read. It uploads release/evidence artifacts after testing. It does not connect to a production host, publish a public endpoint or ship model downloads. A cloud target would require a separate design for authentication, storage, secrets, private model access, operational ownership and deployment approval.
+The regular GitHub Actions jobs use contents:read and upload release/evidence artifacts after testing. On pushes to main only, a separate job downloads the exact tested source ZIP and CycloneDX runtime dependency SBOM, then creates signed GitHub attestations with narrowly scoped OIDC and attestations write permissions. The SBOM is generated from an isolated environment installed from requirements.txt, including its resolved transitive runtime dependencies and installer; a component check rejects test/browser/SBOM tooling contamination. Transitive versions reflect the resolution for that build, not a complete transitive lockfile; it does not describe development tools or the full Python test environment. Download the healthcare-quality-lab-v7.0-evidence artifact from that successful main push run, then verify the archive and its SBOM attestation:
+
+```sh
+gh attestation verify releases/ci/v9.3.0-source.zip -R kilicerdal/healthcare-quality-lab
+gh attestation verify releases/ci/v9.3.0-source.zip \\
+  -R kilicerdal/healthcare-quality-lab \\
+  --predicate-type https://cyclonedx.org/bom
+```
+
+The artifact attestation establishes the GitHub workflow, repository and source revision that produced the package; it does not make this a production deployment. The workflow does not connect to a production host, publish a public endpoint or ship model downloads. A cloud target would require a separate design for authentication, storage, secrets, private model access, operational ownership and deployment approval.

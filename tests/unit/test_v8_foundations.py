@@ -1,4 +1,5 @@
 from copy import deepcopy
+import sys
 import pytest
 from healthcare_quality.coverage_packs import packs,journeys,plan_for
 from healthcare_quality.test_design import compile_plan
@@ -10,7 +11,11 @@ from tools.doctor import diagnose
 pytestmark=[pytest.mark.unit,pytest.mark.regression]
 
 def test_runtime_diagnostics_are_read_only_and_model_optional():
- r=diagnose();assert r['ready'];assert 'optional_ollama' not in r
+ r=diagnose();assert 'optional_ollama' not in r
+ runtime=next(c for c in r['checks'] if c['name']=='python')
+ assert runtime['passed']==((3,11)<=sys.version_info[:2]<=(3,13))
+ assert all(c['passed'] for c in r['checks'] if c['name']!='python')
+ assert r['ready']==runtime['passed']
 
 def test_scenario_quality_blocks_missing_readback_and_duplicates():
  p=plan_for('commercial_ppo');assert inspect(p)['ready']

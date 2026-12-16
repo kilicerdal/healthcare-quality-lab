@@ -14,7 +14,7 @@ jobs:
   deterministic:
     name: Deterministic Python ${{ matrix.python }}
     runs-on: ubuntu-24.04
-    container: mcr.microsoft.com/playwright/python@sha256:cbd0a36dc6f6b8e8bb23703cf6cbe19ebe29e5a1ba43271a11a6c8e53c8b65d0
+    container: mcr.microsoft.com/playwright/python@sha256:32b42101e8c7e01caef809e7211a7114be177e3ebf4ebc68220fe66d2d316f9a
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -23,10 +23,10 @@ jobs:
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
       - name: Prepare owned browser container workspace
@@ -40,7 +40,7 @@ jobs:
         run: python -m tools.verify
       - name: Retain per-runtime verification
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: python-${{ matrix.python }}-verification
           path: |
@@ -50,4 +50,31 @@ jobs:
             artifacts/defect-benchmark.json
             artifacts/workflow-benchmark.json
             test-results/
+          retention-days: 7
+
+  experimental:
+    name: Experimental Python 3.14 (non-blocking)
+    runs-on: ubuntu-24.04
+    continue-on-error: true
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.14'
+          cache: pip
+      - name: Install pinned development requirements
+        run: python -m pip install -r requirements-dev.txt
+      - name: Check dependencies and unit/API compatibility
+        run: |
+          python -m pip check
+          python -m pytest tests/unit tests/api -q --junitxml artifacts/py314/compatibility-results.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: python-3.14-compatibility-probe
+          path: artifacts/py314/compatibility-results.xml
+          if-no-files-found: warn
           retention-days: 7
