@@ -46,7 +46,10 @@ def test_preflight_estimate_is_visible_and_changes_invalidate_it(page,recorded_u
 
 
 def test_estimation_cannot_race_delayed_configuration(page,compact_url):
- held=[];page.route('**/api/advanced/expectations-v86',lambda route:held.append(route));page.goto(compact_url+'/#workbench',wait_until='domcontentloaded');page.locator('#ev83-live summary').click();expect(page.locator('#ev83-estimate')).to_be_disabled();expect(page.locator('#ev82-start')).to_be_disabled();assert held;held[0].fulfill(response=held[0].fetch());expect(page.locator('#ev83-estimate')).to_be_enabled();page.locator('#ev82-model').select_option('qwen2.5-coder:3b');page.locator('#ev83-budget').fill('180');page.locator('#ev83-estimate').click();expect(page.locator('#ev82-start')).to_be_enabled()
+ held=[]
+ def hold_configuration(route):
+  held.append(route);page.evaluate('window.__configurationIntercepted = true')
+ page.route('**/api/advanced/expectations-v86',hold_configuration);page.goto(compact_url+'/#workbench',wait_until='domcontentloaded');page.locator('#ev83-live summary').click();page.wait_for_function('window.__configurationIntercepted === true');expect(page.locator('#ev83-estimate')).to_be_disabled();expect(page.locator('#ev82-start')).to_be_disabled();assert held;held[0].fulfill(response=held[0].fetch());expect(page.locator('#ev83-estimate')).to_be_enabled();page.locator('#ev82-model').select_option('qwen2.5-coder:3b');page.locator('#ev83-budget').fill('180');page.locator('#ev83-estimate').click();expect(page.locator('#ev82-start')).to_be_enabled()
 
 
 def test_inflight_estimate_cannot_enable_changed_budget(page,recorded_url):
