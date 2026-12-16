@@ -22,3 +22,5 @@ python3 -m tools.bootstrap --browser
 Use a fresh virtual environment when validating changed requirements. Check the independently calculated expectations, review invalidation, payment concurrency and rollback controls. Record live provider evaluations separately; they are not required for dependency PRs.
 
 No repository-native automatic merge is configured by these files. The separate Codex schedule described above is external to GitHub Actions and follows the listed review gates. Never attach API keys, real customer data, local databases or raw sensitive traces to a PR. Dependency checks do not require paid model calls or production cloud access.
+
+Playwright upgrades must update requirements-dev.txt and the browser-container digest in both CI workflows together. The December 16 repair pins the Linux amd64 Playwright 1.66.0 Noble image to sha256:32b42101e8c7e01caef809e7211a7114be177e3ebf4ebc68220fe66d2d316f9a. Python 3.14 remains an exploratory unit/API probe; diagnostics correctly report it outside the supported 3.11–3.13 range.

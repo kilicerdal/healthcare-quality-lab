@@ -14,7 +14,7 @@ jobs:
   deterministic:
     name: Deterministic Python ${{ matrix.python }}
     runs-on: ubuntu-24.04
-    container: mcr.microsoft.com/playwright/python@sha256:cbd0a36dc6f6b8e8bb23703cf6cbe19ebe29e5a1ba43271a11a6c8e53c8b65d0
+    container: mcr.microsoft.com/playwright/python@sha256:32b42101e8c7e01caef809e7211a7114be177e3ebf4ebc68220fe66d2d316f9a
     timeout-minutes: 15
     strategy:
       fail-fast: false
