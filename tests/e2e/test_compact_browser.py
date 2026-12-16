@@ -46,11 +46,32 @@ def test_preflight_estimate_is_visible_and_changes_invalidate_it(page,recorded_u
 
 
 def test_estimation_cannot_race_delayed_configuration(page,compact_url):
- held=[];page.route('**/api/advanced/expectations-v86',lambda route:held.append(route));page.goto(compact_url+'/#workbench',wait_until='domcontentloaded');page.locator('#ev83-live summary').click();expect(page.locator('#ev83-estimate')).to_be_disabled();expect(page.locator('#ev82-start')).to_be_disabled();assert held;held[0].fulfill(response=held[0].fetch());expect(page.locator('#ev83-estimate')).to_be_enabled();page.locator('#ev82-model').select_option('qwen2.5-coder:3b');page.locator('#ev83-budget').fill('180');page.locator('#ev83-estimate').click();expect(page.locator('#ev82-start')).to_be_enabled()
+ held=[]
+ def hold_configuration(route):
+  held.append(route);page.evaluate('window.__configurationIntercepted = true')
+ page.route('**/api/advanced/expectations-v86',hold_configuration);page.goto(compact_url+'/#workbench',wait_until='domcontentloaded');page.locator('#ev83-live summary').click();page.wait_for_function('window.__configurationIntercepted === true');expect(page.locator('#ev83-estimate')).to_be_disabled();expect(page.locator('#ev82-start')).to_be_disabled();assert held;held[0].fulfill(response=held[0].fetch());expect(page.locator('#ev83-estimate')).to_be_enabled();page.locator('#ev82-model').select_option('qwen2.5-coder:3b');page.locator('#ev83-budget').fill('180');page.locator('#ev83-estimate').click();expect(page.locator('#ev82-start')).to_be_enabled()
 
 
 def test_inflight_estimate_cannot_enable_changed_budget(page,recorded_url):
- page.goto(recorded_url+'/#workbench');page.locator('#ev83-live summary').click();expect(page.locator('#ev83-estimate')).to_be_enabled();held=[];page.route('**/api/advanced/expectations-v86/estimate',lambda route:held.append(route));page.locator('#ev83-budget').fill('180');page.expose_function('__estimate_intercepted',lambda:bool(held));page.locator('#ev83-estimate').click();page.wait_for_function('async () => await window.__estimate_intercepted()');assert held;page.locator('#ev83-budget').fill('1');held[0].fulfill(status=200,json={'estimated_seconds':90,'request_budget':1,'max_seconds':180,'estimate_fits_budget':True});expect(page.locator('#ev82-start')).to_be_disabled();expect(page.locator('#ev83-estimate-text')).to_contain_text('Estimate before enabling')
+ page.goto(recorded_url+'/#workbench');page.locator('#ev83-live summary').click();expect(page.locator('#ev83-estimate')).to_be_enabled();held=[]
+ def hold_estimate(route):
+  held.append(route);page.evaluate('window.__estimateIntercepted = true')
+ page.route('**/api/advanced/expectations-v86/estimate',hold_estimate);page.locator('#ev83-budget').fill('180');page.locator('#ev83-estimate').click();page.wait_for_function('window.__estimateIntercepted === true');assert held;page.locator('#ev83-budget').fill('1');held[0].fulfill(status=200,json={'estimated_seconds':90,'request_budget':1,'max_seconds':180,'estimate_fits_budget':True});expect(page.locator('#ev82-start')).to_be_disabled();expect(page.locator('#ev83-estimate-text')).to_contain_text('Estimate before enabling')
 
 def test_v85_requires_explicit_budget_before_estimate(page,recorded_url):
  page.goto(recorded_url+'/#workbench');page.locator('#ev83-live summary').click();expect(page.locator('#ev83-budget')).to_have_value('');expect(page.locator('#ev83-estimate')).to_be_enabled();page.locator('#ev83-estimate').click();expect(page.locator('#ev82-status')).to_contain_text('Choose a total job budget');expect(page.locator('#ev82-start')).to_be_disabled();expect(page.locator('#ev85-first-score')).to_contain_text('no V8.6 first attempts')
+
+
+def test_estimation_waits_for_initial_recorded_replay(page,recorded_url):
+ import re
+ held=[];posts=[]
+ def hold_replay(route):
+  held.append(route);page.evaluate('window.__initialReplayIntercepted = true')
+ page.route(re.compile(r'/api/advanced/expectations-v86/[a-f0-9]{32}$'),hold_replay)
+ page.on('request',lambda r:posts.append(r.url) if r.method=='POST' else None)
+ page.goto(recorded_url+'/#workbench');page.locator('#ev83-live summary').click()
+ page.wait_for_function('window.__initialReplayIntercepted === true');assert held
+ expect(page.locator('#ev83-estimate')).to_be_disabled();expect(page.locator('#ev82-start')).to_be_disabled();assert not posts
+ held[0].fulfill(response=held[0].fetch())
+ expect(page.locator('#ev83-estimate')).to_be_enabled();expect(page.locator('#ev82-status')).to_contain_text('recorded replay')
+ page.locator('#ev83-estimate').click();expect(page.locator('#ev82-status')).to_contain_text('Choose a total job budget');expect(page.locator('#ev82-start')).to_be_disabled();assert not posts
