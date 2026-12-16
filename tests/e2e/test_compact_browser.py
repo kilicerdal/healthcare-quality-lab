@@ -54,3 +54,17 @@ def test_inflight_estimate_cannot_enable_changed_budget(page,recorded_url):
 
 def test_v85_requires_explicit_budget_before_estimate(page,recorded_url):
  page.goto(recorded_url+'/#workbench');page.locator('#ev83-live summary').click();expect(page.locator('#ev83-budget')).to_have_value('');expect(page.locator('#ev83-estimate')).to_be_enabled();page.locator('#ev83-estimate').click();expect(page.locator('#ev82-status')).to_contain_text('Choose a total job budget');expect(page.locator('#ev82-start')).to_be_disabled();expect(page.locator('#ev85-first-score')).to_contain_text('no V8.6 first attempts')
+
+
+def test_estimation_waits_for_initial_recorded_replay(page,recorded_url):
+ import re
+ held=[];posts=[]
+ page.route(re.compile(r'/api/advanced/expectations-v86/[a-f0-9]{32}$'),lambda route:held.append(route))
+ page.expose_function('__initial_replay_intercepted',lambda:bool(held))
+ page.on('request',lambda r:posts.append(r.url) if r.method=='POST' else None)
+ page.goto(recorded_url+'/#workbench');page.locator('#ev83-live summary').click()
+ page.wait_for_function('async () => await window.__initial_replay_intercepted()')
+ expect(page.locator('#ev83-estimate')).to_be_disabled();expect(page.locator('#ev82-start')).to_be_disabled();assert not posts
+ held[0].fulfill(response=held[0].fetch())
+ expect(page.locator('#ev83-estimate')).to_be_enabled();expect(page.locator('#ev82-status')).to_contain_text('recorded replay')
+ page.locator('#ev83-estimate').click();expect(page.locator('#ev82-status')).to_contain_text('Choose a total job budget');expect(page.locator('#ev82-start')).to_be_disabled();assert not posts
