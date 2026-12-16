@@ -46,9 +46,7 @@ The regular GitHub Actions jobs use contents:read and upload release/evidence ar
 
 ```sh
 gh attestation verify releases/ci/v9.3.0-source.zip -R kilicerdal/healthcare-quality-lab
-gh attestation verify releases/ci/v9.3.0-source.zip \\
-  -R kilicerdal/healthcare-quality-lab \\
-  --predicate-type https://cyclonedx.org/bom
+gh attestation verify releases/ci/v9.3.0-source.zip -R kilicerdal/healthcare-quality-lab --predicate-type https://cyclonedx.org/bom
 ```
 
 The artifact attestation establishes the GitHub workflow, repository and source revision that produced the package; it does not make this a production deployment. The workflow does not connect to a production host, publish a public endpoint or ship model downloads. A cloud target would require a separate design for authentication, storage, secrets, private model access, operational ownership and deployment approval.
