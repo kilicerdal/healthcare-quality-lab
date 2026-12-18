@@ -306,3 +306,29 @@ def test_model_drift_after_first_trial_stops_without_new_requests(tmp_path):
     r = runner.run(plan, tmp_path/'run', tmp_path/'j.sqlite', provider)
     assert len(provider.calls) == 1 and not r['complete']
     assert json.loads((tmp_path/'run/T001.json').read_text())['reason'] == 'Model/provider drift'
+
+
+@pytest.mark.parametrize('arm', design.ARMS)
+@pytest.mark.parametrize('abstain', [False, True], ids=['prediction', 'abstention'])
+def test_drift_in_frozen_response_invalidates_current_trial_before_more_calls(tmp_path, arm, abstain):
+    plan, provider = plan_provider(arms=(arm,))
+    original = provider.generate
+    literal = []
+    def change(*args):
+        response = original(*args)
+        if abstain:
+            response['text'] = json.dumps(dict(decision='abstain', reason='calculation_uncertainty', prediction=None))
+        literal.append(deepcopy(response))
+        provider.status = lambda: dict(models=[dict(name=MODEL, digest='replaced-during-request')], endpoint='offline')
+        return response
+    provider.generate = change
+    result = runner.run(plan, tmp_path/'run', tmp_path/'j.sqlite', provider)
+    first = json.loads((tmp_path/'run/T000.json').read_text())
+    assert first['outcome'] == 'protocol_changed'
+    assert len(provider.calls) == 1
+    assert first['calls'][0]['state'] == 'response_frozen'
+    assert first['calls'][0]['response'] == literal[0]
+    assert first['answer'] is None and 'assessment' not in first
+    assert not result['complete']
+    assert all(g['original_passed'] == g['assessment_passed'] == g['correct_abstentions'] == 0 for g in result['groups'])
+    assert all(json.loads(p.read_text())['outcome'] == 'not_run' for p in (tmp_path/'run').glob('T*.json') if p.name != 'T000.json')

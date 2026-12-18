@@ -135,6 +135,13 @@ def run(plan, output, journal_path, provider=None, clock=time.monotonic):
                         break
                     finally:
                         provider.settings, provider.timeout = old_settings, old_timeout
+                    # A model/settings change during this request invalidates this
+                    # response too, not merely the next trial. Check after restoring
+                    # temporary per-call settings and before decoding or another stage.
+                    if provider_identity(provider) != plan['provider']:
+                        record.update(outcome='protocol_changed', reason='Model/provider drift during trial')
+                        stop, aborted = 'Model/provider drift', True
+                        break
                     if clock() - trial_start > budget['seconds']:
                         record.update(outcome='timeout', reason='Response exceeded declared trial deadline')
                         stop, aborted = 'Trial deadline exceeded; no further calls', True
