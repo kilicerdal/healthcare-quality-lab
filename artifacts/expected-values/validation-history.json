@@ -1,0 +1,23 @@
+{
+  "prototype_full_runs": [
+    {
+      "log": "hql-expected-full.log",
+      "exit_code": 130,
+      "reason": "Stopped own prototype verification after guide issue found"
+    },
+    {
+      "log": "hql-expected-full-v2.log",
+      "exit_code": 130,
+      "reason": "Stopped own prototype verification before final before-line strategy change"
+    }
+  ],
+  "final_full": {
+    "status": "passed",
+    "tests": 1542,
+    "source_hash": "eceef415f0133a58a7fdba58295e7aa78eeb9e4682768163725e74fcbdee768a"
+  },
+  "private_database_copy": {
+    "performed": false,
+    "reason": "Automatic approval review rejected an unverified private-data copy; separate journal used; novelty scope limited"
+  }
+}

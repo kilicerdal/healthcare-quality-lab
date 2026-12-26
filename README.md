@@ -410,3 +410,9 @@ Read the [Phase 2 implementation and live-pilot report](docs/phases/PHASE_2_REPO
 Run `python -m tools.process_assurance --output /tmp/new-process-evidence.json` to exercise six bounded claim/payment races in disposable SQLite stores using separate spawned processes. The harness compares responses and persisted state with the independent reference's serial histories. These are authored engineering controls, not AI accuracy evidence.
 
 [Implementation and validation report](docs/phases/PROCESS_ASSURANCE_REPORT.md) · [Prioritized professional upgrade roadmap](docs/PROFESSIONAL_UPGRADE_ROADMAP.md)
+
+### Focused expected-value experiments
+
+An opt-in `focused` arm shortens original-prediction prompts and unconstrained output guidance, orders before-line limits explicitly, and copies only unchanged prior model snapshots for lifecycle steps. Numeric validation remains strict; wrong worksheets remain failures. Plans can seal case subsets and a repeat policy, with explicit whole-case/per-request budgets.
+
+See the [expected-values and timeout report](docs/phases/EXPECTED_VALUES_REPORT.md) before using `python -m tools.ai_experiments --help`. The report separates model outcomes from software verification and documents the isolated-journal novelty limit. Legacy defaults remain available for comparison.
