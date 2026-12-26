@@ -1,0 +1,11 @@
+{
+  "source_hash": "04abde962be210794e3828b8de9ecd3fa5a20851593c89db8ea6b8e4a892df25",
+  "files": {
+    "focused-results.xml": "230c84128f180ead042cb207d36c699a9b7122451d4655b604b61800b574f1f8",
+    "local-output.txt": "99e321478ef998a7de5fbdf2bcf86235de2aa77b6ed98cf99588cb32e8e2b795",
+    "local-results.xml.gz": "49c67377741c59937ad585bb1d377bca9b3aee3d2d8d078ee42cbc5fe2b41229",
+    "local-verification.json": "528bc721c476fb1298f9ef780f8b9ad6b7bb59264d24c5bb36e976274e29f5c5",
+    "process-controls.json": "f568a07f7016e2d9fd73678b49b7772d30ffabcc87265a1e665d1cb1195b0aaa"
+  },
+  "scope": "New authored engineering evidence; no live model requests or expected-value repairs."
+}

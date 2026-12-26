@@ -404,3 +404,9 @@ This project's original code is licensed under the [MIT License](LICENSE), copyr
 An opt-in CLI now compares joint predictions, staged pricing/lifecycle and stages with literal model state tables. It records model identity, fixed budgets, raw responses, abstention quality, repeatability and a development-only failure corpus. It does not repair answers or promote results automatically.
 
 Read the [Phase 2 implementation and live-pilot report](docs/phases/PHASE_2_REPORT.md) before running `python -m tools.ai_experiments --help`. The first bounded pilot was incomplete and showed **no accuracy improvement**; software verification and live model outcomes are separate.
+
+### Cross-process assurance
+
+Run `python -m tools.process_assurance --output /tmp/new-process-evidence.json` to exercise six bounded claim/payment races in disposable SQLite stores using separate spawned processes. The harness compares responses and persisted state with the independent reference's serial histories. These are authored engineering controls, not AI accuracy evidence.
+
+[Implementation and validation report](docs/phases/PROCESS_ASSURANCE_REPORT.md) · [Prioritized professional upgrade roadmap](docs/PROFESSIONAL_UPGRADE_ROADMAP.md)
