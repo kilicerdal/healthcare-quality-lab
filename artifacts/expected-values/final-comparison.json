@@ -1,0 +1,67 @@
+{
+  "source_hash": "eceef415f0133a58a7fdba58295e7aa78eeb9e4682768163725e74fcbdee768a",
+  "matched_hospital_identity_verified": true,
+  "rows": [
+    {
+      "study": "development-final",
+      "case": "dev-hospital",
+      "outcome": "original_pass",
+      "complete_expected_observations": true,
+      "request_seconds": 41.375,
+      "calls": 1,
+      "input_tokens": [
+        1851
+      ]
+    },
+    {
+      "study": "development-final",
+      "case": "dev-mixed",
+      "outcome": "incorrect_values",
+      "complete_expected_observations": true,
+      "request_seconds": 51.655,
+      "calls": 1,
+      "input_tokens": [
+        1890
+      ]
+    },
+    {
+      "study": "reserved-assessment-final",
+      "case": "P2-00",
+      "outcome": "incorrect_values",
+      "complete_expected_observations": false,
+      "request_seconds": 154.392,
+      "calls": 3,
+      "input_tokens": [
+        1956,
+        2471,
+        2800
+      ]
+    },
+    {
+      "study": "reserved-assessment-final",
+      "case": "P2-01",
+      "outcome": "incorrect_values",
+      "complete_expected_observations": false,
+      "request_seconds": 179.289,
+      "calls": 3,
+      "input_tokens": [
+        1930,
+        2624,
+        2950
+      ]
+    },
+    {
+      "study": "control-final",
+      "case": "dev-hospital",
+      "outcome": "timeout",
+      "complete_expected_observations": false,
+      "request_seconds": 89.986,
+      "calls": 2,
+      "input_tokens": [
+        3067,
+        null
+      ]
+    }
+  ],
+  "scope": "Small exposed-case comparison; private cases failed numeric validation. No causal/generalized accuracy or global novelty claim."
+}

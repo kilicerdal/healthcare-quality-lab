@@ -15,9 +15,11 @@ from healthcare_quality.ai_schema import digest
 from healthcare_quality.lab_exposure import input_key
 
 ARMS = ('joint', 'staged', 'staged_state')
+KNOWN_ARMS = (*ARMS, 'focused')
 BUDGETS = {
     'compact': dict(seconds=45, tokens=1800, context=12288),
     'roomy': dict(seconds=90, tokens=2600, context=12288),
+    'paced': dict(seconds=240, call_seconds=75, tokens=1800, context=12288),
 }
 REASONS = ('missing_input', 'contradictory_facts', 'unsupported_operation', 'calculation_uncertainty')
 
@@ -52,12 +54,25 @@ def state_table(plan, step_id, previous):
 
 
 def request(plan, step_id, previous, arm, phase='joint', quotes=None):
-    if arm not in ARMS or phase not in ('joint', 'pricing', 'lifecycle'):
+    if arm not in KNOWN_ARMS or phase not in ('joint', 'pricing', 'lifecycle'):
         raise ValueError('Unknown experiment arm/stage')
-    if (arm == 'joint') != (phase == 'joint'):
+    if (arm in ('joint', 'focused')) != (phase == 'joint'):
         raise ValueError('Stage does not belong to arm')
     schema = deepcopy(wire.answer_schema(plan, step_id))
     schema['properties']['quotes']['maxItems'] = 1
+    if arm == 'focused':
+        from healthcare_quality.focused_expectations import prompt, prior_quote
+        quote = prior_quote(plan, step_id, previous)
+        line_schema = schema['properties']['quotes']['items']['properties']['calculation']['items']
+        properties = line_schema['properties']
+        first = ('line_id','coverage_decision','individual_deductible_remaining_cents','family_deductible_remaining_cents','individual_oop_remaining_cents','family_oop_remaining_cents','annual_benefit_remaining_cents')
+        line_schema['properties'] = {**{k:properties[k] for k in first}, **{k:v for k,v in properties.items() if k not in first}}
+        schema['properties']['quotes']['items']['properties']['quote_id'] = {'const':'Q01'}
+        schema['properties']['observations']['items']['properties']['quote_id'] = {'const':'Q01'}
+        if quote is not None:
+            schema['properties'].pop('quotes'); schema['required'].remove('quotes')
+            schema['properties']['observations']['items']['properties']['quote_id'] = {'const':'Q01'}
+        return prompt(plan, step_id, previous), envelope(schema)
     text = generation.prompt(plan, step_id, previous, 'scoped')
     if arm == 'staged_state':
         text += '\nOWN MODEL STATE TABLE (not trusted): ' + json.dumps(state_table(plan, step_id, previous), separators=(',', ':'))
@@ -82,7 +97,14 @@ def decode(text, schema):
     return raw
 
 
-def compose(plan, step_id, payload):
+def compose(plan, step_id, payload, previous=None, arm='joint'):
+    if arm == 'focused':
+        from healthcare_quality.focused_expectations import prior_quote
+        quote = prior_quote(plan, step_id, previous or [])
+        if quote is not None:
+            if 'quotes' in payload:
+                raise ValueError('Unchanged quote must be copied, not regenerated')
+            payload = dict(deepcopy(payload), quotes=[quote])
     answer = wire.parse(json.dumps(payload))
     if len(answer['observations']) != 1 or answer['observations'][0]['step_id'] != step_id:
         raise ValueError('Wrong or duplicated step identity')
@@ -141,16 +163,22 @@ def abstention_cases():
     return rows
 
 
-def prepare(models, seed, budgets=('compact',), arms=ARMS, families=2):
+def prepare(models, seed, budgets=('compact',), arms=ARMS, families=2, case_ids=None, repeats=True):
     from healthcare_quality.ai_schema import MODELS
     from tools.fingerprints import source_hash
     if not models or len(set(models)) != len(models) or any(m not in MODELS for m in models):
         raise ValueError('Unique allowlisted models required')
     if not budgets or len(set(budgets)) != len(budgets) or any(b not in BUDGETS for b in budgets):
         raise ValueError('Unique known budgets required')
-    if not arms or len(set(arms)) != len(arms) or any(a not in ARMS for a in arms):
+    if not arms or len(set(arms)) != len(arms) or any(a not in KNOWN_ARMS for a in arms):
         raise ValueError('Unique known arms required')
     cases = development_cases() + family_bank(seed, families) + abstention_cases()
+    if type(repeats) is not bool:
+        raise ValueError('Explicit boolean repeat policy required')
+    if case_ids is not None:
+        if not isinstance(case_ids, (list, tuple)) or not case_ids or len(set(case_ids)) != len(case_ids) or not set(case_ids) <= {c['id'] for c in cases}:
+            raise ValueError('Unique known case selection required')
+        cases = [c for c in cases if c['id'] in case_ids]
     trials = []
     # Counterbalance arm order by model/task; no result-based selection.
     for bi, budget in enumerate(budgets):
@@ -159,11 +187,11 @@ def prepare(models, seed, budgets=('compact',), arms=ARMS, families=2):
                 order = list(arms); shift = (mi + ci + bi) % len(order)
                 for arm in order[shift:] + order[:shift]:
                     trials.append(dict(id=f'T{len(trials):03}', model=model, budget=budget, arm=arm, case=case['id'], role=case['role']))
-        for model in models:
+        for model in (models if repeats and any(c['id']=='dev-hospital' for c in cases) else []):
             for arm in arms:
                 trials.append(dict(id=f'T{len(trials):03}', model=model, budget=budget, arm=arm, case='dev-hospital', role='repeat'))
     return dict(kind='phase2-sealed-experiment-v1', source_hash=source_hash(), models=list(models),
-                seed=seed, budgets=list(budgets), arms=list(arms), families=families, cases=cases,
+                seed=seed, budgets=list(budgets), arms=list(arms), families=families, case_ids=list(case_ids) if case_ids is not None else None, repeats=repeats, cases=cases,
                 trials=trials, retries=0, resumes=0, repairs=0,
                 max_calls=sum(2 * len(next(c for c in cases if c['id'] == t['case'])['plan']['case']['steps']) for t in trials),
                 scope='Equal per-trial time and call ceilings across arms; actual stage costs reported. Local exposure is not training exclusion. No automatic promotion.')
@@ -220,7 +248,7 @@ def metrics(plan, records):
                                    assessment_planned=sum(t['role'] == 'assessment' for t in trials),
                                    assessment_passed=sum(r['outcome'] == 'original_pass' for r in assessed),
                                    locally_fresh_attempted=len(fresh), fresh_passed=sum(r['outcome'] == 'original_pass' for r in fresh),
-                                   assessment_complete=all(t['id'] in by_id and by_id[t['id']]['outcome'] not in ('not_run', 'provider_error', 'timeout', 'interrupted', 'protocol_changed') for t in trials if t['role'] == 'assessment'),
+                                   assessment_complete=any(t['role']=='assessment' for t in trials) and all(t['id'] in by_id and by_id[t['id']]['outcome'] not in ('not_run', 'provider_error', 'timeout', 'interrupted', 'protocol_changed') for t in trials if t['role'] == 'assessment'),
                                    correct_abstentions=sum(r['outcome'] == 'abstained' and r.get('abstention_reason') == cases[r['trial']['case']]['answerability'] for r in controls),
                                    abstention_controls_planned=sum(t['role'] == 'abstention_control' for t in trials),
                                    false_abstentions=sum(r['outcome'] == 'abstained' for r in answerable),
@@ -235,7 +263,7 @@ def metrics(plan, records):
     comparisons = []
     for model in plan['models']:
         for budget in plan['budgets']:
-            for left, right in (('joint', 'staged'), ('staged', 'staged_state')):
+            for left, right in (('joint', 'staged'), ('staged', 'staged_state'), ('staged_state', 'focused'), ('joint', 'focused')):
                 if left not in plan['arms'] or right not in plan['arms']:
                     continue
                 pairs = []

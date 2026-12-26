@@ -32,6 +32,9 @@ class OllamaProvider:
         except Exception as error:
             return {"available":False,"models":[],"allowed_models":list(MODELS),"endpoint":ENDPOINT,"error":type(error).__name__}
 
+    def format_instruction(self,prompt,schema):
+        return "\nOUTPUT JSON SCHEMA (return exactly one matching JSON object, no markdown): "+json.dumps(schema)
+
     def generate(self,model,prompt,schema):
         if model not in MODELS:raise ProviderError("Model is outside the local allowlist")
         # The installed 27B runtime rejects constrained format with HTTP 501.
@@ -39,7 +42,7 @@ class OllamaProvider:
         mode="prompt-json-validated" if model=="qwen3.5:27b" else "schema-constrained"
         body={"model":model,"prompt":prompt,"stream":False,"options":self.settings}
         if mode=="prompt-json-validated":
-            body.update(think=getattr(self,'reasoning_enabled',False),prompt=prompt+"\nOUTPUT JSON SCHEMA (return exactly one matching JSON object, no markdown): "+json.dumps(schema))
+            body.update(think=getattr(self,'reasoning_enabled',False),prompt=prompt+self.format_instruction(prompt,schema))
         else:body["format"]=schema
         request=urllib.request.Request(ENDPOINT+"/api/generate",data=json.dumps(body).encode(),headers={"Content-Type":"application/json"})
         started=time.monotonic()
@@ -98,3 +101,20 @@ class CompactExpectationProvider(ExpectationOllamaProvider):
         self.settings=dict(temperature=0,seed=7,num_predict=2600,num_ctx=12288)
         self.timeout=240
         self.profile='compact-expectations-v82-direct'
+
+
+class FocusedExpectationProvider(CompactExpectationProvider):
+    """Opt-in compact shape guide only for the focused arm on unconstrained 27B."""
+    def __init__(self):
+        super().__init__()
+        self.profile='focused-expectations-v1'
+    def format_instruction(self,prompt,schema):
+        from healthcare_quality.focused_expectations import MARKER,shape_guide
+        if not prompt.startswith(MARKER):
+            return super().format_instruction(prompt,schema)
+        shapes=shape_guide(schema)
+        return ('\nOUTPUT SHAPE GUIDE: return exactly ONE JSON OBJECT, never an array of alternatives. '
+                'Replace <integer...> by bare JSON integers (no quotes), <boolean> by true/false and string placeholders by actual strings. '
+                'Repeat calculation items per input line. No extra fields, markdown or explanations. '
+                'For a complete prediction use this OBJECT SHAPE: '+json.dumps(shapes[0],separators=(',',':'))+
+                '\nOnly if genuinely unable, instead return this ONE abstention object: '+json.dumps(shapes[1],separators=(',',':')))

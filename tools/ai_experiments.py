@@ -10,7 +10,7 @@ from pathlib import Path
 from healthcare_quality import ai_experiments as design
 from healthcare_quality.ai_schema import digest
 from healthcare_quality.lab_exposure import ExposureJournal
-from healthcare_quality.ollama_provider import CompactExpectationProvider, ProviderError
+from healthcare_quality.ollama_provider import CompactExpectationProvider, FocusedExpectationProvider, ProviderError
 from healthcare_quality.study_integrity import load_object
 from tools.fingerprints import source_hash
 from tools.reliability_study import save
@@ -23,11 +23,11 @@ def provider_identity(provider):
                 endpoint=status.get('endpoint'))
 
 
-def seal(models, seed, budgets=('compact',), arms=design.ARMS, families=2, provider=None, campaign_seconds=600):
+def seal(models, seed, budgets=('compact',), arms=design.ARMS, families=2, provider=None, campaign_seconds=600, case_ids=None, repeats=True):
     if type(campaign_seconds) is not int or not 30 <= campaign_seconds <= 1800:
         raise ValueError('Campaign window must be 30–1800 seconds')
-    provider = provider or CompactExpectationProvider()
-    plan = design.prepare(models, seed, budgets, arms, families)
+    provider = provider or (FocusedExpectationProvider() if 'focused' in arms else CompactExpectationProvider())
+    plan = design.prepare(models, seed, budgets, arms, families, case_ids, repeats)
     identity = provider_identity(provider)
     if any(not identity['models'].get(m) for m in models):
         raise ValueError('Requested models must already be installed with digests')
@@ -36,7 +36,7 @@ def seal(models, seed, budgets=('compact',), arms=design.ARMS, families=2, provi
 
 
 def validate_plan(plan):
-    base = design.prepare(plan['models'], plan['seed'], plan['budgets'], plan['arms'], plan['families'])
+    base = design.prepare(plan['models'], plan['seed'], plan['budgets'], plan['arms'], plan['families'], plan.get('case_ids'), plan.get('repeats',True))
     if {k: v for k, v in plan.items() if k not in ('provider', 'campaign_seconds')} != base:
         raise ValueError('Plan/source/inputs/trials changed')
     if type(plan['campaign_seconds']) is not int or not 30 <= plan['campaign_seconds'] <= 1800:
@@ -47,8 +47,11 @@ def challenge_prompt(text, case):
     overrides = case.get('facts_override')
     if not overrides:
         return text
-    header = 'IMMUTABLE INPUT FACTS AND OWN PRIOR PREDICTIONS:\n'
-    data, rest = text[len(header):].split('\nTASK RULES:', 1)
+    from healthcare_quality.focused_expectations import MARKER
+    focused = text.startswith(MARKER)
+    header = MARKER+'\nIMMUTABLE FACTS:\n' if focused else 'IMMUTABLE INPUT FACTS AND OWN PRIOR PREDICTIONS:\n'
+    separator = '\nRULES:' if focused else '\nTASK RULES:'
+    data, rest = text[len(header):].split(separator, 1)
     payload = json.loads(data)
     if 'policies' in overrides:
         payload['facts']['policies'] = overrides['policies']
@@ -56,7 +59,7 @@ def challenge_prompt(text, case):
         conflicting = deepcopy(payload['facts']['policies'][0])
         conflicting['payer_bps'] = 1234
         payload['facts']['policies'].append(conflicting)
-    return header + json.dumps(payload, separators=(',', ':')) + '\nTASK RULES:' + rest
+    return header + json.dumps(payload, separators=(',', ':')) + separator + rest
 
 
 def score(case, answer):
@@ -73,7 +76,7 @@ def score(case, answer):
 
 def run(plan, output, journal_path, provider=None, clock=time.monotonic):
     validate_plan(plan)
-    provider = provider or CompactExpectationProvider()
+    provider = provider or (FocusedExpectationProvider() if plan['provider']['profile']=='focused-expectations-v1' else CompactExpectationProvider())
     if provider_identity(provider) != plan['provider']:
         raise ValueError('Installed model identity/provider settings changed since sealing')
     output = Path(output)
@@ -104,7 +107,7 @@ def run(plan, output, journal_path, provider=None, clock=time.monotonic):
             aborted = False
             for step in design.wire.inputs(case['plan'])['steps']:
                 quotes = None
-                phases = ('joint',) if trial['arm'] == 'joint' else ('pricing', 'lifecycle')
+                phases = ('joint',) if trial['arm'] in ('joint','focused') else ('pricing', 'lifecycle')
                 for phase in phases:
                     remaining = budget['seconds'] - (clock() - trial_start)
                     if remaining < 1:
@@ -115,14 +118,14 @@ def run(plan, output, journal_path, provider=None, clock=time.monotonic):
                     text, schema = design.request(case['plan'], step['step_id'], previous, trial['arm'], phase, quotes)
                     text = challenge_prompt(text, case)
                     call = dict(step=step['step_id'], phase=phase, prompt=text, schema=schema,
-                                state='request_running', settings=dict(temperature=0, seed=7, num_predict=budget['tokens'], num_ctx=budget['context']))
+                                state='request_running', timeout_seconds=min(remaining,budget.get('call_seconds',remaining)), settings=dict(temperature=0, seed=7, num_predict=budget['tokens'], num_ctx=budget['context']))
                     record['calls'].append(call)
                     record['outcome'] = 'interrupted'
                     save(path, record)  # durable intent precedes provider access
                     call_start = clock()
                     old_settings, old_timeout = provider.settings, provider.timeout
                     provider.settings = deepcopy(call['settings'])
-                    provider.timeout = remaining
+                    provider.timeout = call['timeout_seconds']
                     try:
                         response = provider.generate(trial['model'], text, schema)
                         call.update(state='response_frozen', response=deepcopy(response), elapsed_seconds=round(clock() - call_start, 4))
@@ -156,7 +159,7 @@ def run(plan, output, journal_path, provider=None, clock=time.monotonic):
                             quotes = parsed['prediction']['quotes']
                         else:
                             payload = parsed['prediction'] if phase == 'joint' else dict(quotes=quotes, **parsed['prediction'])
-                            previous.append(design.compose(case['plan'], step['step_id'], payload))
+                            previous.append(design.compose(case['plan'], step['step_id'], payload, previous, trial['arm']))
                     except (ValueError, KeyError, TypeError, ValidationError) as error:
                         record.update(outcome='invalid_output', validation_error=type(error).__name__ + ': ' + str(error)[:800])
                         aborted = True
@@ -218,6 +221,9 @@ def main():
     ap.add_argument('--journal', type=Path)
     ap.add_argument('--seed', type=int)
     ap.add_argument('--models', nargs='+', default=['qwen2.5-coder:3b', 'qwen3.5:27b'])
+    ap.add_argument('--arms', nargs='+', choices=design.KNOWN_ARMS, default=list(design.ARMS))
+    ap.add_argument('--cases', nargs='+')
+    ap.add_argument('--no-repeats', action='store_true')
     ap.add_argument('--budgets', nargs='+', choices=design.BUDGETS, default=['compact'])
     ap.add_argument('--campaign-seconds', type=int, default=600)
     args = ap.parse_args()
@@ -227,7 +233,7 @@ def main():
     if args.prepare:
         if args.seed is None:
             ap.error('Explicit seed required; keep sealed inputs private until run')
-        plan = seal(args.models, args.seed, args.budgets, campaign_seconds=args.campaign_seconds)
+        plan = seal(args.models, args.seed, args.budgets, arms=tuple(args.arms), campaign_seconds=args.campaign_seconds, case_ids=args.cases, repeats=not args.no_repeats)
         with args.prepare.open('x') as f:
             json.dump(plan, f, indent=2)
         print('Sealed plan, zero inference.')

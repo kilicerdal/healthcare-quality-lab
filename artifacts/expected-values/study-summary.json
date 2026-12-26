@@ -1,0 +1,74 @@
+{
+  "final_source_hash": "eceef415f0133a58a7fdba58295e7aa78eeb9e4682768163725e74fcbdee768a",
+  "studies": [
+    {
+      "study": "development-small",
+      "source_hash": "bb09e60e6c40dd2264ac35a2ac2f72f06db1abc23f74d8dae603afadb9652dfc",
+      "planned": 4,
+      "complete": true,
+      "outcomes": {
+        "incorrect_values": 4
+      },
+      "calls": 6,
+      "elapsed_seconds": 42.092
+    },
+    {
+      "study": "development-large",
+      "source_hash": "3f9130c125e7c6f28684db6c0576e60178b25cd1fc23311c873a8fde5872cce6",
+      "planned": 2,
+      "complete": true,
+      "outcomes": {
+        "invalid_output": 2
+      },
+      "calls": 2,
+      "elapsed_seconds": 97.49
+    },
+    {
+      "study": "development-v2",
+      "source_hash": "cc20fd5660d5d4704d48b7d607a146dccb227bdabe137e162c82f6c4a8a6d564",
+      "planned": 2,
+      "complete": true,
+      "outcomes": {
+        "incorrect_values": 2
+      },
+      "calls": 2,
+      "elapsed_seconds": 109.145
+    },
+    {
+      "study": "development-final",
+      "source_hash": "eceef415f0133a58a7fdba58295e7aa78eeb9e4682768163725e74fcbdee768a",
+      "planned": 2,
+      "complete": true,
+      "outcomes": {
+        "original_pass": 1,
+        "incorrect_values": 1
+      },
+      "calls": 2,
+      "elapsed_seconds": 93.162
+    },
+    {
+      "study": "reserved-assessment-final",
+      "source_hash": "eceef415f0133a58a7fdba58295e7aa78eeb9e4682768163725e74fcbdee768a",
+      "planned": 2,
+      "complete": true,
+      "outcomes": {
+        "incorrect_values": 2
+      },
+      "calls": 6,
+      "elapsed_seconds": 333.922
+    },
+    {
+      "study": "control-final",
+      "source_hash": "eceef415f0133a58a7fdba58295e7aa78eeb9e4682768163725e74fcbdee768a",
+      "planned": 1,
+      "complete": false,
+      "outcomes": {
+        "timeout": 1
+      },
+      "calls": 2,
+      "elapsed_seconds": 90.07
+    }
+  ],
+  "total_live_model_calls": 20,
+  "scope": "All prototype and final trials retained. Novelty is limited to the separate study journal; no original private database was copied."
+}
