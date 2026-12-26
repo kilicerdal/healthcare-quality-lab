@@ -1,0 +1,1116 @@
+{
+  "source_hash": "04abde962be210794e3828b8de9ecd3fa5a20851593c89db8ea6b8e4a892df25",
+  "passed": true,
+  "scenarios": 6,
+  "results": [
+    {
+      "scenario": "payment_replay",
+      "workers": 4,
+      "start_method": "spawn",
+      "matched": true,
+      "serial_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "requests": [
+        {
+          "action": "pay",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 1,
+            "operation_key": "PROCESS-CLAIM-A-pay-2"
+          }
+        },
+        {
+          "action": "pay",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 1,
+            "operation_key": "PROCESS-CLAIM-A-pay-2"
+          }
+        },
+        {
+          "action": "pay",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 1,
+            "operation_key": "PROCESS-CLAIM-A-pay-2"
+          }
+        },
+        {
+          "action": "pay",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 1,
+            "operation_key": "PROCESS-CLAIM-A-pay-2"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "pid": 41073,
+          "observed": {
+            "status": 200,
+            "state": "paid",
+            "revision": 2,
+            "event_count": 2,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 71200,
+            "ledger_count": 1,
+            "individual_deductible": 10000,
+            "individual_oop": 28800,
+            "individual_benefit": 71200,
+            "family_deductible": 10000,
+            "family_oop": 28800,
+            "family_benefit": 71200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 1,
+          "pid": 41074,
+          "observed": {
+            "status": 200,
+            "state": "paid",
+            "revision": 2,
+            "event_count": 2,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 71200,
+            "ledger_count": 1,
+            "individual_deductible": 10000,
+            "individual_oop": 28800,
+            "individual_benefit": 71200,
+            "family_deductible": 10000,
+            "family_oop": 28800,
+            "family_benefit": 71200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 2,
+          "pid": 41075,
+          "observed": {
+            "status": 200,
+            "state": "paid",
+            "revision": 2,
+            "event_count": 2,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 71200,
+            "ledger_count": 1,
+            "individual_deductible": 10000,
+            "individual_oop": 28800,
+            "individual_benefit": 71200,
+            "family_deductible": 10000,
+            "family_oop": 28800,
+            "family_benefit": 71200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 3,
+          "pid": 41076,
+          "observed": {
+            "status": 200,
+            "state": "paid",
+            "revision": 2,
+            "event_count": 2,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 71200,
+            "ledger_count": 1,
+            "individual_deductible": 10000,
+            "individual_oop": 28800,
+            "individual_benefit": 71200,
+            "family_deductible": 10000,
+            "family_oop": 28800,
+            "family_benefit": 71200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        }
+      ],
+      "final": {
+        "PROCESS-CLAIM-A": {
+          "status": 200,
+          "state": "paid",
+          "revision": 2,
+          "event_count": 2,
+          "payout_cents": 71200,
+          "member_cents": 28800,
+          "other_payer_cents": 0,
+          "noncovered_cents": 0,
+          "ledger_cents": 71200,
+          "ledger_count": 1,
+          "individual_deductible": 10000,
+          "individual_oop": 28800,
+          "individual_benefit": 71200,
+          "family_deductible": 10000,
+          "family_oop": 28800,
+          "family_benefit": 71200,
+          "policy_id": "SYN-2026-H1",
+          "partial": false
+        }
+      },
+      "operations": [
+        "PROCESS-CLAIM-A-pay-2",
+        "PROCESS-CLAIM-A-submit-1"
+      ],
+      "ledger_amounts": {
+        "PROCESS-CLAIM-A": [
+          71200
+        ]
+      },
+      "scope": "One bounded overlapping process history compared with all possible serial orders. Disposable SQLite only; not production load, arbitrary schedules or AI accuracy evidence."
+    },
+    {
+      "scenario": "payment_revision_race",
+      "workers": 4,
+      "start_method": "spawn",
+      "matched": true,
+      "serial_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "requests": [
+        {
+          "action": "pay",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 1,
+            "operation_key": "separate-payment-0"
+          }
+        },
+        {
+          "action": "pay",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 1,
+            "operation_key": "separate-payment-1"
+          }
+        },
+        {
+          "action": "pay",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 1,
+            "operation_key": "separate-payment-2"
+          }
+        },
+        {
+          "action": "pay",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 1,
+            "operation_key": "separate-payment-3"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "pid": 41078,
+          "observed": {
+            "status": 200,
+            "state": "paid",
+            "revision": 2,
+            "event_count": 2,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 71200,
+            "ledger_count": 1,
+            "individual_deductible": 10000,
+            "individual_oop": 28800,
+            "individual_benefit": 71200,
+            "family_deductible": 10000,
+            "family_oop": 28800,
+            "family_benefit": 71200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 1,
+          "pid": 41079,
+          "observed": {
+            "status": 409,
+            "error": "REVISION_CONFLICT"
+          }
+        },
+        {
+          "index": 2,
+          "pid": 41080,
+          "observed": {
+            "status": 409,
+            "error": "REVISION_CONFLICT"
+          }
+        },
+        {
+          "index": 3,
+          "pid": 41081,
+          "observed": {
+            "status": 409,
+            "error": "REVISION_CONFLICT"
+          }
+        }
+      ],
+      "final": {
+        "PROCESS-CLAIM-A": {
+          "status": 200,
+          "state": "paid",
+          "revision": 2,
+          "event_count": 2,
+          "payout_cents": 71200,
+          "member_cents": 28800,
+          "other_payer_cents": 0,
+          "noncovered_cents": 0,
+          "ledger_cents": 71200,
+          "ledger_count": 1,
+          "individual_deductible": 10000,
+          "individual_oop": 28800,
+          "individual_benefit": 71200,
+          "family_deductible": 10000,
+          "family_oop": 28800,
+          "family_benefit": 71200,
+          "policy_id": "SYN-2026-H1",
+          "partial": false
+        }
+      },
+      "operations": [
+        "PROCESS-CLAIM-A-submit-1",
+        "separate-payment-0"
+      ],
+      "ledger_amounts": {
+        "PROCESS-CLAIM-A": [
+          71200
+        ]
+      },
+      "scope": "One bounded overlapping process history compared with all possible serial orders. Disposable SQLite only; not production load, arbitrary schedules or AI accuracy evidence."
+    },
+    {
+      "scenario": "submission_replay",
+      "workers": 4,
+      "start_method": "spawn",
+      "matched": true,
+      "serial_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "requests": [
+        {
+          "action": "submit",
+          "actor": "customer-m100",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "member_id": "M100",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 100000
+              }
+            ],
+            "operation_key": "PROCESS-CLAIM-A-submit-1"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "customer-m100",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "member_id": "M100",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 100000
+              }
+            ],
+            "operation_key": "PROCESS-CLAIM-A-submit-1"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "customer-m100",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "member_id": "M100",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 100000
+              }
+            ],
+            "operation_key": "PROCESS-CLAIM-A-submit-1"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "customer-m100",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "member_id": "M100",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 100000
+              }
+            ],
+            "operation_key": "PROCESS-CLAIM-A-submit-1"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "pid": 41091,
+          "observed": {
+            "status": 201,
+            "state": "adjudicated",
+            "revision": 1,
+            "event_count": 1,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 0,
+            "individual_deductible": 10000,
+            "individual_oop": 28800,
+            "individual_benefit": 71200,
+            "family_deductible": 10000,
+            "family_oop": 28800,
+            "family_benefit": 71200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 1,
+          "pid": 41092,
+          "observed": {
+            "status": 201,
+            "state": "adjudicated",
+            "revision": 1,
+            "event_count": 1,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 0,
+            "individual_deductible": 10000,
+            "individual_oop": 28800,
+            "individual_benefit": 71200,
+            "family_deductible": 10000,
+            "family_oop": 28800,
+            "family_benefit": 71200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 2,
+          "pid": 41093,
+          "observed": {
+            "status": 201,
+            "state": "adjudicated",
+            "revision": 1,
+            "event_count": 1,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 0,
+            "individual_deductible": 10000,
+            "individual_oop": 28800,
+            "individual_benefit": 71200,
+            "family_deductible": 10000,
+            "family_oop": 28800,
+            "family_benefit": 71200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 3,
+          "pid": 41094,
+          "observed": {
+            "status": 201,
+            "state": "adjudicated",
+            "revision": 1,
+            "event_count": 1,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 0,
+            "individual_deductible": 10000,
+            "individual_oop": 28800,
+            "individual_benefit": 71200,
+            "family_deductible": 10000,
+            "family_oop": 28800,
+            "family_benefit": 71200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        }
+      ],
+      "final": {
+        "PROCESS-CLAIM-A": {
+          "status": 200,
+          "state": "adjudicated",
+          "revision": 1,
+          "event_count": 1,
+          "payout_cents": 71200,
+          "member_cents": 28800,
+          "other_payer_cents": 0,
+          "noncovered_cents": 0,
+          "ledger_cents": 0,
+          "ledger_count": 0,
+          "individual_deductible": 10000,
+          "individual_oop": 28800,
+          "individual_benefit": 71200,
+          "family_deductible": 10000,
+          "family_oop": 28800,
+          "family_benefit": 71200,
+          "policy_id": "SYN-2026-H1",
+          "partial": false
+        }
+      },
+      "operations": [
+        "PROCESS-CLAIM-A-submit-1"
+      ],
+      "ledger_amounts": {
+        "PROCESS-CLAIM-A": []
+      },
+      "scope": "One bounded overlapping process history compared with all possible serial orders. Disposable SQLite only; not production load, arbitrary schedules or AI accuracy evidence."
+    },
+    {
+      "scenario": "submission_key_conflict",
+      "workers": 4,
+      "start_method": "spawn",
+      "matched": true,
+      "serial_order": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "requests": [
+        {
+          "action": "submit",
+          "actor": "customer-m100",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "member_id": "M100",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 100000
+              }
+            ],
+            "operation_key": "PROCESS-CLAIM-A-submit-1"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "customer-m100",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "member_id": "M100",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 50000
+              }
+            ],
+            "operation_key": "PROCESS-CLAIM-A-submit-1"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "customer-m100",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "member_id": "M100",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 100000
+              }
+            ],
+            "operation_key": "PROCESS-CLAIM-A-submit-1"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "customer-m100",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "member_id": "M100",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 50000
+              }
+            ],
+            "operation_key": "PROCESS-CLAIM-A-submit-1"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "pid": 41096,
+          "observed": {
+            "status": 409,
+            "error": "IDEMPOTENCY_CONFLICT"
+          }
+        },
+        {
+          "index": 1,
+          "pid": 41097,
+          "observed": {
+            "status": 201,
+            "state": "adjudicated",
+            "revision": 1,
+            "event_count": 1,
+            "payout_cents": 31200,
+            "member_cents": 18800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 0,
+            "individual_deductible": 10000,
+            "individual_oop": 18800,
+            "individual_benefit": 31200,
+            "family_deductible": 10000,
+            "family_oop": 18800,
+            "family_benefit": 31200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 2,
+          "pid": 41099,
+          "observed": {
+            "status": 409,
+            "error": "IDEMPOTENCY_CONFLICT"
+          }
+        },
+        {
+          "index": 3,
+          "pid": 41100,
+          "observed": {
+            "status": 201,
+            "state": "adjudicated",
+            "revision": 1,
+            "event_count": 1,
+            "payout_cents": 31200,
+            "member_cents": 18800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 0,
+            "individual_deductible": 10000,
+            "individual_oop": 18800,
+            "individual_benefit": 31200,
+            "family_deductible": 10000,
+            "family_oop": 18800,
+            "family_benefit": 31200,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        }
+      ],
+      "final": {
+        "PROCESS-CLAIM-A": {
+          "status": 200,
+          "state": "adjudicated",
+          "revision": 1,
+          "event_count": 1,
+          "payout_cents": 31200,
+          "member_cents": 18800,
+          "other_payer_cents": 0,
+          "noncovered_cents": 0,
+          "ledger_cents": 0,
+          "ledger_count": 0,
+          "individual_deductible": 10000,
+          "individual_oop": 18800,
+          "individual_benefit": 31200,
+          "family_deductible": 10000,
+          "family_oop": 18800,
+          "family_benefit": 31200,
+          "policy_id": "SYN-2026-H1",
+          "partial": false
+        }
+      },
+      "operations": [
+        "PROCESS-CLAIM-A-submit-1"
+      ],
+      "ledger_amounts": {
+        "PROCESS-CLAIM-A": []
+      },
+      "scope": "One bounded overlapping process history compared with all possible serial orders. Disposable SQLite only; not production load, arbitrary schedules or AI accuracy evidence."
+    },
+    {
+      "scenario": "reversal_replay",
+      "workers": 4,
+      "start_method": "spawn",
+      "matched": true,
+      "serial_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "requests": [
+        {
+          "action": "reverse",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 2,
+            "operation_key": "PROCESS-CLAIM-A-reverse-3",
+            "note": "Synthetic stateful reliability study"
+          }
+        },
+        {
+          "action": "reverse",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 2,
+            "operation_key": "PROCESS-CLAIM-A-reverse-3",
+            "note": "Synthetic stateful reliability study"
+          }
+        },
+        {
+          "action": "reverse",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 2,
+            "operation_key": "PROCESS-CLAIM-A-reverse-3",
+            "note": "Synthetic stateful reliability study"
+          }
+        },
+        {
+          "action": "reverse",
+          "actor": "finance-demo",
+          "data": {
+            "claim_id": "PROCESS-CLAIM-A",
+            "expected_revision": 2,
+            "operation_key": "PROCESS-CLAIM-A-reverse-3",
+            "note": "Synthetic stateful reliability study"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "pid": 41101,
+          "observed": {
+            "status": 200,
+            "state": "reversed",
+            "revision": 3,
+            "event_count": 3,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 2,
+            "individual_deductible": 0,
+            "individual_oop": 0,
+            "individual_benefit": 0,
+            "family_deductible": 0,
+            "family_oop": 0,
+            "family_benefit": 0,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 1,
+          "pid": 41102,
+          "observed": {
+            "status": 200,
+            "state": "reversed",
+            "revision": 3,
+            "event_count": 3,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 2,
+            "individual_deductible": 0,
+            "individual_oop": 0,
+            "individual_benefit": 0,
+            "family_deductible": 0,
+            "family_oop": 0,
+            "family_benefit": 0,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 2,
+          "pid": 41103,
+          "observed": {
+            "status": 200,
+            "state": "reversed",
+            "revision": 3,
+            "event_count": 3,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 2,
+            "individual_deductible": 0,
+            "individual_oop": 0,
+            "individual_benefit": 0,
+            "family_deductible": 0,
+            "family_oop": 0,
+            "family_benefit": 0,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 3,
+          "pid": 41104,
+          "observed": {
+            "status": 200,
+            "state": "reversed",
+            "revision": 3,
+            "event_count": 3,
+            "payout_cents": 71200,
+            "member_cents": 28800,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 2,
+            "individual_deductible": 0,
+            "individual_oop": 0,
+            "individual_benefit": 0,
+            "family_deductible": 0,
+            "family_oop": 0,
+            "family_benefit": 0,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        }
+      ],
+      "final": {
+        "PROCESS-CLAIM-A": {
+          "status": 200,
+          "state": "reversed",
+          "revision": 3,
+          "event_count": 3,
+          "payout_cents": 71200,
+          "member_cents": 28800,
+          "other_payer_cents": 0,
+          "noncovered_cents": 0,
+          "ledger_cents": 0,
+          "ledger_count": 2,
+          "individual_deductible": 0,
+          "individual_oop": 0,
+          "individual_benefit": 0,
+          "family_deductible": 0,
+          "family_oop": 0,
+          "family_benefit": 0,
+          "policy_id": "SYN-2026-H1",
+          "partial": false
+        }
+      },
+      "operations": [
+        "PROCESS-CLAIM-A-pay-2",
+        "PROCESS-CLAIM-A-reverse-3",
+        "PROCESS-CLAIM-A-submit-1"
+      ],
+      "ledger_amounts": {
+        "PROCESS-CLAIM-A": [
+          71200,
+          -71200
+        ]
+      },
+      "scope": "One bounded overlapping process history compared with all possible serial orders. Disposable SQLite only; not production load, arbitrary schedules or AI accuracy evidence."
+    },
+    {
+      "scenario": "shared_family",
+      "workers": 3,
+      "start_method": "spawn",
+      "matched": true,
+      "serial_order": [
+        0,
+        1,
+        2
+      ],
+      "requests": [
+        {
+          "action": "submit",
+          "actor": "customer-m100",
+          "data": {
+            "claim_id": "PROCESS-M100",
+            "member_id": "M100",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 190013
+              }
+            ],
+            "operation_key": "PROCESS-M100-submit-1"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "customer-m200",
+          "data": {
+            "claim_id": "PROCESS-M200",
+            "member_id": "M200",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 190013
+              }
+            ],
+            "operation_key": "PROCESS-M200-submit-2"
+          }
+        },
+        {
+          "action": "submit",
+          "actor": "customer-m300",
+          "data": {
+            "claim_id": "PROCESS-M300",
+            "member_id": "M300",
+            "plan_id": "commercial_ppo",
+            "service_date": "2026-03-19",
+            "lines": [
+              {
+                "id": "LINE-ONE",
+                "service": "medical",
+                "allowed_cents": 190013
+              }
+            ],
+            "operation_key": "PROCESS-M300-submit-3"
+          }
+        }
+      ],
+      "observations": [
+        {
+          "index": 0,
+          "pid": 41106,
+          "observed": {
+            "status": 201,
+            "state": "adjudicated",
+            "revision": 1,
+            "event_count": 1,
+            "payout_cents": 160013,
+            "member_cents": 30000,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 0,
+            "individual_deductible": 10000,
+            "individual_oop": 30000,
+            "individual_benefit": 160013,
+            "family_deductible": 10000,
+            "family_oop": 30000,
+            "family_benefit": 160013,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 1,
+          "pid": 41107,
+          "observed": {
+            "status": 201,
+            "state": "adjudicated",
+            "revision": 1,
+            "event_count": 1,
+            "payout_cents": 160013,
+            "member_cents": 30000,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 0,
+            "individual_deductible": 10000,
+            "individual_oop": 30000,
+            "individual_benefit": 160013,
+            "family_deductible": 20000,
+            "family_oop": 60000,
+            "family_benefit": 320026,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        },
+        {
+          "index": 2,
+          "pid": 41108,
+          "observed": {
+            "status": 201,
+            "state": "adjudicated",
+            "revision": 1,
+            "event_count": 1,
+            "payout_cents": 190013,
+            "member_cents": 0,
+            "other_payer_cents": 0,
+            "noncovered_cents": 0,
+            "ledger_cents": 0,
+            "ledger_count": 0,
+            "individual_deductible": 0,
+            "individual_oop": 0,
+            "individual_benefit": 190013,
+            "family_deductible": 20000,
+            "family_oop": 60000,
+            "family_benefit": 510039,
+            "policy_id": "SYN-2026-H1",
+            "partial": false
+          }
+        }
+      ],
+      "final": {
+        "PROCESS-M100": {
+          "status": 200,
+          "state": "adjudicated",
+          "revision": 1,
+          "event_count": 1,
+          "payout_cents": 160013,
+          "member_cents": 30000,
+          "other_payer_cents": 0,
+          "noncovered_cents": 0,
+          "ledger_cents": 0,
+          "ledger_count": 0,
+          "individual_deductible": 10000,
+          "individual_oop": 30000,
+          "individual_benefit": 160013,
+          "family_deductible": 20000,
+          "family_oop": 60000,
+          "family_benefit": 510039,
+          "policy_id": "SYN-2026-H1",
+          "partial": false
+        },
+        "PROCESS-M200": {
+          "status": 200,
+          "state": "adjudicated",
+          "revision": 1,
+          "event_count": 1,
+          "payout_cents": 160013,
+          "member_cents": 30000,
+          "other_payer_cents": 0,
+          "noncovered_cents": 0,
+          "ledger_cents": 0,
+          "ledger_count": 0,
+          "individual_deductible": 10000,
+          "individual_oop": 30000,
+          "individual_benefit": 160013,
+          "family_deductible": 20000,
+          "family_oop": 60000,
+          "family_benefit": 510039,
+          "policy_id": "SYN-2026-H1",
+          "partial": false
+        },
+        "PROCESS-M300": {
+          "status": 200,
+          "state": "adjudicated",
+          "revision": 1,
+          "event_count": 1,
+          "payout_cents": 190013,
+          "member_cents": 0,
+          "other_payer_cents": 0,
+          "noncovered_cents": 0,
+          "ledger_cents": 0,
+          "ledger_count": 0,
+          "individual_deductible": 0,
+          "individual_oop": 0,
+          "individual_benefit": 190013,
+          "family_deductible": 20000,
+          "family_oop": 60000,
+          "family_benefit": 510039,
+          "policy_id": "SYN-2026-H1",
+          "partial": false
+        }
+      },
+      "operations": [
+        "PROCESS-M100-submit-1",
+        "PROCESS-M200-submit-2",
+        "PROCESS-M300-submit-3"
+      ],
+      "ledger_amounts": {
+        "PROCESS-M100": [],
+        "PROCESS-M200": [],
+        "PROCESS-M300": []
+      },
+      "scope": "One bounded overlapping process history compared with all possible serial orders. Disposable SQLite only; not production load, arbitrary schedules or AI accuracy evidence."
+    }
+  ],
+  "live_model_calls": 0,
+  "source_unchanged": true,
+  "scope": "Authored process/SQLite correctness controls; not AI model performance."
+}
