@@ -1,0 +1,22 @@
+{
+  "base_commit": "c87172824394b36e96d119243c4a477ec73118fd",
+  "source_hash": "3f3f6fa3393458f290abfdde9ae46f8e356cfce6060774e29812afe7f936cbb1",
+  "reproduction": {
+    "expected_failures": 6,
+    "baseline_outcomes": [
+      "original_pass",
+      "abstained"
+    ],
+    "before_xml_sha256": "ac2c27e51dba198a84a93076c50026f6c0e4597cdff4e1df5ab0b4570ec2a763",
+    "method": "Trusted origin/main runner loaded into the test process by a temporary pytest plugin; owning files never reverted or overwritten during full verification."
+  },
+  "after": {
+    "focused_passed": 50,
+    "new_regressions": 6,
+    "outcome": "protocol_changed",
+    "additional_requests_after_drift": 0
+  },
+  "live_model_calls": 0,
+  "reference_assisted_corrections": 0,
+  "scope": "Offline authored provider fixtures; evidence provenance fix, not improved AI expected-value accuracy."
+}
