@@ -12,6 +12,10 @@ Documentation review: **2026-11-17**. This date records a documentation/source r
 
 [Current Actions runs](https://github.com/kilicerdal/healthcare-quality-lab/actions?query=branch%3Amain) · [Reviewer journey](REVIEWER_GUIDE.md) · [Supported setup](MAINTENANCE.md).
 
+## Current source and later evidence
+
+The README identifies V9.3 engineering source separately from historical releases. Start with the [current operating guide](V9.3_OPERATING_GUIDE.md), [generation follow-up report](GENERATION_FIX_REPORT.md), and [V8.8–V9.3 completion matrix](V8.8_V9.3_COMPLETION_MATRIX.md). The saved dashboard can be historical after source changes; current CI checks the committed authored controls separately. Model qualification and human rule review remain pending. These links add the current review route; the dated inventory below is preserved.
+
 ## Recorded evidence inventory
 
 | Item | Label and scope | Inspect |

@@ -1,5 +1,15 @@
 # Healthcare Quality Lab — V9.3
 
+[![Quality and release checks](https://github.com/kilicerdal/healthcare-quality-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kilicerdal/healthcare-quality-lab/actions/workflows/ci.yml?query=branch%3Amain) ![Python 3.11–3.13](https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB) [![MIT license](https://img.shields.io/github/license/kilicerdal/healthcare-quality-lab)](LICENSE)
+
+A synthetic healthcare quality lab checking business rules, AI-generated expectations and payment concurrency/recovery through independent references and explicit review gates.
+
+**Review in five minutes:** [Reviewer journey](docs/REVIEWER_GUIDE.md) · [Setup and test commands](docs/REVIEWER_GUIDE.md#current-v93-setup-and-replay) · [Evidence and limitations](docs/EVIDENCE.md) · [Current main CI](https://github.com/kilicerdal/healthcare-quality-lab/actions?query=branch%3Amain)
+
+> Current engineering source: V9.3. Model qualification and independent human rule review remain pending; recorded model failures remain visible.
+
+[![Conceptual overview of healthcare-quality-lab; not an execution screenshot](docs/assets/social-preview.png)](docs/REVIEWER_GUIDE.md)
+
 **Current engineering source: V9.3.** Start with the [current operating guide](docs/V9.3_OPERATING_GUIDE.md). The [V8.1 GitHub Release](https://github.com/kilicerdal/healthcare-quality-lab/releases/tag/v8.1.0) remains a historical published package; it does not contain the current V9.3 implementation. Model qualification and human rule review remain pending.
 
 [Current main-branch CI](https://github.com/kilicerdal/healthcare-quality-lab/actions?query=branch%3Amain) reports the current source separately from the historical counts and captures below.
