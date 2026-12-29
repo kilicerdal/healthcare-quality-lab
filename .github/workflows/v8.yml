@@ -1,6 +1,7 @@
 name: V8 portable workbench and adapter contracts
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 permissions:

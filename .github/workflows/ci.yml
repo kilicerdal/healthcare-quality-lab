@@ -1,13 +1,9 @@
 name: V9.3 quality and release checks
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
-    inputs:
-      full_browsers:
-        description: Run every browser test in Chromium, Firefox and WebKit
-        type: boolean
-        default: false
   schedule:
     - cron: '17 7 * * 1'
 permissions:
@@ -37,7 +33,7 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: fast
     runs-on: ubuntu-24.04
-    container: mcr.microsoft.com/playwright/python@sha256:32b42101e8c7e01caef809e7211a7114be177e3ebf4ebc68220fe66d2d316f9a
+    container: mcr.microsoft.com/playwright/python@sha256:1d5f6a9023d01cfbde83df74ac04bd7993bdde2ca3533ae78d1d06db8a2bc9f2
     timeout-minutes: 20
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
@@ -112,7 +108,7 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: fast
     runs-on: ubuntu-24.04
-    container: mcr.microsoft.com/playwright/python@sha256:32b42101e8c7e01caef809e7211a7114be177e3ebf4ebc68220fe66d2d316f9a
+    container: mcr.microsoft.com/playwright/python@sha256:1d5f6a9023d01cfbde83df74ac04bd7993bdde2ca3533ae78d1d06db8a2bc9f2
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -140,11 +136,11 @@ jobs:
           path: |
             artifacts/v7.0/
             test-results/
-  scheduled_browsers:
-    if: github.event_name == 'schedule' || inputs.full_browsers
+  full_browser_matrix:
+    name: Full browser matrix
     needs: fast
     runs-on: ubuntu-24.04
-    container: mcr.microsoft.com/playwright/python@sha256:32b42101e8c7e01caef809e7211a7114be177e3ebf4ebc68220fe66d2d316f9a
+    container: mcr.microsoft.com/playwright/python@sha256:1d5f6a9023d01cfbde83df74ac04bd7993bdde2ca3533ae78d1d06db8a2bc9f2
     timeout-minutes: 20
     env:
       PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
