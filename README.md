@@ -10,7 +10,7 @@ A synthetic healthcare quality lab checking business rules, AI-generated expecta
 
 [![Conceptual overview of healthcare-quality-lab; not an execution screenshot](docs/assets/social-preview.png)](docs/REVIEWER_GUIDE.md)
 
-**Current engineering source: V9.3.** Start with the [current operating guide](docs/V9.3_OPERATING_GUIDE.md). The [V8.1 GitHub Release](https://github.com/kilicerdal/healthcare-quality-lab/releases/tag/v8.1.0) remains a historical published package; it does not contain the current V9.3 implementation. Model qualification and human rule review remain pending.
+**Current engineering source: V9.3.** Start with the [current operating guide](docs/V9.3_OPERATING_GUIDE.md) and [engineering release scope and replay](docs/V9.3_RELEASE.md). [Published packages](https://github.com/kilicerdal/healthcare-quality-lab/releases) identify their exact source and tested scope; the historical V8.1 package does not contain the V9.3 implementation. Model qualification and human rule review remain pending.
 
 [Current main-branch CI](https://github.com/kilicerdal/healthcare-quality-lab/actions?query=branch%3Amain) reports the current source separately from the historical counts and captures below.
 
